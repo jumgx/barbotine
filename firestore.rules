@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Seules les personnes qui ouvrent le jeu (connexion anonyme Firebase) peuvent lire et écrire.
+    match /games/{gameId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.pk is list && request.resource.data.pk.size() == 2
+        && request.resource.data.board is string && request.resource.data.board.size() == 169;
+    }
+    match /pseudos/{pseudoId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.name is string
+        && request.resource.data.name.size() <= 20;
+    }
+  }
+}

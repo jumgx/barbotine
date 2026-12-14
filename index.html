@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barbotine</title>
+<meta name="description" content="Barbotine est un jeu de lettres à deux joueuses, au tour par tour, où l'on pose des mots croisés en français sur une grille de 13 cases sur 13. Les tuiles ressemblent à du grès moucheté et les cases bonus sont colorées comme des émaux (céladon, turquoise, miel, grès noir), sur fond pêche. On déplace les tuiles par glisser-déposer. Plusieurs parties peuvent tourner en même temps, l'accueil montre celles où c'est ton tour. Jeu de mots croisés asynchrone sans publicité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe5b4,#2b1610);--band:light-dark(#ffe5b4,#2b1610);
+--card:light-dark(#fff1d6,#3d2219);--ink:light-dark(#7f3a25,#ffe5b4);--soft:light-dark(#9a5a43,#e2b99a);
+--acc:light-dark(#b35437,#e88a67);--edge:light-dark(#b35437,#a85a40);
+--slab:light-dark(#f3cf98,#4a2a1e);--cell:light-dark(#fbe0b0,#5b3526);
+--glaze:#f6ecd9;--glaze2:#e4d3b6;--tileink:#7f3a25;
+--celadon:#86b9ad;--vert:#3f8a5a;--vertbg:light-dark(#dff0dc,#1f3a28);--turq:#2d7f86;--miel:#c88a2a;--noir:#3a2e29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;transition:background-color .15s,color .15s,transform .15s,box-shadow .15s;min-height:44px;padding:0 16px;font-weight:600;background:var(--bg);color:var(--acc);box-shadow:inset 0 0 0 1px var(--edge);touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--acc);color:#ffe5b4;box-shadow:none}
+@media(hover:hover){button:not(:disabled):hover{background:var(--acc);color:#ffe5b4;transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
+button.main:not(:disabled):hover{background:var(--ink);color:#ffe5b4}
+.game:not(:disabled):hover,.game.mine:not(:disabled):hover{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 3px var(--acc),0 3px 0 var(--edge)}
+.game.mine:not(:disabled):hover{box-shadow:inset 0 0 0 3px var(--vert),0 3px 0 var(--vert)}
+#who:hover{background:#ffe5b422;box-shadow:none;transform:none}
+.c:not(:disabled):hover{transform:none;box-shadow:inset 0 0 0 2px var(--acc);background:var(--cell)}
+.c.L2:hover{background:var(--celadon)}.c.L3:hover{background:var(--turq)}.c.M2:hover{background:var(--miel)}.c.M3:hover{background:var(--noir)}
+.rt:not(:disabled):hover{background:radial-gradient(circle at 22% 30%,#7f3a2555 0 .6px,transparent 1.2px) 0 0/9px 11px,linear-gradient(160deg,#fffaf0,var(--glaze) 50%,var(--glaze2));color:var(--tileink);transform:translateY(-3px);box-shadow:inset 0 -4px 0 #7f3a2526,0 4px 0 #7f3a2540}}
+button:active:not(:disabled){transform:translateY(1px)}
+input{font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:var(--card);width:100%}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--acc);color:#ffe5b4}
+header h1{margin:0;font:700 30px/1.05 Fredoka,sans-serif;flex:1;display:flex;align-items:center;gap:10px}
+header h1 svg{flex:none}
+#who{font-size:14px;background:none;box-shadow:none;color:#ffe5b4;min-height:36px;padding:0 8px}
+main{max-width:1240px;margin:0 auto;padding:16px}
+.view[hidden]{display:none}
+.card{background:var(--card);border-radius:2px;padding:18px;box-shadow:inset 0 0 0 1px var(--edge)}
+h2{font:700 24px/1.15 Fredoka,sans-serif;margin:0 0 12px;color:var(--acc)}
+.muted{color:var(--soft);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#login{max-width:460px;margin:8vh auto 0}
+#login p{margin:0 0 14px}
+#homeGrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){#homeGrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.hero{display:flex;gap:16px;align-items:center;color:var(--acc)}
+.hero b{font:700 52px/1 Fredoka,sans-serif;color:var(--vert)}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.game{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;min-height:64px;box-shadow:inset 0 0 0 1px var(--edge)}
+.game.mine{background:var(--vertbg);box-shadow:inset 0 0 0 3px var(--vert)}
+.game.mine .st:first-of-type{color:var(--vert);font-weight:700}
+.game .opp{font:700 19px Fredoka,sans-serif}
+.game .sc{font:700 19px Fredoka,sans-serif;text-align:right}
+.game .st{font-size:14px;color:var(--soft)}
+.game .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--vert);margin-right:6px;vertical-align:middle}
+.sect{margin:18px 0 8px;font:700 17px Fredoka,sans-serif;color:var(--acc)}
+#newForm{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto}
+#rules summary{font:700 18px Fredoka,sans-serif;color:var(--acc);cursor:pointer;min-height:44px;display:flex;align-items:center}
+#rules li{margin:4px 0}
+#gTop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+#players{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pl{background:var(--card);border-radius:2px;padding:8px 12px;box-shadow:inset 0 0 0 1px var(--edge)}
+.pl.on{box-shadow:inset 0 0 0 3px var(--acc)}
+.pl .n{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .s{font:700 26px/1.1 Fredoka,sans-serif}
+#vGame{user-select:none;-webkit-user-select:none}
+#gWrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){#gWrap{grid-template-columns:minmax(0,600px) minmax(0,1fr);align-items:start}}
+#board{container-type:inline-size;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;padding:6px;border-radius:4px;
+background:var(--slab);box-shadow:inset 0 0 0 1px var(--edge);max-width:600px;width:100%;margin:0 auto}
+.c{aspect-ratio:1;background:var(--cell);border-radius:3px;display:grid;place-items:center;position:relative;padding:0;min-height:0;cursor:pointer;line-height:1;box-shadow:none}
+.c.L2{background:var(--celadon)}.c.L3{background:var(--turq)}.c.M2{background:var(--miel)}.c.M3{background:var(--noir)}
+.c.drop{box-shadow:inset 0 0 0 2px var(--acc)}
+.c.mv{touch-action:none}
+.t,.rt{background:radial-gradient(circle at 22% 30%,#7f3a2555 0 .6px,transparent 1.2px) 0 0/9px 11px,radial-gradient(circle at 70% 60%,#7f3a2540 0 .5px,transparent 1px) 0 0/13px 7px,linear-gradient(160deg,#fffaf0,var(--glaze) 50%,var(--glaze2))}
+.t{position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 -2px 0 #7f3a2526,0 1px 1px #0003;display:grid;place-items:center;color:var(--tileink);font:700 5cqw/1 Fredoka,sans-serif}
+.t sub{position:absolute;right:9%;bottom:5%;font:600 1.9cqw Nunito,sans-serif}
+.t.j{color:var(--turq)}
+.t.new{box-shadow:inset 0 0 0 2px var(--acc),0 1px 1px #0003}
+.t.bad{box-shadow:inset 0 0 0 2px #c0392b;color:#9b1c10}
+.t.last{box-shadow:inset 0 -2px 0 #7f3a2526,0 0 0 2px var(--miel)}
+.t.pend{box-shadow:inset 0 0 0 2px var(--miel)}
+#legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px auto 0;font-size:13px;max-width:600px}
+#legend span{display:inline-flex;align-items:center;gap:6px}
+#legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+#rack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:440px;margin:14px auto 0;min-height:54px}
+.rt{aspect-ratio:1;position:relative;border-radius:4px;box-shadow:inset 0 -4px 0 #7f3a2526,0 2px 0 #7f3a2540;color:var(--tileink);font:700 clamp(22px,6.6vw,32px)/1 Fredoka,sans-serif;padding:0;display:grid;place-items:center;min-height:0;transition:transform .12s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rt sub{position:absolute;right:9%;bottom:6%;font:600 clamp(10px,2.6vw,13px) Nunito,sans-serif}
+.rt.sel{transform:translateY(-6px);box-shadow:inset 0 -4px 0 #7f3a2526,0 0 0 3px var(--acc)}
+.rt.x{box-shadow:inset 0 -4px 0 #7f3a2526,0 0 0 3px var(--noir);transform:translateY(-6px)}
+.rt.used{visibility:hidden}
+.ghost{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-60%) scale(1.08);box-shadow:0 10px 24px #7f3a2566;opacity:.95}
+.dragging{opacity:.3}
+#acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#acts button{flex:1 1 auto}
+#msg{min-height:24px;text-align:center;margin-top:10px;font-weight:600}
+#msg.err{color:#a8321c}
+#side{display:grid;gap:12px}
+#log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+#log li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #b3543733;padding:6px 0}
+#log b{font-family:Fredoka,sans-serif}
+.ov{position:fixed;inset:0;background:#7f3a2566;display:grid;place-items:center;z-index:9;padding:16px}
+.ov[hidden]{display:none}
+.ov .card{max-width:420px;width:100%;background:var(--bg)}
+#jl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#jl button{padding:0;font:700 20px Fredoka,sans-serif}
+#banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));pointer-events:none;transform:translateX(-50%);background:var(--acc);color:#ffe5b4;padding:12px 18px;border-radius:12px;font-weight:700;z-index:10;box-shadow:0 6px 20px #7f3a2555;max-width:92vw}
+#banner[hidden]{display:none}
+#netnote{font-size:14px;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="15" cy="25" rx="13" ry="3.5" fill="#7f3a25"/><path d="M9 5h12c0 4-3 5-3 8 0 4 6 5 6 12H6c0-7 6-8 6-12 0-3-3-4-3-8z" fill="#ffe5b4"/><path d="M8 17h14" stroke="#86b9ad" stroke-width="3"/></svg>Barbotine</h1>
+  <button id="who" hidden></button>
+</header>
+<main>
+  <section id="vLogin" class="view">
+    <div id="login" class="card">
+      <h2>Bienvenue à l'atelier</h2>
+      <p>Un jeu de mots croisés à deux, en français, tuiles en céramique. Choisis ton pseudo : garde le même sur chaque appareil pour retrouver tes parties.</p>
+      <form id="loginForm" class="row">
+        <input id="pseudo" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" required style="flex:1 1 180px">
+        <button class="main">Entrer</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="vHome" class="view" hidden>
+    <div id="homeGrid">
+      <div>
+        <div class="hero"><b id="nMine">0</b><span id="heroTxt">partie où c'est ton tour</span></div>
+        <p id="netnote" hidden></p>
+        <div id="lists"></div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="card">
+          <h2>Nouvelle partie</h2>
+          <form id="newForm">
+            <input id="opp" list="known" maxlength="20" placeholder="Pseudo de l'adversaire" required>
+            <datalist id="known"></datalist>
+            <button class="main">Lancer</button>
+          </form>
+          <p class="muted" id="newErr" style="margin:8px 0 0"></p>
+        </div>
+        <details id="rules" class="card">
+          <summary>Règles de l'atelier</summary>
+          <ul>
+            <li>Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre.</li>
+            <li>Tous les mots formés doivent être dans le dictionnaire (formes conjuguées et accordées comprises, accents ignorés).</li>
+            <li>Mot refusé mais tu es sûre de toi ? <b>Contester</b> : ton adversaire décide. S'il est accepté, il compte pour toute la partie.</li>
+            <li>Cases émaillées : <b>céladon</b> lettre double, <b>turquoise</b> lettre triple, <b>miel</b> mot double, <b>grès noir</b> mot triple ; le <b>tour</b> au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.</li>
+            <li>Les 7 tuiles posées d'un coup : <b>fournée complète</b>, +40 points.</li>
+            <li>Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.</li>
+            <li>Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.</li>
+            <li>Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="vGame" class="view" hidden>
+    <div id="gTop">
+      <button id="back" aria-label="Retour à l'accueil">‹ Parties</button>
+      <div id="players"></div>
+    </div>
+    <div id="gWrap">
+      <div>
+        <div id="pend" class="card" hidden style="margin-bottom:12px"></div>
+        <div id="board" role="grid" aria-label="Plateau"></div>
+        <div id="legend"><span><i style="background:var(--celadon)"></i>Céladon : lettre double</span><span><i style="background:var(--turq)"></i>Turquoise : lettre triple</span><span><i style="background:var(--miel)"></i>Miel : mot double</span><span><i style="background:var(--noir)"></i>Grès noir : mot triple</span></div>
+        <div id="rack" aria-label="Tes tuiles"></div>
+        <div id="msg" role="status"></div>
+        <div id="acts"></div>
+      </div>
+      <div id="side">
+        <div class="card">
+          <h2 id="gInfo" style="font-size:18px"></h2>
+          <ul id="log"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="jo" class="ov" hidden>
+  <div class="card">
+    <h2>Quelle lettre pour l'argile blanche ?</h2>
+    <div id="jl"></div>
+    <button id="joCancel" style="margin-top:12px;width:100%">Annuler</button>
+  </div>
+</div>
+<div id="cf" class="ov" hidden>
+  <div class="card">
+    <h2 id="cfT"></h2>
+    <p id="cfP" class="muted"></p>
+    <div class="row"><button id="cfNo" style="flex:1">Annuler</button><button id="cfYes" class="main" style="flex:1">Confirmer</button></div>
+  </div>
+</div>
+<div id="banner" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="fb.js"></script>
+
+<script>
+{
+const N = 13, CTR = 6 * N + 6;
+const VAL = {A:1,E:1,I:1,N:1,O:1,R:1,S:1,T:1,U:1,L:2,D:2,M:2,C:3,P:3,G:3,B:3,V:4,F:4,H:4,J:8,Q:8,X:9,Y:9,Z:9,K:10,W:10,'?':0};
+const DIST = {E:13,A:7,I:6,S:6,N:5,R:5,T:5,U:5,O:5,L:4,D:3,C:3,M:3,P:2,G:2,B:2,V:2,F:2,H:2,J:1,Q:1,X:1,Y:1,Z:1,K:1,W:1,'?':2};
+const BNAME = {L2:'Céladon, lettre double',L3:'Turquoise, lettre triple',M2:'Miel, mot double',M3:'Grès noir, mot triple'};
+// Original bonus layout: one quadrant, mirrored on both diagonals and axes.
+const Q = {M3:[[0,3]],M2:[[1,5],[3,3]],L3:[[1,1],[4,6]],L2:[[0,6],[2,4],[5,2]]};
+const BONUS = new Array(N * N).fill('');
+for (const k in Q) for (const [r, c] of Q[k]) for (const [a, b] of [[r,c],[c,r]]) for (const [x, y] of [[a,b],[N-1-a,b],[a,N-1-b],[N-1-a,N-1-b]]) BONUS[x*N+y] = k;
+BONUS[CTR] = 'M2';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key = s => s.trim().toLowerCase();
+const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch(e){} } };
+
+let db = null, me = store.get('barbotine.pseudo') || '', meK = key(me);
+let games = new Map(), unsub = null, curId = null, rk = [], placed = [], sel = null, xmode = false, xsel = new Set(), busy = false;
+let dbErr = '', dict = null, lastTurnSeen = new Map(), loaded = false;
+
+// ---------- dictionary ----------
+const dictP = fetch('mots.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text() }).then(s => {
+  const set = new Set(); let prev = '', i = 0;
+  while (i < s.length) {
+    const n = s.charCodeAt(i) - 65; let j = i + 1;
+    while (j < s.length && s.charCodeAt(j) > 96) j++;
+    const w = prev.slice(0, n) + s.slice(i + 1, j); set.add(w); prev = w; i = j;
+  }
+  dict = set; render();
+}).catch(() => { say('Le dictionnaire ne se charge pas. Recharge la page.', true) });
+const isWord = (g, w) => (dict && dict.has(w.toLowerCase())) || (g.extra || []).includes(w);
+
+// ---------- helpers ----------
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
+function newBag(){ const a = []; for (const k in DIST) for (let i = 0; i < DIST[k]; i++) a.push(k); return shuffle(a).join('') }
+const idx = g => g.pk.indexOf(meK);
+const rackVal = s => [...s].reduce((t, c) => t + VAL[c], 0);
+function ago(t){ const m = Math.round((Date.now() - t) / 60000); if (m < 1) return "à l'instant"; if (m < 60) return 'il y a ' + m + ' min'; const h = Math.round(m / 60); if (h < 24) return 'il y a ' + h + ' h'; const d = Math.round(h / 24); return 'il y a ' + d + ' j' }
+function state(g){
+  const i = idx(g);
+  if (g.status === 'over') return 'over';
+  if (g.pending) return g.pending.by === i ? 'waitjudge' : 'judge';
+  return g.turn === i ? 'mine' : 'wait';
+}
+let bt = 0;
+function banner(t){ const b = $('banner'); b.textContent = t; b.hidden = false; clearTimeout(bt); bt = setTimeout(() => b.hidden = true, 3500) }
+function say(t, err){ const m = $('msg'); m.textContent = t || ''; m.className = err ? 'err' : '' }
+
+// ---------- move analysis ----------
+function analyze(g, pl){
+  if (!pl.length) return { err: '' };
+  const b = g.board.split('');
+  const nb = b.slice(); pl.forEach(t => nb[t.i] = t.j ? t.ch.toLowerCase() : t.ch);
+  const rows = new Set(pl.map(t => Math.floor(t.i / N))), cols = new Set(pl.map(t => t.i % N));
+  let dir = null;
+  if (pl.length > 1) { if (rows.size === 1) dir = 1; else if (cols.size === 1) dir = N; else return { err: 'Les lettres doivent être sur une même ligne ou une même colonne.' } }
+  const empty = b.every(x => x === '.');
+  if (empty && !pl.some(t => t.i === CTR)) return { err: 'Le premier mot doit passer par le tour, au centre.' };
+  if (dir) { const is = pl.map(t => t.i).sort((x, y) => x - y); for (let k = is[0]; k <= is[is.length - 1]; k += dir) if (nb[k] === '.') return { err: 'Il y a un trou dans ton mot.' } }
+  const fresh = new Set(pl.map(t => t.i));
+  const span = (i, d) => {
+    const same = (a, c) => d === N || Math.floor(a / N) === Math.floor(c / N);
+    let s = i; while (s - d >= 0 && same(s, s - d) && nb[s - d] !== '.') s -= d;
+    let e = i; while (e + d < N * N && same(e, e + d) && nb[e + d] !== '.') e += d;
+    const out = []; for (let k = s; k <= e; k += d) out.push(k); return out;
+  };
+  const main = dir || (span(pl[0].i, 1).length > 1 ? 1 : N);
+  const cross = main === 1 ? N : 1;
+  const words = [];
+  const mw = span(pl[0].i, main); if (mw.length > 1) words.push(mw);
+  for (const t of pl) { const w = span(t.i, cross); if (w.length > 1) words.push(w) }
+  if (!words.length) return { err: empty ? 'Un mot fait au moins 2 lettres.' : 'Ton mot doit toucher une lettre déjà posée.' };
+  if (!empty && !words.some(w => w.some(k => !fresh.has(k)))) return { err: 'Ton mot doit toucher une lettre déjà posée.' };
+  let pts = 0; const ws = [];
+  for (const w of words) {
+    let s = 0, m = 1;
+    for (const k of w) {
+      const ch = nb[k]; let v = ch === ch.toLowerCase() ? 0 : VAL[ch];
+      if (fresh.has(k)) { const bo = BONUS[k]; if (bo === 'L2') v *= 2; if (bo === 'L3') v *= 3; if (bo === 'M2') m *= 2; if (bo === 'M3') m *= 3 }
+      s += v;
+    }
+    s *= m; pts += s;
+    ws.push({ w: w.map(k => nb[k].toUpperCase()).join(''), p: s });
+  }
+  if (pl.length === 7) pts += 40;
+  const bad = ws.filter(x => !isWord(g, x.w)).map(x => x.w);
+  return { ok: !bad.length, bad, ws, pts, nb: nb.join(''), full: pl.length === 7 };
+}
+
+// apply a move for player p (index) to a copy of g; tiles = [{i,ch,j}] ; rackLeft = string remaining in hand
+function applyMove(g, p, tiles, rackLeft, a, extraWords){
+  const o = structuredClone(g);
+  let bag = o.bag, hand = rackLeft;
+  const need = 7 - hand.length, draw = bag.slice(Math.max(0, bag.length - need));
+  bag = bag.slice(0, bag.length - draw.length); hand += draw;
+  o.board = a.nb; o.bag = bag; o.racks[p] = hand;
+  o.scores[p] += a.pts; o.zero = 0; o.turn = 1 - p; o.pending = null;
+  if (extraWords && extraWords.length) o.extra = [...new Set([...(o.extra || []), ...extraWords])];
+  o.last = tiles.map(t => t.i);
+  log(o, { by: p, k: 'play', w: a.ws.map(x => x.w), p: a.pts, full: a.full, ok: extraWords && extraWords.length ? extraWords : undefined });
+  if (!bag.length && !hand.length) {
+    const q = 1 - p, v = rackVal(o.racks[q]);
+    o.scores[p] += v; o.scores[q] -= v; finish(o, 'Plus de tuiles : ' + o.p[p] + ' a tout posé.');
+  }
+  return o;
+}
+function log(o, e){ e.t = Date.now(); o.log = [...(o.log || []), e].slice(-300); o.updated = e.t }
+function finish(o, why){
+  o.status = 'over'; o.why = why; o.pending = null;
+  o.winner = o.scores[0] === o.scores[1] ? -1 : (o.scores[0] > o.scores[1] ? 0 : 1);
+}
+function zeroTurn(o){
+  o.zero = (o.zero || 0) + 1;
+  if (o.zero >= 6) { for (const q of [0, 1]) o.scores[q] -= rackVal(o.racks[q]); finish(o, '6 tours sans points d\'affilée.') }
+}
+
+// ---------- db ----------
+async function save(id, mutate){
+  if (busy) return; busy = true;
+  try {
+    const ref = db.doc('games/' + id);
+    const snap = await ref.get();
+    if (!snap.exists) throw new Error('missing');
+    const g = snap.data();
+    const out = mutate(g);
+    if (!out) return;
+    await ref.set(out);
+    games.set(id, out);
+  } catch (e) {
+    say(e && e.code === 'permission-denied' ? "La base de données a refusé l'enregistrement." : "L'enregistrement a échoué. Vérifie ta connexion et réessaie.", true);
+  } finally { busy = false; render() }
+}
+function listen(){
+  if (unsub) unsub();
+  if (!db || !me) return;
+  let timer = setTimeout(() => { const n = $('netnote'); n.hidden = false; n.textContent = 'Les parties ne se chargent pas encore. Vérifie ta connexion.' }, 10000);
+  unsub = db.collection('games').where('pk', 'array-contains', meK).onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('netnote').hidden = true; loaded = true }
+    const prev = new Map(games);
+    games = new Map(snap.docs.map(d => [d.id, d.data()]));
+    for (const [id, g] of games) {
+      const s = state(g), was = prev.get(id);
+      if (was && (s === 'mine' || s === 'judge') && state(was) !== s) banner(s === 'judge' ? g.p[1 - idx(g)] + ' conteste un mot : à toi de juger' : "C'est ton tour contre " + g.p[1 - idx(g)]);
+    }
+    render();
+  }, err => { clearTimeout(timer); const n = $('netnote'); n.hidden = false; n.textContent = 'Connexion aux parties perdue. Recharge la page.' });
+  db.collection('pseudos').get().then(s => { $('known').innerHTML = s.docs.map(d => d.data().name).filter(n => key(n || '') !== meK).map(n => '<option value="' + esc(n) + '">').join('') }).catch(() => {});
+}
+async function register(){
+  try { const r = db.doc('pseudos/' + encodeURIComponent(meK).replace(/%/g, '_')); const s = await r.get(); if (!s.exists) await r.set({ name: me }) } catch (e) {}
+}
+
+// ---------- routing ----------
+function route(){
+  const h = location.hash.slice(1);
+  curId = h.startsWith('p-') ? h.slice(2) : null;
+  placed = []; sel = null; xmode = false; xsel.clear(); rk = []; say('');
+  render();
+}
+window.addEventListener('hashchange', route);
+
+// ---------- render ----------
+function render(){
+  const login = !me;
+  $('vLogin').hidden = !login; $('who').hidden = login;
+  $('who').textContent = me ? me + ' · changer' : '';
+  const g = curId && games.get(curId);
+  $('vHome').hidden = login || !!g;
+  $('vGame').hidden = login || !g;
+  if (login) return;
+  if (!db) { $('netnote').hidden = false; $('netnote').textContent = dbErr || (window.BARBOTINE_FIREBASE ? 'Connexion à la base de données…' : "Le jeu n'est pas encore relié à sa base de données.") }
+  if (g) renderGame(g); else renderHome();
+  const n = [...games.values()].filter(x => ['mine', 'judge'].includes(state(x))).length;
+  document.title = (n ? '(' + n + ') ' : '') + 'Barbotine';
+}
+function renderHome(){
+  const all = [...games.entries()].sort((a, b) => b[1].updated - a[1].updated);
+  const grp = { mine: [], wait: [], over: [] };
+  for (const e of all) { const s = state(e[1]); grp[s === 'judge' || s === 'mine' ? 'mine' : s === 'over' ? 'over' : 'wait'].push(e) }
+  $('nMine').textContent = grp.mine.length;
+  $('heroTxt').textContent = grp.mine.length > 1 ? "parties où c'est ton tour" : "partie où c'est ton tour";
+  const row = ([id, g]) => {
+    const i = idx(g), o = 1 - i, s = state(g);
+    const st = { mine: "À toi de jouer", judge: g.p[o] + ' conteste un mot : à toi de juger', wait: 'Au tour de ' + g.p[o], waitjudge: g.p[o] + ' juge ton mot contesté',
+      over: g.winner === -1 ? 'Égalité' : (g.winner === i ? 'Gagnée' : 'Perdue') }[s];
+    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="opp">' + (s === 'mine' || s === 'judge' ? '<span class="dot"></span>' : '') + 'contre ' + esc(g.p[o]) + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
+  };
+  const sec = (t, a) => a.length ? '<div class="sect">' + t + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
+  $('lists').innerHTML = (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
+    sec("À ton tour", grp.mine) + sec('En attente', grp.wait) + sec('Terminées', grp.over.slice(0, 20));
+}
+function syncRack(g){
+  const r = g.racks[idx(g)] || '';
+  if ([...rk].sort().join('') !== [...r].sort().join('')) { rk = [...r]; placed = []; sel = null; xsel.clear() }
+}
+function renderGame(g){
+  syncRack(g);
+  const i = idx(g), o = 1 - i, s = state(g);
+  $('players').innerHTML = [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + '"><div class="n">' + (k === i ? 'Toi' : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div>').join('');
+  const pend = g.pending, pmap = new Map((pend ? pend.tiles : []).map(t => [t.i, t]));
+  const pl = new Map(placed.map(t => [t.i, t]));
+  const a = s === 'mine' && placed.length ? analyze(g, placed) : null;
+  const badCells = new Set();
+  const last = new Set(g.last || []);
+  let h = '';
+  for (let k = 0; k < N * N; k++) {
+    const b = g.board[k], bo = BONUS[k];
+    let inner = '';
+    let ch = null, cls = '';
+    if (b !== '.') { ch = b; cls = last.has(k) ? ' last' : '' }
+    else if (pl.has(k)) { const t = pl.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' new' + (a && a.ok === false ? ' bad' : '') }
+    else if (pmap.has(k)) { const t = pmap.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' pend' }
+    if (ch) { const j = ch === ch.toLowerCase(); inner = '<span class="t' + cls + (j ? ' j' : '') + '">' + ch.toUpperCase() + (j ? '' : '<sub>' + VAL[ch] + '</sub>') + '</span>' }
+    else if (k === CTR) inner = '<svg width="60%" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#fff5e0" stroke-width="2"/><circle cx="10" cy="10" r="2.5" fill="#fff5e0"/></svg>';
+    h += '<button class="c ' + bo + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? ', centre' : '') + '">' + inner + '</button>';
+  }
+  $('board').innerHTML = h;
+  const used = new Set(placed.map(t => t.r));
+  $('rack').innerHTML = rk.map((c, r) => '<button class="rt' + (used.has(r) ? ' used' : '') + (sel === r ? ' sel' : '') + (xsel.has(r) ? ' x' : '') + '" data-r="' + r + '" aria-label="Tuile ' + (c === '?' ? 'blanche' : c) + '">' + (c === '?' ? '' : c + '<sub>' + VAL[c] + '</sub>') + '</button>').join('');
+  // actions
+  let acts = '';
+  if (s === 'mine') {
+    if (xmode) acts = '<button data-a="xcancel">Annuler</button><button class="main" data-a="xgo"' + (xsel.size ? '' : ' disabled') + '>Échanger ' + (xsel.size || '') + '</button>';
+    else if (placed.length) {
+      acts = '<button data-a="recall">Reprendre</button>';
+      if (a && a.ok) acts += '<button class="main" data-a="play">Valider · ' + a.pts + ' pts</button>';
+      else if (a && a.bad && a.bad.length) acts += '<button class="main" data-a="contest">Contester</button>';
+    } else acts = '<button data-a="shuffle">Mélanger</button><button data-a="xmode"' + (g.bag.length >= 7 ? '' : ' disabled') + '>Échanger</button><button data-a="pass">Passer</button>';
+  } else if (s === 'over') acts = '<button class="main" data-a="rematch">Revanche</button>';
+  else acts = '<button data-a="shuffle">Mélanger</button>';
+  if (s !== 'over') acts += '<button data-a="quit">Abandonner</button>';
+  $('acts').innerHTML = acts;
+  // message
+  if (busy) {}
+  else if (s === 'mine') {
+    if (!dict) say('Chargement du dictionnaire…');
+    else if (xmode) say('Touche les tuiles à remettre dans le sac.');
+    else if (!placed.length) say(sel !== null ? 'Touche une case du plateau.' : "C'est ton tour : touche une tuile puis une case.");
+    else if (a.err) say(a.err, true);
+    else if (!a.ok) say((a.bad.length > 1 ? 'Pas dans le dictionnaire : ' : 'Pas dans le dictionnaire : ') + a.bad.join(', ') + '. Tu peux contester.', true);
+    else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? ' · fournée complète +40' : ''));
+  } else if (s === 'wait') say('Au tour de ' + g.p[o] + '. Tu peux revenir plus tard.');
+  else if (s === 'waitjudge') say(g.p[o] + ' doit accepter ou refuser ton mot contesté.');
+  else if (s === 'judge') say(g.p[o] + ' conteste un mot : décide au-dessus du plateau.');
+  else if (s === 'over') say((g.winner === -1 ? 'Égalité ! ' : g.winner === i ? 'Tu as gagné ! ' : g.p[o] + ' a gagné. ') + (g.why || ''));
+  // pending card
+  const pc = $('pend');
+  if (pend) {
+    pc.hidden = false;
+    pc.innerHTML = '<h2 style="font-size:18px">Mot contesté</h2><p>' + esc(g.p[pend.by]) + ' propose <b>' + pend.bad.map(esc).join(', ') + '</b>, absent du dictionnaire, pour ' + pend.pts + ' points.</p>' +
+      (s === 'judge' ? '<div class="row"><button data-a="refuse" style="flex:1">Refuser</button><button class="main" data-a="accept" style="flex:1">Accepter</button></div>' : '<p class="muted">En attente de la décision de ' + esc(g.p[1 - pend.by]) + '.</p>');
+  } else pc.hidden = true;
+  $('gInfo').textContent = 'Sac : ' + g.bag.length + ' tuile' + (g.bag.length > 1 ? 's' : '') + ' · ' + g.p[o] + ' a ' + g.racks[o].length + ' tuiles';
+  const lg = (g.log || []).slice().reverse().slice(0, 60);
+  $('log').innerHTML = lg.length ? lg.map(e => {
+    const who = e.by === i ? 'Toi' : g.p[e.by];
+    const t = { play: (e.w || []).join(', ') + (e.full ? ' (fournée complète)' : '') + (e.ok ? ' · contesté, accepté' : ''), pass: 'passe', swap: 'échange ' + e.n + ' tuile' + (e.n > 1 ? 's' : ''), refused: 'mot contesté refusé : ' + (e.w || []).join(', '), quit: 'abandonne' }[e.k] || '';
+    return '<li><span>' + esc(who) + ' · ' + esc(t) + '</span><b>' + (e.k === 'play' ? e.p : '') + '</b></li>';
+  }).join('') : '<li class="muted">Aucun coup pour l\'instant.</li>';
+}
+
+// ---------- interactions ----------
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault(); const v = $('pseudo').value.trim().replace(/\s+/g, ' ');
+  if (!v) return; me = v; meK = key(v); store.set('barbotine.pseudo', me);
+  games = new Map(); loaded = false; listen(); if (db) register(); render();
+});
+$('who').addEventListener('click', () => { $('pseudo').value = me; me = ''; meK = ''; if (unsub) unsub(); games = new Map(); location.hash = ''; render() });
+$('back').addEventListener('click', () => { location.hash = '' });
+$('lists').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
+$('newForm').addEventListener('submit', async e => {
+  e.preventDefault(); const v = $('opp').value.trim().replace(/\s+/g, ' ');
+  if (!v || !db) return;
+  if (key(v) === meK) { $('newErr').textContent = "Choisis le pseudo de ton adversaire, pas le tien."; return }
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  let bag = newBag(); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
+  const now = Date.now();
+  const g = { p: [me, v], pk: [meK, key(v)], board: '.'.repeat(N * N), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: 'active', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
+  try { await db.doc('games/' + id).set(g); games.set(id, g); $('opp').value = ''; $('newErr').textContent = ''; location.hash = 'p-' + id }
+  catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? "La base de données a refusé la création de la partie." : 'La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.' }
+});
+let jPend = null;
+$('board').addEventListener('click', e => {
+  const c = e.target.closest('[data-k]'); if (!c) return;
+  const g = games.get(curId); if (!g || state(g) !== 'mine' || xmode) return;
+  const k = +c.dataset.k;
+  const at = placed.findIndex(t => t.i === k);
+  if (at >= 0) { sel = null; placed.splice(at, 1); render(); return }
+  if (g.board[k] !== '.' || sel === null) return;
+  const ch = rk[sel];
+  if (ch === '?') { jPend = { i: k, r: sel }; $('jo').hidden = false; $('jl').querySelector('button').focus(); return }
+  placed.push({ i: k, ch, j: false, r: sel }); sel = nextSel(); render();
+});
+function nextSel(){ return null }
+$('jl').innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => '<button data-l="' + l + '">' + l + '</button>').join('');
+$('jl').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b || !jPend) return; placed.push({ i: jPend.i, ch: b.dataset.l, j: true, r: jPend.r }); jPend = null; sel = null; $('jo').hidden = true; render() });
+$('joCancel').addEventListener('click', () => { jPend = null; $('jo').hidden = true });
+$('rack').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]'); if (!b) return; const r = +b.dataset.r;
+  if (xmode) { xsel.has(r) ? xsel.delete(r) : xsel.add(r); render(); return }
+  if (placed.some(t => t.r === r)) return;
+  if (sel === null) sel = r; else if (sel === r) sel = null; else { [rk[sel], rk[r]] = [rk[r], rk[sel]]; sel = null }
+  render();
+});
+let cfGo = null;
+function confirmBox(t, p, go){ $('cfT').textContent = t; $('cfP').textContent = p; cfGo = go; $('cf').hidden = false; $('cfYes').focus() }
+$('cfNo').addEventListener('click', () => { $('cf').hidden = true; cfGo = null });
+$('cfYes').addEventListener('click', () => { $('cf').hidden = true; const f = cfGo; cfGo = null; if (f) f() });
+const leftAfter = () => { const used = new Set(placed.map(t => t.r)); return rk.filter((_, r) => !used.has(r)).join('') };
+const sameState = (g, snap) => g.updated === snap.updated && JSON.stringify(g.racks) === JSON.stringify(snap.racks);
+
+$('acts').addEventListener('click', e => act(e.target.closest('[data-a]')));
+$('pend').addEventListener('click', e => act(e.target.closest('[data-a]')));
+function act(b){
+  if (!b || busy) return;
+  const g = games.get(curId); if (!g) return;
+  const i = idx(g), a = b.dataset.a, id = curId;
+  if (a === 'shuffle') { const keep = new Set(placed.map(t => t.r)); if (!placed.length) { shuffle(rk); sel = null } render(); return }
+  if (a === 'recall') { placed = []; sel = null; render(); return }
+  if (a === 'xmode') { xmode = true; placed = []; sel = null; render(); return }
+  if (a === 'xcancel') { xmode = false; xsel.clear(); render(); return }
+  if (a === 'play' || a === 'contest') {
+    const an = analyze(g, placed); if (an.err) return;
+    if (a === 'play' && !an.ok) return;
+    const tiles = placed.map(t => ({ i: t.i, ch: t.ch, j: t.j })), left = leftAfter(), base = g;
+    const go = () => save(id, cur => {
+      if (!sameState(base, cur) || cur.turn !== i || cur.status !== 'active' || cur.pending) { say('La partie a changé entre-temps, vérifie le plateau.', true); return null }
+      const an2 = analyze(cur, placed);
+      placed = []; sel = null;
+      if (a === 'play') return applyMove(cur, i, tiles, left, an2);
+      const o = structuredClone(cur); o.pending = { by: i, tiles, left, bad: an2.bad, pts: an2.pts }; o.updated = Date.now(); return o;
+    });
+    if (a === 'contest') confirmBox('Contester ' + an.bad.join(', ') + ' ?', g.p[1 - i] + ' devra accepter ou refuser ce mot. S\'il est accepté, il vaudra ' + an.pts + ' points et restera valable pour toute la partie.', go);
+    else go();
+    return;
+  }
+  if (a === 'accept' || a === 'refuse') {
+    save(id, cur => {
+      const p = cur.pending; if (!p || p.by === i) return null;
+      if (a === 'refuse') { const o = structuredClone(cur); o.pending = null; log(o, { by: p.by, k: 'refused', w: p.bad }); return o }
+      const withExtra = Object.assign({}, cur, { extra: [...(cur.extra || []), ...p.bad] });
+      const an = analyze(withExtra, p.tiles);
+      if (an.err || !an.ok) return null;
+      return applyMove(withExtra, p.by, p.tiles, p.left, an, p.bad);
+    });
+    return;
+  }
+  if (a === 'pass') { confirmBox('Passer ton tour ?', 'Après 6 tours sans points d\'affilée, la partie s\'arrête.', () => save(id, cur => { if (cur.turn !== i || cur.pending || cur.status !== 'active') return null; const o = structuredClone(cur); o.turn = 1 - i; log(o, { by: i, k: 'pass' }); zeroTurn(o); return o })); return }
+  if (a === 'xgo') {
+    const give = [...xsel].map(r => rk[r]).join(''), keep = rk.filter((_, r) => !xsel.has(r)).join(''), base = g;
+    save(id, cur => {
+      if (!sameState(base, cur) || cur.turn !== i || cur.pending || cur.bag.length < 7) return null;
+      const o = structuredClone(cur);
+      const draw = o.bag.slice(-give.length); o.bag = shuffle([...o.bag.slice(0, -give.length) + give]).join('');
+      o.racks[i] = keep + draw; o.turn = 1 - i; log(o, { by: i, k: 'swap', n: give.length }); zeroTurn(o);
+      xmode = false; xsel.clear(); return o;
+    });
+    return;
+  }
+  if (a === 'quit') { confirmBox('Abandonner cette partie ?', g.p[1 - i] + ' sera déclarée gagnante.', () => save(id, cur => { if (cur.status !== 'active') return null; const o = structuredClone(cur); log(o, { by: i, k: 'quit' }); finish(o, 'Abandon de ' + o.p[i] + '.'); o.winner = 1 - i; return o })); return }
+  if (a === 'rematch') { $('opp').value = g.p[1 - i]; location.hash = ''; setTimeout(() => $('newForm').requestSubmit(), 0); return }
+}
+
+
+// ---------- drag and drop ----------
+let drag = null, dragEnd = 0;
+function canMove(){ const g = games.get(curId); return g && state(g) === 'mine' && !xmode && !busy }
+document.addEventListener('pointerdown', e => {
+  dragEnd = 0;
+  if (!canMove() || (e.button && e.button !== 0)) return;
+  const rt = e.target.closest('#rack .rt:not(.used)'), c = e.target.closest('#board .c.mv');
+  if (!rt && !c) return;
+  drag = rt ? { from: 'rack', r: +rt.dataset.r, el: rt } : { from: 'board', i: +c.dataset.k, el: c.querySelector('.t') };
+  drag.x = e.clientX; drag.y = e.clientY; drag.on = false;
+});
+function dropTarget(x, y){ const el = document.elementFromPoint(x, y); return el ? (el.closest('#board .c') || el.closest('#rack .rt') || el.closest('#rack')) : null }
+let hot = null;
+document.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.on) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    drag.on = true; sel = null;
+    const r = drag.el.getBoundingClientRect(), w = Math.max(r.width, 44);
+    const gh = document.createElement('div'); gh.className = 'rt ghost';
+    gh.innerHTML = drag.el.innerHTML; gh.style.width = w + 'px'; gh.style.height = w + 'px'; gh.style.fontSize = (w * .55) + 'px';
+    document.body.appendChild(gh); drag.gh = gh; drag.el.classList.add('dragging');
+  }
+  e.preventDefault();
+  drag.gh.style.left = e.clientX + 'px'; drag.gh.style.top = e.clientY + 'px';
+  const t = dropTarget(e.clientX, e.clientY), c = t && t.classList.contains('c') ? t : null;
+  if (hot !== c) { if (hot) hot.classList.remove('drop'); hot = c; if (c) c.classList.add('drop') }
+}, { passive: false });
+function endDrag(e, cancel){
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (hot) { hot.classList.remove('drop'); hot = null }
+  if (!d.on) return;
+  dragEnd = Date.now(); d.gh.remove(); d.el.classList.remove('dragging');
+  if (cancel) return render();
+  const g = games.get(curId), t = dropTarget(e.clientX, e.clientY);
+  if (!g || !t) return render();
+  if (t.classList.contains('c')) {
+    const k = +t.dataset.k;
+    if (g.board[k] !== '.') return render();
+    const here = placed.findIndex(p => p.i === k);
+    if (d.from === 'board') {
+      const me = placed.find(p => p.i === d.i);
+      if (here >= 0) placed[here].i = d.i;
+      me.i = k;
+    } else {
+      if (here >= 0) placed.splice(here, 1);
+      if (rk[d.r] === '?') { jPend = { i: k, r: d.r }; $('jo').hidden = false; render(); return }
+      placed.push({ i: k, ch: rk[d.r], j: false, r: d.r });
+    }
+  } else {
+    if (d.from === 'board') placed = placed.filter(p => p.i !== d.i);
+    else if (t.dataset.r !== undefined) { const r = +t.dataset.r; if (r !== d.r && !placed.some(p => p.r === r)) [rk[d.r], rk[r]] = [rk[r], rk[d.r]] }
+  }
+  render();
+}
+document.addEventListener('pointerup', e => endDrag(e, false));
+document.addEventListener('pointercancel', e => endDrag(e, true));
+document.addEventListener('click', e => { if (Date.now() - dragEnd < 400) { e.stopPropagation(); e.preventDefault() } }, true);
+
+// ---------- start ----------
+route();
+(async () => {
+  try { if (window.BARBOTINE_FIREBASE && window.makeDb) db = await makeDb(window.BARBOTINE_FIREBASE) }
+  catch (e) { db = null; dbErr = 'La base de données ne répond pas (' + (e && e.code || 'erreur') + '). Recharge la page.' }
+  if (db && me) { register(); listen() }
+  render();
+})();
+setInterval(() => { if (!curId && me) renderHome() }, 60000);
+}
+</script>
+</body>
+</html>
