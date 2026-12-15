@@ -1,16 +1,28 @@
 {
+  "id": "./",
   "name": "Barbotine",
   "short_name": "Barbotine",
-  "description": "Jeu de lettres à deux, ambiance atelier de poterie.",
+  "description": "Jeu de lettres à deux, au tour par tour, ambiance atelier de poterie.",
   "lang": "fr",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#fffaf2",
   "theme_color": "#fffaf2",
+  "categories": ["games", "entertainment"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nouvelle partie", "short_name": "Nouvelle", "url": "./#new", "icons": [{ "src": "icons/shortcut-new.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Mes parties", "short_name": "Parties", "url": "./", "icons": [{ "src": "icons/shortcut-list.png", "sizes": "96x96", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "icons/shot-jeu.png", "sizes": "1082x2202", "type": "image/png", "form_factor": "narrow", "label": "Une partie en cours sur le plateau 15 × 15" },
+    { "src": "icons/shot-accueil.png", "sizes": "1082x2202", "type": "image/png", "form_factor": "narrow", "label": "L'accueil : parties, mot du jour et statistiques" }
   ]
 }

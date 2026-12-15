@@ -134,6 +134,11 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #jl button{padding:0;border-radius:12px;font:700 20px Figtree,sans-serif}
 #banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));pointer-events:none;transform:translateX(-50%);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink);padding:12px 18px;border-radius:18px;font-weight:700;z-index:10;box-shadow:0 8px 28px #3b211833;max-width:92vw}
 #banner[hidden]{display:none}
+#installBtn{margin:10px 8px 0 0;min-height:36px;font-size:14px;background:var(--acc);color:#fff}
+#iosHint{margin:10px 0 0}
+#updBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:8px 8px 8px 16px;border-radius:999px;box-shadow:0 8px 24px #0004;font-size:14px;font-weight:600;white-space:nowrap}
+#updBar[hidden]{display:none}
+#updBar button{min-height:34px;font-size:14px;background:#fff;color:var(--ink)}
 #badgeOn{margin-top:10px;min-height:36px;font-size:14px;background:#fde8e4;color:#b3261e}
 #lastMv{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--soft);text-align:center;margin-top:-2px}
 #lastMv:empty{display:none}
@@ -197,7 +202,7 @@ main{padding:6px 4px 20px}
   <section id="vHome" class="view" hidden>
     <div id="homeGrid">
       <div>
-        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer la pastille rouge sur l'icône</button></div>
+        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer la pastille rouge sur l'icône</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
         <p id="netnote" hidden></p>
         <div id="lists"></div>
       </div>
@@ -278,6 +283,7 @@ main{padding:6px 4px 20px}
   </div>
 </div>
 <div id="banner" role="status" hidden></div>
+<div id="updBar" hidden>Nouvelle version disponible <button id="updGo">Recharger</button></div>
 <script src="config.js"></script>
 <script src="fb.js"></script>
 
@@ -494,6 +500,7 @@ function route(){
   curId = h.startsWith('p-') ? h.slice(2) : null;
   placed = []; sel = null; xmode = false; xsel.clear(); rk = []; say('');
   render();
+  if (h === 'new' && me) { history.replaceState(null, '', location.pathname); setTimeout(() => { $('opp').scrollIntoView({ block: 'center' }); $('opp').focus() }, 100) }
 }
 window.addEventListener('hashchange', route);
 
@@ -871,7 +878,19 @@ $('chatForm').addEventListener('submit', async e => {
 $('lastMv').addEventListener('click', e => { if (e.target.closest('#replay')) { flashUntil = Date.now() + 2300; render() } });
 
 // ---------- icône ----------
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if ('serviceWorker' in navigator) {
+  const hadCtl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => { setInterval(() => reg.update().catch(() => {}), 30 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}) }) }).catch(() => {});
+  // Une nouvelle version a pris la main : proposer de recharger (sans interrompre un coup en cours).
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtl) $('updBar').hidden = false });
+}
+$('updGo').addEventListener('click', () => location.reload());
+let installEv = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('installBtn').hidden = false });
+window.addEventListener('appinstalled', () => { installEv = null; $('installBtn').hidden = true });
+$('installBtn').addEventListener('click', async () => { if (!installEv) return; installEv.prompt(); try { await installEv.userChoice } catch (e) {} installEv = null; $('installBtn').hidden = true });
+if (!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent) && !/CriOS|FxiOS/.test(navigator.userAgent)) $('iosHint').hidden = false;
 $('badgeOn').addEventListener('click', async () => { try { await Notification.requestPermission() } catch (e) {} badge() });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) badge() });
 
