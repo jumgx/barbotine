@@ -202,7 +202,7 @@ main{padding:6px 4px 20px}
   <section id="vHome" class="view" hidden>
     <div id="homeGrid">
       <div>
-        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer la pastille rouge sur l'icône</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
+        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
         <p id="netnote" hidden></p>
         <div id="lists"></div>
       </div>
@@ -283,6 +283,15 @@ main{padding:6px 4px 20px}
   </div>
 </div>
 <div id="banner" role="status" hidden></div>
+<div id="inst" class="ov" hidden>
+  <div class="card" style="text-align:center">
+    <img src="icons/icon-192.png" width="84" height="84" alt="" style="border-radius:20px;box-shadow:0 6px 18px #3b211833">
+    <h2 style="margin:14px 0 6px">Installe Barbotine</h2>
+    <p class="muted" style="margin:0 0 14px">Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).</p>
+    <ol id="instSteps" style="text-align:left;margin:0 0 16px;padding-left:22px;display:grid;gap:8px"></ol>
+    <div class="row"><button id="instLater" style="flex:1">Plus tard</button><button id="instGo" class="main" style="flex:1">Installer</button></div>
+  </div>
+</div>
 <div id="updBar" hidden>Nouvelle version disponible <button id="updGo">Recharger</button></div>
 <script src="config.js"></script>
 <script src="fb.js"></script>
@@ -454,7 +463,11 @@ function listen(){
     games = new Map(snap.docs.map(d => [d.id, d.data()]));
     for (const [id, g] of games) {
       const s = state(g), was = prev.get(id);
-      if (was && id !== curId && (s === 'mine' || s === 'judge') && state(was) !== s) banner(s === 'judge' ? g.p[1 - idx(g)] + ' conteste un mot : à toi de juger' : "C'est ton tour contre " + g.p[1 - idx(g)]);
+      if (was && (s === 'mine' || s === 'judge') && state(was) !== s) {
+        const t = s === 'judge' ? g.p[1 - idx(g)] + ' conteste un mot : à toi de juger' : "C'est ton tour contre " + g.p[1 - idx(g)];
+        if (id !== curId) banner(t);
+        alertTurn(id, t);
+      }
     }
     badge();
     housekeeping();
@@ -519,13 +532,31 @@ function render(){
   const n = [...games.values()].filter(x => ['mine', 'judge'].includes(state(x))).length;
   document.title = (n ? '(' + n + ') ' : '') + 'Barbotine';
 }
+// ---------- alertes : son, vibration, notification ----------
+let actx = null;
+document.addEventListener('pointerdown', () => { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume() } catch (e) {} }, { capture: true });
+function chime(){
+  if (!actx || actx.state !== 'running') return;
+  const t0 = actx.currentTime;
+  [[659.25, 0], [987.77, .13]].forEach(([f, d]) => {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(.22, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + d + .55);
+    o.start(t0 + d); o.stop(t0 + d + .6);
+  });
+}
+async function alertTurn(id, text){
+  if (!document.hidden) { chime(); if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]) } catch (e) {} return }
+  if (!window.Notification || Notification.permission !== 'granted' || !('serviceWorker' in navigator)) return;
+  try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Barbotine', { body: text, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'turn-' + id, renotify: true, vibrate: [200, 100, 200], data: { url: './#p-' + id } }) } catch (e) {}
+}
 function badge(){
   const n = [...games.values()].filter(g => { const s = state(g); return s === 'mine' || s === 'judge' }).length;
   document.title = n ? '(' + n + ') Barbotine' : 'Barbotine';
   favDot(n > 0);
   if ('setAppBadge' in navigator) { try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}) } catch (e) {} }
   const b = $('badgeOn');
-  if (b) b.hidden = !('setAppBadge' in navigator && window.Notification && Notification.permission === 'default' && navigator.standalone === true);
+  if (b) b.hidden = !(window.Notification && Notification.permission === 'default' && (navigator.standalone === true || !/iPhone|iPad|iPod/.test(navigator.userAgent)));
 }
 let favBase = null, favOn = null;
 function favDot(on){
@@ -890,7 +921,26 @@ let installEv = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('installBtn').hidden = false });
 window.addEventListener('appinstalled', () => { installEv = null; $('installBtn').hidden = true });
 $('installBtn').addEventListener('click', async () => { if (!installEv) return; installEv.prompt(); try { await installEv.userChoice } catch (e) {} installEv = null; $('installBtn').hidden = true });
-if (!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent) && !/CriOS|FxiOS/.test(navigator.userAgent)) $('iosHint').hidden = false;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(navigator.userAgent);
+if (!standalone && isIOS && !/CriOS|FxiOS/.test(navigator.userAgent)) $('iosHint').hidden = false;
+// Popin d'incitation à l'installation, à l'ouverture (téléphones seulement, pas plus d'une fois tous les 3 jours).
+const SHARE = '<svg width="16" height="18" viewBox="0 0 16 20" style="vertical-align:-3px" aria-hidden="true"><path d="M8 1v11M4 5l4-4 4 4M3 9H1v10h14V9h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function showInstall(){
+  if (standalone || !(isIOS || isAndroid)) return;
+  if (Date.now() - +(store.get('barbotine.instLater') || 0) < 3 * DAY) return;
+  const st = $('instSteps');
+  if (isIOS && /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)) st.innerHTML = '<li>Ouvre cette page dans <b>Safari</b> (l\'installation ne marche que depuis Safari sur iPhone).</li><li>Touche ' + SHARE + ' <b>Partager</b>, puis <b>Sur l\'écran d\'accueil</b>.</li>';
+  else if (isIOS) st.innerHTML = '<li>Touche ' + SHARE + ' <b>Partager</b> en bas de Safari.</li><li>Choisis <b>Sur l\'écran d\'accueil</b>, puis <b>Ajouter</b>.</li><li>Ouvre Barbotine depuis la nouvelle icône.</li>';
+  else st.innerHTML = installEv ? '' : '<li>Touche le menu <b>⋮</b> de Chrome en haut à droite.</li><li>Choisis <b>Installer l\'application</b> (ou <b>Ajouter à l\'écran d\'accueil</b>).</li>';
+  st.hidden = !st.innerHTML;
+  $('instGo').hidden = !(isAndroid && installEv); $('instLater').textContent = $('instGo').hidden ? 'Compris' : 'Plus tard';
+  $('inst').hidden = false;
+}
+$('instLater').addEventListener('click', () => { store.set('barbotine.instLater', String(Date.now())); $('inst').hidden = true });
+$('instGo').addEventListener('click', async () => { $('inst').hidden = true; if (!installEv) return; installEv.prompt(); try { await installEv.userChoice } catch (e) {} installEv = null; $('installBtn').hidden = true });
+setTimeout(showInstall, isAndroid ? 2500 : 1200);
+window.addEventListener('beforeinstallprompt', () => { if (!$('inst').hidden) showInstall() });
 $('badgeOn').addEventListener('click', async () => { try { await Notification.requestPermission() } catch (e) {} badge() });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) badge() });
 

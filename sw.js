@@ -1,6 +1,6 @@
 // Service worker de Barbotine : jeu disponible hors ligne, mises à jour automatiques.
 // Changer VERSION à chaque mise en ligne qui touche aux fichiers précachés.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CORE = 'barbotine-core-' + VERSION, RUNTIME = 'barbotine-runtime';
 const PRECACHE = ['./', 'index.html', 'config.js', 'fb.js', 'mots.txt', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/shortcut-new.png', 'icons/shortcut-list.png'];
@@ -33,4 +33,11 @@ self.addEventListener('fetch', e => {
   }
   // Tout le reste (Firebase) passe directement par le réseau ; Firestore a son propre cache hors ligne.
 });
-self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.openWindow('./')) });
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) if ('focus' in c) { c.navigate(url).catch(() => {}); return c.focus() }
+    return self.clients.openWindow(url);
+  }));
+});
