@@ -90,16 +90,13 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 .c.drop{box-shadow:inset 0 0 0 2px var(--acc)}
 .c.mv{touch-action:none}
 .t,.rt{background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4)}
-.t{position:absolute;inset:0;border-radius:22%;box-shadow:0 1px 2px #3b211840,inset 0 -1.5px 0 #7f3a251f;display:grid;place-items:center;color:var(--tileink);font:700 4.4cqw/1 Figtree,sans-serif}
-.t sub{position:absolute;right:9%;bottom:5%;font:600 1.8cqw Figtree,sans-serif;opacity:.6}
+.t{position:absolute;inset:0;border-radius:22%;box-shadow:0 1px 2px #3b211840,inset 0 -1.5px 0 #7f3a251f;display:grid;place-items:center;color:var(--tileink);font:700 5.4cqw/1 Figtree,sans-serif}
+.t sub{position:absolute;right:9%;bottom:5%;font:700 2.1cqw Figtree,sans-serif;opacity:.6}
 .t.j{color:#2d7f86}
 .t.new{color:#b35437;background:linear-gradient(180deg,#fff,#fbeee6);box-shadow:0 0 0 1.5px #b35437,0 2px 4px #b354374d}
 .t.bad{color:#b3261e;box-shadow:0 0 0 1.5px #b3261e}
 .t.last{box-shadow:0 1px 2px #3b211840,0 0 0 1.5px #c88a2a}
 .t.pend{box-shadow:0 0 0 1.5px #c88a2a}
-#legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px auto 0;font-size:13px;color:var(--soft);max-width:600px}
-#legend span{display:inline-flex;align-items:center;gap:6px}
-#legend i{font:800 10px/1 Figtree,sans-serif;font-style:normal;border-radius:6px;padding:4px 5px}
 .dock{margin-top:14px;padding:14px;border-radius:24px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 3px #3b211814;max-width:600px;margin-inline:auto}
 #rack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:440px;margin:0 auto;min-height:48px}
 .rt{aspect-ratio:1;position:relative;border-radius:24%;box-shadow:0 2px 6px #3b211829,inset 0 -2px 0 #7f3a251a;color:var(--tileink);font:700 clamp(22px,6.4vw,30px)/1 Figtree,sans-serif;padding:0;display:grid;place-items:center;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -109,10 +106,11 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 .rt.used{visibility:hidden}
 .ghost{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-60%) scale(1.08);box-shadow:0 12px 28px #3b211859;opacity:.96}
 .dragging{opacity:.3}
-#acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-#acts button{flex:1 1 auto;min-height:48px}
-#acts button.main{flex:2 1 auto}
-#msg{min-height:22px;text-align:center;margin-top:12px;font-weight:600;font-size:15px;color:var(--soft)}
+#acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#acts button{flex:0 1 auto;min-height:34px;padding:0 14px;font-size:14px;font-weight:600}
+#acts button.main{flex:1 1 auto;min-height:44px;font-size:16px}
+#quit{justify-self:end;background:none;color:var(--soft);font-size:13px;font-weight:500;min-height:36px;padding:0 6px}
+#msg{min-height:20px;text-align:center;margin-top:8px;font-weight:600;font-size:14px;line-height:1.3;color:var(--soft)}
 #msg.err{color:#b3261e}
 #side{display:grid;gap:12px}
 #pend{box-shadow:0 0 0 2px #c88a2a}
@@ -126,6 +124,17 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));pointer-events:none;transform:translateX(-50%);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink);padding:12px 18px;border-radius:18px;font-weight:700;z-index:10;box-shadow:0 8px 28px #3b211833;max-width:92vw}
 #banner[hidden]{display:none}
 #netnote{font-size:14px;margin:8px 4px 0;color:var(--soft)}
+@media(max-width:620px){
+main{padding:6px 4px 20px}
+#vGame #gTop{gap:6px;margin-bottom:6px;padding:0 4px}
+#board{padding:4px;gap:1.5px;border-radius:14px}
+.c{border-radius:18%;font-size:2.7cqw}
+.pl{padding:5px 10px;gap:8px}.pl .s{font-size:19px}.pl .av{width:26px;height:26px;font-size:13px}
+#players{border-radius:14px;padding:3px}.pl{border-radius:11px}
+.dock{margin-top:8px;padding:10px 10px 8px;border-radius:18px}
+#rack{gap:5px}
+#back{font-size:16px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -182,7 +191,7 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 
   <section id="vGame" class="view" hidden>
     <div id="gTop">
-      <div id="nav"><button id="back" aria-label="Retour à l'accueil">‹ Parties</button><h1 id="gTitle"></h1><span></span></div>
+      <div id="nav"><button id="back" aria-label="Retour à l'accueil">‹ Parties</button><h1 id="gTitle"></h1><button id="quit" data-a="quit">Abandonner</button></div>
       <div id="players"></div>
     </div>
     <div id="gWrap">
@@ -194,7 +203,6 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
           <div id="msg" role="status"></div>
           <div id="acts"></div>
         </div>
-        <div id="legend"><span><i style="background:var(--L2);color:var(--L2t)">LD</i>lettre double</span><span><i style="background:var(--L3);color:var(--L3t)">LT</i>lettre triple</span><span><i style="background:var(--M2);color:var(--M2t)">MD</i>mot double</span><span><i style="background:var(--M3);color:var(--M3t)">MT</i>mot triple</span></div>
       </div>
       <div id="side">
         <div class="card">
@@ -369,7 +377,7 @@ function listen(){
     games = new Map(snap.docs.map(d => [d.id, d.data()]));
     for (const [id, g] of games) {
       const s = state(g), was = prev.get(id);
-      if (was && (s === 'mine' || s === 'judge') && state(was) !== s) banner(s === 'judge' ? g.p[1 - idx(g)] + ' conteste un mot : à toi de juger' : "C'est ton tour contre " + g.p[1 - idx(g)]);
+      if (was && id !== curId && (s === 'mine' || s === 'judge') && state(was) !== s) banner(s === 'judge' ? g.p[1 - idx(g)] + ' conteste un mot : à toi de juger' : "C'est ton tour contre " + g.p[1 - idx(g)]);
     }
     render();
   }, err => { clearTimeout(timer); const n = $('netnote'); n.hidden = false; n.textContent = 'Connexion aux parties perdue. Recharge la page.' });
@@ -467,8 +475,7 @@ function renderGame(g){
     } else acts = '<button data-a="shuffle">Mélanger</button><button data-a="xmode"' + (g.bag.length >= 7 ? '' : ' disabled') + '>Échanger</button><button data-a="pass">Passer</button>';
   } else if (s === 'over') acts = '<button class="main" data-a="rematch">Revanche</button>';
   else acts = '<button data-a="shuffle">Mélanger</button>';
-  if (s !== 'over') acts += '<button data-a="quit">Abandonner</button>';
-  $('acts').innerHTML = acts;
+  $('acts').innerHTML = acts; $('quit').hidden = s === 'over';
   // message
   if (busy) {}
   else if (s === 'mine') {
@@ -549,6 +556,7 @@ const leftAfter = () => { const used = new Set(placed.map(t => t.r)); return rk.
 const sameState = (g, snap) => g.updated === snap.updated && JSON.stringify(g.racks) === JSON.stringify(snap.racks);
 
 $('acts').addEventListener('click', e => act(e.target.closest('[data-a]')));
+$('quit').addEventListener('click', e => act(e.currentTarget));
 $('pend').addEventListener('click', e => act(e.target.closest('[data-a]')));
 function act(b){
   if (!b || busy) return;
