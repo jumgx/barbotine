@@ -449,6 +449,7 @@ async function save(id, mutate){
     if (!out) return;
     await ref.set(out);
     games.set(id, out);
+    pushAfterSave(g, out, id);
   } catch (e) {
     say(e && e.code === 'permission-denied' ? "La base de données a refusé l'enregistrement." : "L'enregistrement a échoué. Vérifie ta connexion et réessaie.", true);
   } finally { busy = false; render() }
@@ -547,8 +548,48 @@ function chime(){
 }
 async function alertTurn(id, text){
   if (!document.hidden) { chime(); if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]) } catch (e) {} return }
+  if (pushOn) return; // la notification arrive déjà par le serveur
   if (!window.Notification || Notification.permission !== 'granted' || !('serviceWorker' in navigator)) return;
   try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Barbotine', { body: text, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'turn-' + id, renotify: true, vibrate: [200, 100, 200], data: { url: './#p-' + id } }) } catch (e) {}
+}
+// ---------- notifications push (appli fermée) ----------
+const PUSH = window.BARBOTINE_PUSH || {};
+let pushOn = false;
+const pushKey = k => 'push/' + encodeURIComponent(k).replace(/%/g, '_');
+const keyBytes = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
+async function pushSubscribe(){
+  if (!PUSH.worker || !PUSH.vapid || !db || !me || !('serviceWorker' in navigator) || !window.Notification || Notification.permission !== 'granted') return;
+  try {
+    const reg = await navigator.serviceWorker.ready; if (!reg.pushManager) return;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(PUSH.vapid) });
+    const j = sub.toJSON(), ref = db.doc(pushKey(meK)), snap = await ref.get();
+    const subs = ((snap.exists && snap.data().subs) || []).filter(x => x.endpoint !== j.endpoint);
+    subs.unshift({ endpoint: j.endpoint, keys: j.keys, t: Date.now() });
+    await ref.set({ name: me, subs: subs.slice(0, 5), updated: Date.now() });
+    pushOn = true;
+  } catch (e) { console.warn('push', e) }
+}
+async function notifyPlayer(k, msg){
+  if (!PUSH.worker || !db || !k || k === meK) return;
+  try {
+    const ref = db.doc(pushKey(k)), snap = await ref.get(); if (!snap.exists) return;
+    const d = snap.data(), subs = d.subs || []; const keep = [];
+    await Promise.all(subs.map(async sub => {
+      try {
+        const r = await fetch(PUSH.worker, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sub, title: msg.title || 'Barbotine', body: msg.body, url: msg.url, tag: msg.tag }) });
+        const o = await r.json(); if (!o.gone) keep.push(sub);
+      } catch (e) { keep.push(sub) }
+    }));
+    if (keep.length !== subs.length) await ref.set({ ...d, subs: keep, updated: Date.now() });
+  } catch (e) {}
+}
+function pushAfterSave(before, out, id){
+  const i = idx(out), o = 1 - i, name = me;
+  if (out.status === 'over' && before.status !== 'over') return notifyPlayer(out.pk[o], { body: 'Partie terminée contre ' + name + ' : ' + out.scores[o] + ' – ' + out.scores[i], url: './#p-' + id, tag: 'turn-' + id });
+  if (out.status !== 'active') return;
+  if (out.pending && !before.pending && out.pending.by === i) return notifyPlayer(out.pk[o], { body: name + ' conteste un mot : à toi de juger', url: './#p-' + id, tag: 'turn-' + id });
+  if (!out.pending && out.turn === o && (before.turn !== o || before.pending)) return notifyPlayer(out.pk[o], { body: "C'est ton tour contre " + name, url: './#p-' + id, tag: 'turn-' + id });
 }
 function badge(){
   const n = [...games.values()].filter(g => { const s = state(g); return s === 'mine' || s === 'judge' }).length;
@@ -707,7 +748,7 @@ function renderGame(g){
 $('loginForm').addEventListener('submit', e => {
   e.preventDefault(); const v = $('pseudo').value.trim().replace(/\s+/g, ' ');
   if (!v) return; me = v; meK = key(v); store.set('barbotine.pseudo', me);
-  games = new Map(); loaded = false; listen(); if (db) register(); render();
+  games = new Map(); loaded = false; listen(); if (db) { register(); pushSubscribe() } render();
 });
 $('who').addEventListener('click', () => { $('pseudo').value = me; me = ''; meK = ''; if (unsub) unsub(); games = new Map(); location.hash = ''; render() });
 $('back').addEventListener('click', () => { location.hash = '' });
@@ -720,7 +761,7 @@ $('newForm').addEventListener('submit', async e => {
   let bag = newBag(SIZE); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
   const now = Date.now();
   const g = { p: [me, v], pk: [meK, key(v)], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: 'active', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
-  try { await db.doc('games/' + id).set(g); games.set(id, g); $('opp').value = ''; $('newErr').textContent = ''; location.hash = 'p-' + id }
+  try { await db.doc('games/' + id).set(g); games.set(id, g); notifyPlayer(g.pk[1], { body: me + " t'a lancé une partie" + (g.turn === 1 ? ' : à toi de jouer !' : '.'), url: './#p-' + id, tag: 'turn-' + id }); $('opp').value = ''; $('newErr').textContent = ''; location.hash = 'p-' + id }
   catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? "La base de données a refusé la création de la partie : les règles Firebase doivent être mises à jour." : 'La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.' }
 });
 let jPend = null;
@@ -903,7 +944,7 @@ $('chatForm').addEventListener('submit', async e => {
   if (!txt || !g || !db) return;
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), m = { g: curId, pk: g.pk, by: meK, n: me, t: Date.now(), txt: txt.slice(0, 500) };
   $('chatIn').value = ''; $('chatErr').textContent = '';
-  try { await db.doc('msgs/' + id).set(m) }
+  try { await db.doc('msgs/' + id).set(m); notifyPlayer(g.pk[1 - idx(g)], { title: me, body: m.txt, url: './#p-' + curId, tag: 'chat-' + curId }) }
   catch (err) { $('chatIn').value = txt; $('chatErr').textContent = err && err.code === 'permission-denied' ? "Message refusé par la base : les règles Firebase doivent être mises à jour." : "Message non envoyé. Vérifie ta connexion." }
 });
 $('lastMv').addEventListener('click', e => { if (e.target.closest('#replay')) { flashUntil = Date.now() + 2300; render() } });
@@ -941,7 +982,7 @@ $('instLater').addEventListener('click', () => { store.set('barbotine.instLater'
 $('instGo').addEventListener('click', async () => { $('inst').hidden = true; if (!installEv) return; installEv.prompt(); try { await installEv.userChoice } catch (e) {} installEv = null; $('installBtn').hidden = true });
 setTimeout(showInstall, isAndroid ? 2500 : 1200);
 window.addEventListener('beforeinstallprompt', () => { if (!$('inst').hidden) showInstall() });
-$('badgeOn').addEventListener('click', async () => { try { await Notification.requestPermission() } catch (e) {} badge() });
+$('badgeOn').addEventListener('click', async () => { try { await Notification.requestPermission() } catch (e) {} badge(); pushSubscribe() });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) badge() });
 
 // ---------- start ----------
@@ -949,7 +990,7 @@ route();
 (async () => {
   try { if (window.BARBOTINE_FIREBASE && window.makeDb) db = await makeDb(window.BARBOTINE_FIREBASE) }
   catch (e) { db = null; dbErr = 'La base de données ne répond pas (' + (e && e.code || 'erreur') + '). Recharge la page.' }
-  if (db && me) { register(); listen() }
+  if (db && me) { register(); listen(); pushSubscribe() }
   render();
 })();
 setInterval(() => { if (!curId && me) renderHome() }, 60000);

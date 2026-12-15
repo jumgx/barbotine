@@ -1,6 +1,6 @@
 // Service worker de Barbotine : jeu disponible hors ligne, mises à jour automatiques.
 // Changer VERSION à chaque mise en ligne qui touche aux fichiers précachés.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CORE = 'barbotine-core-' + VERSION, RUNTIME = 'barbotine-runtime';
 const PRECACHE = ['./', 'index.html', 'config.js', 'fb.js', 'mots.txt', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/shortcut-new.png', 'icons/shortcut-list.png'];
@@ -32,6 +32,17 @@ self.addEventListener('fetch', e => {
     e.respondWith(staleWhileRevalidate(req, RUNTIME));
   }
   // Tout le reste (Firebase) passe directement par le réseau ; Firestore a son propre cache hors ligne.
+});
+// Notification envoyée par le serveur (Worker Cloudflare) quand l'appli est fermée.
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {} } catch (err) { d = { body: e.data ? e.data.text() : '' } }
+  e.waitUntil((async () => {
+    const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (self.navigator && self.navigator.setAppBadge && String(d.tag || '').startsWith('turn-')) self.navigator.setAppBadge().catch(() => {});
+    // Appli au premier plan : le jeu joue déjà son carillon, inutile d'afficher une notification.
+    if (cs.some(c => c.visibilityState === 'visible' && c.focused)) return;
+    await self.registration.showNotification(d.title || 'Barbotine', { body: d.body || "C'est ton tour !", icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: d.tag || 'barbotine', renotify: true, vibrate: [200, 100, 200], data: { url: d.url || './' } });
+  })());
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
