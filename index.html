@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Barbotine</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" id="fav" type="image/png" href="icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Barbotine">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fffaf2">
 <meta name="description" content="Barbotine est un jeu de lettres à deux joueuses, au tour par tour, où l'on pose des mots croisés en français sur une grille de 13 cases sur 13. Interface épurée façon iPhone : tuiles en porcelaine mouchetée, cases bonus teintées en émaux pastel marquées LD, LT, MD, MT, tour de potier au centre. On déplace les tuiles par glisser-déposer. Plusieurs parties peuvent tourner en même temps, l'accueil montre celles où c'est ton tour. Jeu de mots croisés asynchrone sans publicité.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -123,6 +131,7 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #jl button{padding:0;border-radius:12px;font:700 20px Figtree,sans-serif}
 #banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));pointer-events:none;transform:translateX(-50%);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink);padding:12px 18px;border-radius:18px;font-weight:700;z-index:10;box-shadow:0 8px 28px #3b211833;max-width:92vw}
 #banner[hidden]{display:none}
+#badgeOn{margin-top:10px;min-height:36px;font-size:14px;background:#fde8e4;color:#b3261e}
 #netnote{font-size:14px;margin:8px 4px 0;color:var(--soft)}
 @media(max-width:620px){
 main{padding:6px 4px 20px}
@@ -158,7 +167,7 @@ main{padding:6px 4px 20px}
   <section id="vHome" class="view" hidden>
     <div id="homeGrid">
       <div>
-        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b></div>
+        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer la pastille rouge sur l'icône</button></div>
         <p id="netnote" hidden></p>
         <div id="lists"></div>
       </div>
@@ -379,6 +388,7 @@ function listen(){
       const s = state(g), was = prev.get(id);
       if (was && id !== curId && (s === 'mine' || s === 'judge') && state(was) !== s) banner(s === 'judge' ? g.p[1 - idx(g)] + ' conteste un mot : à toi de juger' : "C'est ton tour contre " + g.p[1 - idx(g)]);
     }
+    badge();
     render();
   }, err => { clearTimeout(timer); const n = $('netnote'); n.hidden = false; n.textContent = 'Connexion aux parties perdue. Recharge la page.' });
   db.collection('pseudos').get().then(s => { $('known').innerHTML = s.docs.map(d => d.data().name).filter(n => key(n || '') !== meK).map(n => '<option value="' + esc(n) + '">').join('') }).catch(() => {});
@@ -410,6 +420,22 @@ function render(){
   if (g) renderGame(g); else renderHome();
   const n = [...games.values()].filter(x => ['mine', 'judge'].includes(state(x))).length;
   document.title = (n ? '(' + n + ') ' : '') + 'Barbotine';
+}
+function badge(){
+  const n = [...games.values()].filter(g => { const s = state(g); return s === 'mine' || s === 'judge' }).length;
+  document.title = n ? '(' + n + ') Barbotine' : 'Barbotine';
+  favDot(n > 0);
+  if ('setAppBadge' in navigator) { try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}) } catch (e) {} }
+  const b = $('badgeOn');
+  if (b) b.hidden = !('setAppBadge' in navigator && window.Notification && Notification.permission === 'default' && navigator.standalone === true);
+}
+let favBase = null, favOn = null;
+function favDot(on){
+  if (on === favOn) return; favOn = on;
+  const l = $('fav'); if (!l) return;
+  if (!on) { l.href = 'icons/favicon-32.png'; return }
+  const draw = img => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 32, 32); x.fillStyle = '#e5322d'; x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.arc(24, 8, 7, 0, 7); x.fill(); x.stroke(); l.href = c.toDataURL() };
+  if (favBase) draw(favBase); else { const i = new Image(); i.onload = () => { favBase = i; if (favOn) draw(i) }; i.src = 'icons/favicon-32.png' }
 }
 function renderHome(){
   const all = [...games.entries()].sort((a, b) => b[1].updated - a[1].updated);
@@ -672,6 +698,11 @@ function endDrag(e, cancel){
 document.addEventListener('pointerup', e => endDrag(e, false));
 document.addEventListener('pointercancel', e => endDrag(e, true));
 document.addEventListener('click', e => { if (Date.now() - dragEnd < 400) { e.stopPropagation(); e.preventDefault() } }, true);
+
+// ---------- icône ----------
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+$('badgeOn').addEventListener('click', async () => { try { await Notification.requestPermission() } catch (e) {} badge() });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) badge() });
 
 // ---------- start ----------
 route();
