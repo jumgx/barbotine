@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Barbotine">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#fffaf2">
-<meta name="description" content="Barbotine est un jeu de lettres à deux joueuses, au tour par tour, où l'on pose des mots croisés en français sur une grille de 13 cases sur 13. Interface épurée façon iPhone : tuiles en porcelaine mouchetée, cases bonus teintées en émaux pastel marquées LD, LT, MD, MT, tour de potier au centre. On déplace les tuiles par glisser-déposer. Plusieurs parties peuvent tourner en même temps, l'accueil montre celles où c'est ton tour. Jeu de mots croisés asynchrone sans publicité.">
+<meta name="description" content="Barbotine est un jeu de lettres à deux joueuses, au tour par tour, où l'on pose des mots croisés en français sur une grille de 15 cases sur 15. Interface épurée façon iPhone : tuiles en porcelaine mouchetée, cases bonus teintées en émaux pastel marquées LD, LT, MD, MT, tour de potier au centre. On déplace les tuiles par glisser-déposer. Plusieurs parties peuvent tourner en même temps, l'accueil montre celles où c'est ton tour. Jeu de mots croisés asynchrone sans publicité.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -92,14 +92,14 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #gWrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){#gWrap{grid-template-columns:minmax(0,600px) minmax(0,1fr);align-items:start}}
 #vGame{user-select:none;-webkit-user-select:none}
-#board{container-type:inline-size;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;padding:7px;border-radius:22px;background:var(--slab);box-shadow:inset 0 0 0 1px #7f3a2514;max-width:600px;width:100%;margin:0 auto}
-.c{aspect-ratio:1;background:var(--cell);border-radius:22%;display:grid;place-items:center;position:relative;padding:0;min-height:0;cursor:pointer;line-height:1;font:800 2.5cqw/1 Figtree,sans-serif;letter-spacing:.02em}
+#board{--n:13;--k:1;container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;padding:7px;border-radius:22px;background:var(--slab);box-shadow:inset 0 0 0 1px #7f3a2514;max-width:600px;width:100%;margin:0 auto}
+.c{aspect-ratio:1;background:var(--cell);border-radius:22%;display:grid;place-items:center;position:relative;padding:0;min-height:0;cursor:pointer;line-height:1;font:800 calc(2.5cqw * var(--k))/1 Figtree,sans-serif;letter-spacing:.02em}
 .c.L2{background:var(--L2);color:var(--L2t)}.c.L3{background:var(--L3);color:var(--L3t)}.c.M2,.c.ctr{background:var(--M2);color:var(--M2t)}.c.M3{background:var(--M3);color:var(--M3t)}
 .c.drop{box-shadow:inset 0 0 0 2px var(--acc)}
 .c.mv{touch-action:none}
 .t,.rt{background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4)}
-.t{position:absolute;inset:0;border-radius:22%;box-shadow:0 1px 2px #3b211840,inset 0 -1.5px 0 #7f3a251f;display:grid;place-items:center;color:var(--tileink);font:700 5.4cqw/1 Figtree,sans-serif}
-.t sub{position:absolute;right:9%;bottom:5%;font:700 2.1cqw Figtree,sans-serif;opacity:.6}
+.t{position:absolute;inset:0;border-radius:22%;box-shadow:0 1px 2px #3b211840,inset 0 -1.5px 0 #7f3a251f;display:grid;place-items:center;color:var(--tileink);font:700 calc(5.4cqw * var(--k))/1 Figtree,sans-serif}
+.t sub{position:absolute;right:9%;bottom:5%;font:700 calc(2.1cqw * var(--k)) Figtree,sans-serif;opacity:.6}
 .t.j{color:#2d7f86}
 .t.new{color:#b35437;background:linear-gradient(180deg,#fff,#fbeee6);box-shadow:0 0 0 1.5px #b35437,0 2px 4px #b354374d}
 .t.bad{color:#b3261e;box-shadow:0 0 0 1.5px #b3261e}
@@ -121,7 +121,6 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 #acts button{flex:0 1 auto;min-height:34px;padding:0 14px;font-size:14px;font-weight:600}
 #acts button.main{flex:1 1 auto;min-height:44px;font-size:16px}
-#quit{justify-self:end;background:none;color:var(--soft);font-size:13px;font-weight:500;min-height:36px;padding:0 6px}
 #msg{min-height:20px;text-align:center;margin-top:8px;font-weight:600;font-size:14px;line-height:1.3;color:var(--soft)}
 #msg.err{color:#b3261e}
 #side{display:grid;gap:12px}
@@ -136,12 +135,39 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));pointer-events:none;transform:translateX(-50%);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink);padding:12px 18px;border-radius:18px;font-weight:700;z-index:10;box-shadow:0 8px 28px #3b211833;max-width:92vw}
 #banner[hidden]{display:none}
 #badgeOn{margin-top:10px;min-height:36px;font-size:14px;background:#fde8e4;color:#b3261e}
+#lastMv{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--soft);text-align:center;margin-top:-2px}
+#lastMv:empty{display:none}
+#lastMv b{color:var(--ink)}
+#lastMv button{min-height:26px;padding:0 10px;font-size:12px}
+.t.flash{z-index:2;animation:flash .7s ease-in-out 3}
+@keyframes flash{50%{transform:scale(1.22);box-shadow:0 0 0 3px #c88a2a,0 6px 14px #c88a2a99}}
+.pts{position:absolute;top:-42%;right:-46%;z-index:3;pointer-events:none;background:var(--vert);color:#fff;border-radius:999px;padding:.2em .45em;font:800 calc(3.1cqw * var(--k))/1 Figtree,sans-serif;box-shadow:0 2px 6px #0003;white-space:nowrap}
+.pts.no{background:#b3261e}
+#chatBtn{justify-self:end;position:relative;background:none;color:var(--acc);padding:0 6px;min-height:36px;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600}
+.dot{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5322d;color:#fff;font:700 11px/18px Figtree,sans-serif;text-align:center}
+.dot[hidden]{display:none}
+#chat{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;max-height:320px;overflow-y:auto}
+#chat li{max-width:80%;padding:8px 12px;border-radius:16px;background:var(--chip);font-size:15px;line-height:1.3;justify-self:start;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+#chat li.me{justify-self:end;background:var(--acc);color:#fff}
+#chat li small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+#chatForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#chatForm input{min-height:44px}
+#quit{background:none;color:var(--soft);font-size:13px;font-weight:500;min-height:36px;padding:0 6px;margin-top:8px}
+#log a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 50%,transparent);text-underline-offset:3px}
+#wod .tiles{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+#wod .tiles span{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;position:relative;font:700 19px/1 Figtree,sans-serif;color:var(--tileink);box-shadow:0 1px 3px #3b211829;background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4)}
+#wod .tiles sub{position:absolute;right:3px;bottom:2px;font-size:9px;opacity:.6}
+#wod a,#stats a{color:var(--acc);font-weight:600}
+#stats .pair{padding:10px 0;border-top:1px solid var(--line)}#stats .pair:first-of-type{border-top:0}
+#stats .rec{font:800 22px/1.1 Figtree,sans-serif}
+#stats .rec span{color:var(--vert)}
+.chatdot{margin-left:6px;vertical-align:middle}
 #netnote{font-size:14px;margin:8px 4px 0;color:var(--soft)}
 @media(max-width:620px){
 main{padding:6px 4px 20px}
 #vGame #gTop{gap:6px;margin-bottom:6px;padding:0 4px}
 #board{padding:4px;gap:1.5px;border-radius:14px}
-.c{border-radius:18%;font-size:2.7cqw}
+.c{border-radius:18%;font-size:calc(2.7cqw * var(--k))}
 .pl{padding:5px 10px;gap:8px}.pl .s{font-size:19px}.pl .av{width:26px;height:26px;font-size:13px}
 #players{border-radius:14px;padding:3px}.pl{border-radius:11px}
 .dock{margin-top:8px;padding:10px 10px 8px;border-radius:18px}
@@ -176,6 +202,7 @@ main{padding:6px 4px 20px}
         <div id="lists"></div>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
+        <div class="card" id="wod" hidden></div>
         <div class="card">
           <h2>Nouvelle partie</h2>
           <form id="newForm">
@@ -185,10 +212,11 @@ main{padding:6px 4px 20px}
           </form>
           <p class="muted" id="newErr" style="margin:8px 0 0"></p>
         </div>
+        <div class="card" id="stats" hidden></div>
         <details id="rules" class="card">
           <summary>Règles de l'atelier</summary>
           <ul>
-            <li>Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre.</li>
+            <li>Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.</li>
             <li>Tous les mots formés doivent être dans le dictionnaire (formes conjuguées et accordées comprises, accents ignorés).</li>
             <li>Mot refusé mais tu es sûre de toi ? <b>Contester</b> : ton adversaire décide. S'il est accepté, il compte pour toute la partie.</li>
             <li>Cases émaillées : <b>LD</b> lettre double, <b>LT</b> lettre triple, <b>MD</b> mot double, <b>MT</b> mot triple ; le <b>tour de potier</b> au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.</li>
@@ -204,8 +232,9 @@ main{padding:6px 4px 20px}
 
   <section id="vGame" class="view" hidden>
     <div id="gTop">
-      <div id="nav"><button id="back" aria-label="Retour à l'accueil">‹ Parties</button><h1 id="gTitle"></h1><button id="quit" data-a="quit">Abandonner</button></div>
+      <div id="nav"><button id="back" aria-label="Retour à l'accueil">‹ Parties</button><h1 id="gTitle"></h1><button id="chatBtn" aria-label="Discussion"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="dot" id="chatDot" hidden></span></button></div>
       <div id="players"></div>
+      <div id="lastMv"></div>
     </div>
     <div id="gWrap">
       <div>
@@ -218,9 +247,16 @@ main{padding:6px 4px 20px}
         </div>
       </div>
       <div id="side">
+        <div class="card" id="chatCard">
+          <h2 style="font-size:18px">Discussion</h2>
+          <ul id="chat"></ul>
+          <form id="chatForm"><input id="chatIn" maxlength="500" autocomplete="off" placeholder="Écrire un message"><button class="main">Envoyer</button></form>
+          <p class="muted" id="chatErr" style="margin:6px 0 0"></p>
+        </div>
         <div class="card">
           <h2 id="gInfo" style="font-size:18px"></h2>
           <ul id="log"></ul>
+          <button id="quit" data-a="quit">Abandonner la partie</button>
         </div>
       </div>
     </div>
@@ -247,16 +283,26 @@ main{padding:6px 4px 20px}
 
 <script>
 {
-const N = 13, CTR = 6 * N + 6;
+let N = 13, CTR = 84, BONUS = [];
 const VAL = {A:1,E:1,I:1,N:1,O:1,R:1,S:1,T:1,U:1,L:2,D:2,M:2,C:3,P:3,G:3,B:3,V:4,F:4,H:4,J:8,Q:8,X:9,Y:9,Z:9,K:10,W:10,'?':0};
-const DIST = {E:13,A:7,I:6,S:6,N:5,R:5,T:5,U:5,O:5,L:4,D:3,C:3,M:3,P:2,G:2,B:2,V:2,F:2,H:2,J:1,Q:1,X:1,Y:1,Z:1,K:1,W:1,'?':2};
+const DIST13 = {E:13,A:7,I:6,S:6,N:5,R:5,T:5,U:5,O:5,L:4,D:3,C:3,M:3,P:2,G:2,B:2,V:2,F:2,H:2,J:1,Q:1,X:1,Y:1,Z:1,K:1,W:1,'?':2};
 const BLAB = {L2:'LD',L3:'LT',M2:'MD',M3:'MT'};
 const BNAME = {L2:'Céladon, lettre double',L3:'Turquoise, lettre triple',M2:'Miel, mot double',M3:'Grès noir, mot triple'};
-// Original bonus layout: one quadrant, mirrored on both diagonals and axes.
-const Q = {M3:[[0,3]],M2:[[1,5],[3,3]],L3:[[1,1],[4,6]],L2:[[0,6],[2,4],[5,2]]};
-const BONUS = new Array(N * N).fill('');
-for (const k in Q) for (const [r, c] of Q[k]) for (const [a, b] of [[r,c],[c,r]]) for (const [x, y] of [[a,b],[N-1-a,b],[a,N-1-b],[N-1-a,N-1-b]]) BONUS[x*N+y] = k;
-BONUS[CTR] = 'M2';
+const DIST15 = {E:15,A:8,I:7,S:7,N:6,R:6,T:6,U:6,O:6,L:5,D:3,C:3,M:3,P:2,G:2,B:2,V:2,F:2,H:2,J:1,Q:1,X:1,Y:1,Z:1,K:1,W:1,'?':2};
+const SIZE = 15; // taille des nouvelles parties
+// Dispositions originales des bonus : un quart du plateau, reflété sur les diagonales et les axes.
+const LAY = {
+  13: {M3:[[0,3]],M2:[[1,5],[3,3]],L3:[[1,1],[4,6]],L2:[[0,6],[2,4],[5,2]]},
+  15: {M3:[[0,5]],M2:[[2,4],[4,7]],L3:[[1,2],[5,6]],L2:[[1,7],[3,1],[4,5],[6,3]]}
+};
+const LAYS = {};
+for (const n of [13, 15]) {
+  const B = new Array(n * n).fill(''), Q = LAY[n];
+  for (const k in Q) for (const [r, c] of Q[k]) for (const [a, b] of [[r,c],[c,r]]) for (const [x, y] of [[a,b],[n-1-a,b],[a,n-1-b],[n-1-a,n-1-b]]) B[x*n+y] = k;
+  B[(n * n - 1) / 2] = 'M2'; LAYS[n] = B;
+}
+function setSize(g){ const n = Math.round(Math.sqrt(g.board.length)) === 15 ? 15 : 13; N = n; CTR = (n * n - 1) / 2; BONUS = LAYS[n] }
+setSize({ board: '.'.repeat(169) });
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -266,6 +312,17 @@ const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return 
 let db = null, me = store.get('barbotine.pseudo') || '', meK = key(me);
 let games = new Map(), unsub = null, curId = null, rk = [], placed = [], sel = null, xmode = false, xsel = new Set(), busy = false;
 let dbErr = '', dict = null, lastTurnSeen = new Map(), loaded = false;
+let hist = new Map(), histLoaded = false, msgs = [], unsubH = null, unsubM = null, cleaned = false, flashUntil = 0, wodList = null;
+const DAY = 864e5, MONTH = 30 * DAY;
+const wikt = w => 'https://fr.wiktionary.org/w/index.php?search=' + encodeURIComponent(w.toLowerCase()) + '&go=Lire';
+const wlink = w => '<a href="' + wikt(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a>';
+function evText(e, g, i, link){
+  const W = ws => (ws || []).map(link ? wlink : esc).join(', ');
+  return { play: W(e.w) + (e.full ? ' (fournée complète)' : '') + (e.ok ? ' · contesté, accepté' : ''), pass: 'passe', swap: 'échange ' + e.n + ' tuile' + (e.n > 1 ? 's' : ''), refused: 'mot contesté refusé : ' + W(e.w), quit: 'abandonne' }[e.k] || '';
+}
+const readK = id => 'barbotine.read.' + id;
+const unread = id => { const r = +(store.get(readK(id)) || 0); return msgs.filter(m => m.g === id && m.by !== meK && m.t > r).length };
+function markRead(id){ const l = msgs.filter(m => m.g === id).reduce((t, m) => Math.max(t, m.t), 0); if (l > +(store.get(readK(id)) || 0)) { store.set(readK(id), String(l)); render() } }
 
 // ---------- dictionary ----------
 const dictP = fetch('mots.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text() }).then(s => {
@@ -281,7 +338,7 @@ const isWord = (g, w) => (dict && dict.has(w.toLowerCase())) || (g.extra || []).
 
 // ---------- helpers ----------
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
-function newBag(){ const a = []; for (const k in DIST) for (let i = 0; i < DIST[k]; i++) a.push(k); return shuffle(a).join('') }
+function newBag(n){ const D = n === 15 ? DIST15 : DIST13, a = []; for (const k in D) for (let i = 0; i < D[k]; i++) a.push(k); return shuffle(a).join('') }
 const idx = g => g.pk.indexOf(meK);
 const avc = n => ['#6fa597','#c88a2a','#2d7f86','#b35437','#7f3a25'][[...String(n || '')].reduce((t, c) => t + c.charCodeAt(0), 0) % 5];
 const rackVal = s => [...s].reduce((t, c) => t + VAL[c], 0);
@@ -298,6 +355,7 @@ function say(t, err){ const m = $('msg'); m.textContent = t || ''; m.className =
 
 // ---------- move analysis ----------
 function analyze(g, pl){
+  setSize(g);
   if (!pl.length) return { err: '' };
   const b = g.board.split('');
   const nb = b.slice(); pl.forEach(t => nb[t.i] = t.j ? t.ch.toLowerCase() : t.ch);
@@ -393,9 +451,38 @@ function listen(){
       if (was && id !== curId && (s === 'mine' || s === 'judge') && state(was) !== s) banner(s === 'judge' ? g.p[1 - idx(g)] + ' conteste un mot : à toi de juger' : "C'est ton tour contre " + g.p[1 - idx(g)]);
     }
     badge();
+    housekeeping();
     render();
   }, err => { clearTimeout(timer); const n = $('netnote'); n.hidden = false; n.textContent = 'Connexion aux parties perdue. Recharge la page.' });
+  if (unsubH) unsubH(); if (unsubM) unsubM();
+  unsubH = db.collection('hist').where('pk', 'array-contains', meK).onSnapshot(snap => { hist = new Map(snap.docs.map(d => [d.id, d.data()])); if (!snap.metadata.fromCache) histLoaded = true; housekeeping(); render() }, () => {});
+  let firstM = true;
+  unsubM = db.collection('msgs').where('pk', 'array-contains', meK).onSnapshot(snap => {
+    const before = new Set(msgs.map(m => m.id));
+    msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!firstM) for (const m of msgs) if (!before.has(m.id) && m.by !== meK && !(m.g === curId && chatVisible)) banner(m.n + ' : ' + (m.txt.length > 60 ? m.txt.slice(0, 60) + '…' : m.txt));
+    firstM = false; if (curId && chatVisible) markRead(curId); render();
+  }, () => {});
   db.collection('pseudos').get().then(s => { $('known').innerHTML = s.docs.map(d => d.data().name).filter(n => key(n || '') !== meK).map(n => '<option value="' + esc(n) + '">').join('') }).catch(() => {});
+}
+function histOf(g){
+  const best = [null, null];
+  for (const e of g.log || []) if (e.k === 'play' && (!best[e.by] || e.p > best[e.by].p)) best[e.by] = { w: (e.w || [])[0] || '', p: e.p };
+  return { pk: g.pk, p: g.p, scores: g.scores, winner: g.winner === undefined ? -1 : g.winner, ended: g.updated, best, size: Math.round(Math.sqrt(g.board.length)) };
+}
+let hkBusy = false;
+async function housekeeping(){
+  if (!db || !loaded || !histLoaded || hkBusy) return;
+  hkBusy = true;
+  try {
+    for (const [id, g] of games) if (g.status === 'over' && !hist.has(id)) { const hh = histOf(g); await db.doc('hist/' + id).set(hh); hist.set(id, hh) }
+    if (!cleaned) {
+      cleaned = true;
+      const lim = Date.now() - MONTH - DAY; // un jour de marge
+      for (const [id, g] of [...games]) if ((g.updated || 0) < lim) { try { await db.doc('games/' + id).delete(); games.delete(id) } catch (e) {} }
+      for (const m of msgs) if (m.t < lim) { try { await db.doc('msgs/' + m.id).delete() } catch (e) {} }
+    }
+  } catch (e) {} finally { hkBusy = false }
 }
 async function register(){
   try { const r = db.doc('pseudos/' + encodeURIComponent(meK).replace(/%/g, '_')); const s = await r.get(); if (!s.exists) await r.set({ name: me }) } catch (e) {}
@@ -451,11 +538,40 @@ function renderHome(){
     const i = idx(g), o = 1 - i, s = state(g);
     const st = { mine: "À toi de jouer", judge: g.p[o] + ' conteste un mot : à toi de juger', wait: 'Au tour de ' + g.p[o], waitjudge: g.p[o] + ' juge ton mot contesté',
       over: g.winner === -1 ? 'Égalité' : (g.winner === i ? 'Gagnée' : 'Perdue') }[s];
-    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="av" style="background:' + avc(g.p[o]) + '">' + esc((g.p[o] || '?').charAt(0).toUpperCase()) + '</span><span class="opp">Contre ' + esc(g.p[o]) + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
+    const nu = unread(id);
+    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="av" style="background:' + avc(g.p[o]) + '">' + esc((g.p[o] || '?').charAt(0).toUpperCase()) + '</span><span class="opp">Contre ' + esc(g.p[o]) + (nu ? '<span class="dot chatdot" aria-label="' + nu + ' message(s) non lu(s)">' + nu + '</span>' : '') + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
   };
   const sec = (t, a, m) => a.length ? '<div class="sect' + (m ? ' mine' : '') + '">' + t.toUpperCase() + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
   $('lists').innerHTML = (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
     sec("À toi de jouer", grp.mine, 1) + sec('En attente', grp.wait) + sec('Terminées', grp.over.slice(0, 20));
+  renderWod(); renderStats();
+}
+function parisDay(){ return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) }
+function renderWod(){
+  const el = $('wod'); if (!dict) { el.hidden = true; return }
+  if (!wodList) wodList = [...dict].filter(w => w.length >= 6 && w.length <= 9 && !/(s|x|z|ent|ait|ai|erai|era|iez|ions|ee|ames|ates|asse|isse|usse|ont|ez)$/.test(w)).sort();
+  const d = parisDay(); let h = 2166136261; for (const c of d) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0 }
+  const w = wodList[h % wodList.length].toUpperCase(), pts = [...w].reduce((t, c) => t + VAL[c], 0);
+  const html = '<h2 style="font-size:18px;margin:0">Mot du jour</h2><div class="tiles">' + [...w].map(c => '<span>' + c + '<sub>' + VAL[c] + '</sub></span>').join('') + '</div><p class="muted" style="margin:0">' + pts + ' points sans bonus · <a href="' + wikt(w) + '" target="_blank" rel="noopener">Voir la définition</a></p>';
+  if (el.innerHTML !== html) el.innerHTML = html; el.hidden = false;
+}
+function renderStats(){
+  const el = $('stats'), by = new Map();
+  for (const [id, hh] of hist) {
+    const i = hh.pk.indexOf(meK); if (i < 0) continue;
+    const o = 1 - i, k = hh.pk[o];
+    if (!by.has(k)) by.set(k, { name: hh.p[o], w: 0, l: 0, d: 0, best: null, top: [0, 0], n: 0 });
+    const r = by.get(k); r.n++; r.name = hh.p[o];
+    if (hh.winner === -1) r.d++; else if (hh.winner === i) r.w++; else r.l++;
+    r.top = [Math.max(r.top[0], hh.scores[i]), Math.max(r.top[1], hh.scores[o])];
+    (hh.best || []).forEach((b, q) => { if (b && (!r.best || b.p > r.best.p)) r.best = { ...b, me: q === i } });
+  }
+  if (!by.size) { el.hidden = true; return }
+  el.hidden = false;
+  el.innerHTML = '<h2 style="font-size:18px">Statistiques</h2>' + [...by.values()].map(r => '<div class="pair"><div class="muted">Contre ' + esc(r.name) + ' · ' + r.n + ' partie' + (r.n > 1 ? 's' : '') + ' terminée' + (r.n > 1 ? 's' : '') + '</div>' +
+    '<div class="rec"><span>' + r.w + '</span> – ' + r.l + (r.d ? ' <small class="muted">(' + r.d + ' égalité' + (r.d > 1 ? 's' : '') + ')</small>' : '') + '</div>' +
+    '<div class="muted">Record de points : toi ' + r.top[0] + ', ' + esc(r.name) + ' ' + r.top[1] + '</div>' +
+    (r.best ? '<div class="muted">Meilleur coup : ' + (r.best.me ? 'toi' : esc(r.name)) + ', ' + wlink(r.best.w) + ', ' + r.best.p + ' pts</div>' : '') + '</div>').join('');
 }
 function syncRack(g){
   const r = g.racks[idx(g)] || '';
@@ -466,6 +582,7 @@ function syncRack(g){
   }
 }
 function renderGame(g){
+  setSize(g);
   syncRack(g);
   const i = idx(g), o = 1 - i, s = state(g);
   $('players').innerHTML = [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '"><span class="av" style="background:' + avc(g.p[k]) + '">' + esc((g.p[k] || '?').charAt(0).toUpperCase()) + '</span><div><div class="n">' + (k === i ? 'Toi' : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join('');
@@ -477,20 +594,27 @@ function renderGame(g){
   const a = s === 'mine' && placed.length ? analyze(g, placed) : null;
   const badCells = new Set();
   const last = new Set(g.last || []);
+  const lg0 = (g.log || [])[(g.log || []).length - 1];
+  const seenK = 'barbotine.seen.' + curId;
+  if (lg0 && lg0.by !== i && lg0.k === 'play' && store.get(seenK) !== String(lg0.t)) { store.set(seenK, String(lg0.t)); flashUntil = Date.now() + 2300 }
+  const flash = Date.now() < flashUntil;
+  $('lastMv').innerHTML = lg0 ? '<span>' + (lg0.by === i ? 'Tu as joué' : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + ' pts</b>' : '') + '</span>' + (lg0.k === 'play' && last.size ? '<button id="replay">Revoir</button>' : '') : '';
+  const endK = placed.length ? Math.max(...placed.map(t => t.i)) : -1;
   let h = '';
   for (let k = 0; k < N * N; k++) {
     const b = g.board[k], bo = BONUS[k];
     let inner = '';
     let ch = null, cls = '';
-    if (b !== '.') { ch = b; cls = last.has(k) ? ' last' : '' }
+    if (b !== '.') { ch = b; cls = last.has(k) ? ' last' + (flash ? ' flash' : '') : '' }
     else if (pl.has(k)) { const t = pl.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' new' + (a && a.ok === false ? ' bad' : '') }
     else if (pmap.has(k)) { const t = pmap.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' pend' }
     if (ch) { const j = ch === ch.toLowerCase(); inner = '<span class="t' + cls + (j ? ' j' : '') + '">' + ch.toUpperCase() + (j ? '' : '<sub>' + VAL[ch] + '</sub>') + '</span>' }
     else if (k === CTR) inner = '<svg width="62%" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>';
     else if (bo) inner = BLAB[bo];
+    if (k === endK && a && a.ws) inner += '<span class="pts' + (a.ok ? '' : ' no') + '">' + (a.ok ? '' : '? ') + a.pts + '</span>';
     h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? ', centre' : '') + '">' + inner + '</button>';
   }
-  $('board').innerHTML = h;
+  const bd = $('board'); bd.innerHTML = h; bd.style.setProperty('--n', N); bd.style.setProperty('--k', 13 / N);
   if (rk.length) store.set('barbotine.rk.' + curId, rk.join(''));
   const used = new Set(placed.map(t => t.r));
   $('rack').innerHTML = rk.map((c, r) => '<button class="rt' + (used.has(r) ? ' used' : '') + (sel === r ? ' sel' : '') + (xsel.has(r) ? ' x' : '') + '" data-r="' + r + '" aria-label="Tuile ' + (c === '?' ? 'blanche' : c) + '">' + (c === '?' ? '' : c + '<sub>' + VAL[c] + '</sub>') + '</button>').join('');
@@ -505,7 +629,7 @@ function renderGame(g){
     } else acts = '<button data-a="shuffle">Mélanger</button><button data-a="xmode"' + (g.bag.length >= 7 ? '' : ' disabled') + '>Échanger</button><button data-a="pass">Passer</button>';
   } else if (s === 'over') acts = '<button class="main" data-a="rematch">Revanche</button>';
   else acts = '<button data-a="shuffle">Mélanger</button>';
-  $('acts').innerHTML = acts; $('quit').hidden = s === 'over';
+  $('acts').innerHTML = acts;
   // message
   if (busy) {}
   else if (s === 'mine') {
@@ -530,9 +654,15 @@ function renderGame(g){
   const lg = (g.log || []).slice().reverse().slice(0, 60);
   $('log').innerHTML = lg.length ? lg.map(e => {
     const who = e.by === i ? 'Toi' : g.p[e.by];
-    const t = { play: (e.w || []).join(', ') + (e.full ? ' (fournée complète)' : '') + (e.ok ? ' · contesté, accepté' : ''), pass: 'passe', swap: 'échange ' + e.n + ' tuile' + (e.n > 1 ? 's' : ''), refused: 'mot contesté refusé : ' + (e.w || []).join(', '), quit: 'abandonne' }[e.k] || '';
-    return '<li><span>' + esc(who) + ' · ' + esc(t) + '</span><b>' + (e.k === 'play' ? e.p : '') + '</b></li>';
+    return '<li><span>' + esc(who) + ' · ' + evText(e, g, i, true) + '</span><b>' + (e.k === 'play' ? e.p : '') + '</b></li>';
   }).join('') : '<li class="muted">Aucun coup pour l\'instant.</li>';
+  $('quit').hidden = s === 'over';
+  // chat
+  const cm = msgs.filter(m => m.g === curId).sort((x, y) => x.t - y.t).slice(-100);
+  const ch = $('chat'), atEnd = ch.scrollHeight - ch.scrollTop - ch.clientHeight < 40;
+  const html = cm.length ? cm.map(m => '<li class="' + (m.by === meK ? 'me' : '') + '">' + esc(m.txt) + '<small>' + (m.by === meK ? '' : esc(m.n) + ' · ') + ago(m.t) + '</small></li>').join('') : '<li class="muted" style="background:none;padding:0">Aucun message. Dis bonjour !</li>';
+  if (ch.innerHTML !== html) { ch.innerHTML = html; if (atEnd || !ch.dataset.g || ch.dataset.g !== curId) ch.scrollTop = ch.scrollHeight; ch.dataset.g = curId }
+  const nu = unread(curId); $('chatDot').hidden = !nu; $('chatDot').textContent = nu;
 }
 
 // ---------- interactions ----------
@@ -549,11 +679,11 @@ $('newForm').addEventListener('submit', async e => {
   if (!v || !db) return;
   if (key(v) === meK) { $('newErr').textContent = "Choisis le pseudo de ton adversaire, pas le tien."; return }
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  let bag = newBag(); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
+  let bag = newBag(SIZE); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
   const now = Date.now();
-  const g = { p: [me, v], pk: [meK, key(v)], board: '.'.repeat(N * N), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: 'active', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
+  const g = { p: [me, v], pk: [meK, key(v)], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: 'active', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
   try { await db.doc('games/' + id).set(g); games.set(id, g); $('opp').value = ''; $('newErr').textContent = ''; location.hash = 'p-' + id }
-  catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? "La base de données a refusé la création de la partie." : 'La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.' }
+  catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? "La base de données a refusé la création de la partie : les règles Firebase doivent être mises à jour." : 'La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.' }
 });
 let jPend = null;
 $('board').addEventListener('click', e => {
@@ -725,6 +855,20 @@ function endDrag(e, cancel){
 document.addEventListener('pointerup', e => endDrag(e, false));
 document.addEventListener('pointercancel', e => endDrag(e, true));
 document.addEventListener('click', e => { if (Date.now() - dragEnd < 400) { e.stopPropagation(); e.preventDefault() } }, true);
+
+// ---------- chat / revoir ----------
+let chatVisible = false;
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { chatVisible = es[0].isIntersecting; if (chatVisible && curId) markRead(curId) }, { threshold: .3 }).observe($('chatCard'));
+$('chatBtn').addEventListener('click', () => { $('chatCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('chatIn').focus({ preventScroll: true }), 350) });
+$('chatForm').addEventListener('submit', async e => {
+  e.preventDefault(); const txt = $('chatIn').value.trim(), g = games.get(curId);
+  if (!txt || !g || !db) return;
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), m = { g: curId, pk: g.pk, by: meK, n: me, t: Date.now(), txt: txt.slice(0, 500) };
+  $('chatIn').value = ''; $('chatErr').textContent = '';
+  try { await db.doc('msgs/' + id).set(m) }
+  catch (err) { $('chatIn').value = txt; $('chatErr').textContent = err && err.code === 'permission-denied' ? "Message refusé par la base : les règles Firebase doivent être mises à jour." : "Message non envoyé. Vérifie ta connexion." }
+});
+$('lastMv').addEventListener('click', e => { if (e.target.closest('#replay')) { flashUntil = Date.now() + 2300; render() } });
 
 // ---------- icône ----------
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

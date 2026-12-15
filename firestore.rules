@@ -1,12 +1,33 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Seules les personnes qui ouvrent le jeu (connexion anonyme Firebase) peuvent lire et écrire.
+    // 30 jours en millisecondes
+    function old(t) { return t is number && t < request.time.toMillis() - 2592000000; }
+
+    // Parties. Plateau 13×13 (anciennes parties) ou 15×15.
+    // Suppression autorisée seulement si la partie n'a pas bougé depuis 30 jours.
     match /games/{gameId} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null
         && request.resource.data.pk is list && request.resource.data.pk.size() == 2
-        && request.resource.data.board is string && request.resource.data.board.size() == 169;
+        && request.resource.data.board is string && request.resource.data.board.size() in [169, 225];
+      allow delete: if request.auth != null && old(resource.data.updated);
+    }
+    // Résumé de chaque partie terminée, pour les statistiques. Jamais supprimé.
+    match /hist/{gameId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.pk is list && request.resource.data.pk.size() == 2;
+    }
+    // Messages du chat. Supprimables après 30 jours.
+    match /msgs/{msgId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.g is string
+        && request.resource.data.pk is list && request.resource.data.pk.size() == 2
+        && request.resource.data.txt is string
+        && request.resource.data.txt.size() > 0 && request.resource.data.txt.size() <= 500;
+      allow delete: if request.auth != null && old(resource.data.t);
     }
     match /pseudos/{pseudoId} {
       allow read: if request.auth != null;
