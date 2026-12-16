@@ -383,7 +383,7 @@ const wikt = w => 'https://fr.wiktionary.org/w/index.php?search=' + encodeURICom
 const wlink = w => '<a href="' + wikt(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a>';
 function evText(e, g, i, link){
   const W = ws => (ws || []).map(link ? wlink : esc).join(', ');
-  return { play: W(e.w) + (e.full ? ' (fournée complète)' : '') + (e.ok ? ' · contesté, accepté' : ''), pass: 'passe', swap: 'échange ' + e.n + ' tuile' + (e.n > 1 ? 's' : ''), refused: 'mot contesté refusé : ' + W(e.w), quit: 'abandonne' }[e.k] || '';
+  return { play: W(e.w) + (e.full ? ' (fournée complète)' : '') + (e.ok ? ' · contesté, accepté' : ''), pass: 'passe', swap: 'échange ' + e.n + ' tuile' + (e.n > 1 ? 's' : ''), refused: 'mot contesté refusé : ' + W(e.w), quit: 'abandonne', forfeit: 'forfait (72 h sans jouer)' }[e.k] || '';
 }
 const readK = id => 'barbotine.read.' + id;
 const unread = id => { const r = +(store.get(readK(id)) || 0); return msgs.filter(m => m.g === id && m.by !== meK && m.t > r).length };
@@ -561,7 +561,40 @@ async function housekeeping(){
       for (const [id, g] of [...games]) if ((g.updated || 0) < lim) { try { await db.doc('games/' + id).delete(); games.delete(id) } catch (e) {} }
       for (const m of msgs) if (m.t < lim) { try { await db.doc('msgs/' + m.id).delete() } catch (e) {} }
     }
+    await checkIdle();
   } catch (e) {} finally { hkBusy = false }
+}
+// ---------- relances 24 h / 48 h, forfait 72 h ----------
+// Le Worker Cloudflare le fait chaque heure ; ici, filet de sécurité quand l'appli s'ouvre.
+const idleOf = g => g.pending ? 1 - g.pending.by : g.turn;
+const nudgeLevel = g => g.nudge && g.nudge.at === g.updated ? g.nudge.n : 0;
+const idleTarget = g => { const el = Date.now() - (g.updated || Date.now()); return el >= 3 * DAY ? 3 : el >= 2 * DAY ? 2 : el >= DAY ? 1 : 0 };
+function forfeit(o){
+  const w = idleOf(o);
+  o.log = [...(o.log || []), { by: w, k: 'forfeit', t: Date.now() }].slice(-300);
+  finish(o, 'Forfait : ' + o.p[w] + " n'a pas joué pendant 72 h.");
+  o.winner = 1 - w; o.updated = Date.now();
+  return w;
+}
+async function checkIdle(){
+  for (const [id] of [...games]) {
+    const g0 = games.get(id);
+    if (!g0 || g0.status !== 'active' || idleTarget(g0) <= nudgeLevel(g0)) continue;
+    try {
+      const ref = db.doc('games/' + id), snap = await ref.get(); if (!snap.exists) continue;
+      const g = snap.data(), t = idleTarget(g), i = idx(g);
+      if (g.status !== 'active' || t <= nudgeLevel(g)) continue;
+      const w = idleOf(g), url = './#p-' + id, tag = 'turn-' + id;
+      if (t === 3) {
+        forfeit(g); await ref.set(g); games.set(id, g);
+        if (w !== i) notifyPlayer(g.pk[w], { body: 'Partie perdue par forfait contre ' + g.p[1 - w] + ' : 72 h sans jouer.', url, tag });
+        else notifyPlayer(g.pk[1 - w], { body: g.p[w] + ' a déclaré forfait (72 h sans jouer) : tu gagnes la partie.', url, tag });
+      } else {
+        g.nudge = { at: g.updated, n: t }; await ref.set(g); games.set(id, g);
+        if (w !== i) notifyPlayer(g.pk[w], { body: t === 1 ? g.p[1 - w] + " t'attend depuis 24 h. Forfait au bout de 72 h." : 'Dernier rappel : plus que 24 h pour jouer contre ' + g.p[1 - w] + ', sinon forfait.', url, tag });
+      }
+    } catch (e) {}
+  }
 }
 async function register(){
   try { const r = db.doc('pseudos/' + encodeURIComponent(meK).replace(/%/g, '_')); const s = await r.get(); if (!s.exists) await r.set({ name: me }) } catch (e) {}
@@ -946,7 +979,7 @@ function renderGame(g){
   else if (s === 'mine') {
     if (!dict) say('Chargement du dictionnaire…');
     else if (xmode) say('Touche les tuiles à remettre dans le sac.');
-    else if (!placed.length) say(sel !== null ? 'Touche une case du plateau.' : "C'est ton tour : touche une tuile puis une case.");
+    else if (!placed.length) { const left = Math.ceil((3 * DAY - (Date.now() - (g.updated || Date.now()))) / 3600000); say(sel !== null ? 'Touche une case du plateau.' : left <= 48 ? "C'est ton tour. Attention : forfait dans " + Math.max(left, 1) + ' h si tu ne joues pas.' : "C'est ton tour : touche une tuile puis une case.", sel === null && left <= 48) }
     else if (a.err) say(a.err, true);
     else if (!a.ok) say((a.bad.length > 1 ? 'Pas dans le dictionnaire : ' : 'Pas dans le dictionnaire : ') + a.bad.join(', ') + '. Tu peux contester.', true);
     else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? ' · fournée complète +40' : '') + ((a.bon || []).includes('glaze') ? ' · four surprise +' + GLAZE_PTS : '') + ((a.bon || []).includes('wod') ? ' · mot du jour +' + WOD_PTS : ''));
