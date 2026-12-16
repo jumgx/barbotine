@@ -377,7 +377,7 @@ let db = null, me = store.get('barbotine.pseudo') || '', meK = key(me);
 let games = new Map(), unsub = null, curId = null, rk = [], placed = [], sel = null, xmode = false, xsel = new Set(), busy = false;
 let celeNext = null;
 let dbErr = '', dict = null, lastTurnSeen = new Map(), loaded = false;
-let hist = new Map(), histLoaded = false, msgs = [], unsubH = null, unsubM = null, cleaned = false, flashUntil = 0, wodList = null;
+let hist = new Map(), histLoaded = false, msgs = [], unsubH = null, unsubM = null, cleaned = false, flashUntil = 0, flashT = 0, wodList = null;
 const DAY = 864e5, MONTH = 30 * DAY;
 const wikt = w => 'https://fr.wiktionary.org/w/index.php?search=' + encodeURIComponent(w.toLowerCase()) + '&go=Lire';
 const wlink = w => '<a href="' + wikt(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a>';
@@ -614,7 +614,6 @@ window.addEventListener('hashchange', route);
 function render(){
   const login = !me;
   $('vLogin').hidden = !login; $('who').hidden = login;
-  document.querySelector('header').hidden = false;
   $('who').textContent = me ? me + ' · changer' : '';
   const g = curId && games.get(curId);
   $('vHome').hidden = login || !!g;
@@ -622,9 +621,9 @@ function render(){
   if (login) return;
   if (!db) { $('netnote').hidden = false; $('netnote').textContent = dbErr || (window.BARBOTINE_FIREBASE ? 'Connexion à la base de données…' : "Le jeu n'est pas encore relié à sa base de données.") }
   if (g) renderGame(g); else renderHome();
-  const n = [...games.values()].filter(x => ['mine', 'judge'].includes(state(x))).length;
-  document.title = (n ? '(' + n + ') ' : '') + 'Barbotine';
 }
+// N'écrit dans la page que si le contenu a changé (évite de reconstruire 225 cases à chaque mise à jour).
+function setHTML(el, html){ if (el.__h !== html) { el.innerHTML = html; el.__h = html } }
 // ---------- alertes : son, vibration, notification ----------
 let actx = null;
 document.addEventListener('pointerdown', () => { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume() } catch (e) {} }, { capture: true });
@@ -887,8 +886,8 @@ function renderHome(){
     return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="av" style="background:' + avc(g.p[o]) + '">' + esc((g.p[o] || '?').charAt(0).toUpperCase()) + '</span><span class="opp">' + esc(g.p[o]) + (nu ? '<span class="dot chatdot" aria-label="' + nu + ' message(s) non lu(s)">' + nu + '</span>' : '') + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
   };
   const sec = (t, a, m) => a.length ? '<div class="sect' + (m ? ' mine' : '') + '">' + t.toUpperCase() + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
-  $('lists').innerHTML = (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
-    sec("À toi de jouer", grp.mine, 1) + sec('En attente', grp.wait) + sec('Terminées', grp.over.slice(0, 20));
+  setHTML($('lists'), (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
+    sec("À toi de jouer", grp.mine, 1) + sec('En attente', grp.wait) + sec('Terminées', grp.over.slice(0, 20)));
   renderWod(); renderStats(); renderShelf(); renderGallery();
 }
 function parisDay(){ return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) }
@@ -896,7 +895,7 @@ function renderWod(){
   const el = $('wod'); if (!dict) { el.hidden = true; return }
   const w = wodToday(), pts = [...w].reduce((t, c) => t + VAL[c], 0);
   const html = '<h2 style="font-size:18px;margin:0">Mot du jour</h2><div class="tiles">' + [...w].map(c => '<span>' + c + '<sub>' + VAL[c] + '</sub></span>').join('') + '</div><p class="muted" style="margin:0">' + pts + ' points sans bonus · <b>+' + WOD_PTS + ' si tu le poses</b> · <a href="' + wikt(w) + '" target="_blank" rel="noopener">Voir la définition</a></p>';
-  if (el.innerHTML !== html) el.innerHTML = html; el.hidden = false;
+  setHTML(el, html); el.hidden = false;
 }
 function renderStats(){
   const el = $('stats'), by = new Map();
@@ -928,7 +927,7 @@ function renderGame(g){
   setSize(g);
   syncRack(g);
   const i = idx(g), o = 1 - i, s = state(g);
-  $('players').innerHTML = [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '"><span class="av" style="background:' + avc(g.p[k]) + '">' + esc((g.p[k] || '?').charAt(0).toUpperCase()) + '</span><div><div class="n">' + (k === i ? 'Toi' : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join('');
+  setHTML($('players'), [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '"><span class="av" style="background:' + avc(g.p[k]) + '">' + esc((g.p[k] || '?').charAt(0).toUpperCase()) + '</span><div><div class="n">' + (k === i ? 'Toi' : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join(''));
   const tt = s === 'mine' ? 'À toi de jouer' : s === 'wait' ? 'Au tour de ' + g.p[o] : s === 'judge' ? 'À toi de décider' : s === 'waitjudge' ? 'Décision de ' + g.p[o] : 'Partie terminée';
   $('gTitle').textContent = tt; $('gTitle').className = s === 'mine' || s === 'judge' ? 'mine' : '';
   const dk = document.querySelector('.dock'); if (dk) { dk.classList.toggle('mine', s === 'mine'); dk.classList.toggle('wait', s !== 'mine') }
@@ -941,7 +940,8 @@ function renderGame(g){
   const seenK = 'barbotine.seen.' + curId;
   if (lg0 && lg0.by !== i && lg0.k === 'play' && store.get(seenK) !== String(lg0.t)) { store.set(seenK, String(lg0.t)); flashUntil = Date.now() + 2300 }
   const flash = Date.now() < flashUntil;
-  $('lastMv').innerHTML = lg0 ? '<span>' + (lg0.by === i ? 'Tu as joué' : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + ' pts</b>' : '') + '</span>' + (lg0.k === 'play' && last.size ? '<button id="replay">Revoir</button>' : '') + (lg0.k === 'play' && lg0.by !== i ? '<span class="reacts">' + REACTS.map(em => '<button class="rc' + (msgs.some(m => m.g === curId && m.by === meK && m.react === lg0.t && m.txt === em) ? ' on' : '') + '" data-em="' + em + '" aria-label="Réagir ' + em + '">' + em + '</button>').join('') + '</span>' : '') + (lg0.k === 'play' && lg0.by === i ? msgs.filter(m => m.g === curId && m.react === lg0.t && m.by !== meK).map(m => '<span class="gotreact">' + esc(m.n) + ' a réagi ' + esc(m.txt) + '</span>').join('') : '') : '';
+  if (flash) { clearTimeout(flashT); flashT = setTimeout(render, flashUntil - Date.now() + 50) }
+  setHTML($('lastMv'), lg0 ? '<span>' + (lg0.by === i ? 'Tu as joué' : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + ' pts</b>' : '') + '</span>' + (lg0.k === 'play' && last.size ? '<button id="replay">Revoir</button>' : '') + (lg0.k === 'play' && lg0.by !== i ? '<span class="reacts">' + REACTS.map(em => '<button class="rc' + (msgs.some(m => m.g === curId && m.by === meK && m.react === lg0.t && m.txt === em) ? ' on' : '') + '" data-em="' + em + '" aria-label="Réagir ' + em + '">' + em + '</button>').join('') + '</span>' : '') + (lg0.k === 'play' && lg0.by === i ? msgs.filter(m => m.g === curId && m.react === lg0.t && m.by !== meK).map(m => '<span class="gotreact">' + esc(m.n) + ' a réagi ' + esc(m.txt) + '</span>').join('') : '') : '');
   const endK = placed.length ? Math.max(...placed.map(t => t.i)) : -1;
   let h = '';
   for (let k = 0; k < N * N; k++) {
@@ -958,7 +958,7 @@ function renderGame(g){
     if (k === g.glaze && g.status === 'active' && b === '.' && !pl.has(k)) inner += '<span class="glz" aria-hidden="true">✦</span>';
     h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (k === g.glaze && g.status === 'active' && b === '.' ? ' glazed' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? ', centre' : '') + '">' + inner + '</button>';
   }
-  const bd = $('board'); bd.innerHTML = h; bd.style.setProperty('--n', N); bd.style.setProperty('--k', 13 / N);
+  const bd = $('board'); setHTML(bd, h); bd.style.setProperty('--n', N); bd.style.setProperty('--k', 13 / N);
   if (rk.length) store.set('barbotine.rk.' + curId, rk.join(''));
   const used = new Set(placed.map(t => t.r));
   $('rack').innerHTML = rk.map((c, r) => '<button class="rt' + (used.has(r) ? ' used' : '') + (sel === r ? ' sel' : '') + (xsel.has(r) ? ' x' : '') + '" data-r="' + r + '" aria-label="Tuile ' + (c === '?' ? 'blanche' : c) + '">' + (c === '?' ? '' : c + '<sub>' + VAL[c] + '</sub>') + '</button>').join('');
@@ -973,7 +973,7 @@ function renderGame(g){
     } else acts = '<button data-a="shuffle">Mélanger</button><button data-a="xmode"' + (g.bag.length >= 7 ? '' : ' disabled') + '>Échanger</button><button data-a="pass">Passer</button>';
   } else if (s === 'over') acts = '<button class="main" data-a="rematch">Revanche</button>';
   else acts = '<button data-a="shuffle">Mélanger</button>';
-  $('acts').innerHTML = acts;
+  setHTML($('acts'), acts);
   // message
   if (busy) {}
   else if (s === 'mine') {
@@ -998,16 +998,16 @@ function renderGame(g){
   } else pc.hidden = true;
   $('gInfo').textContent = 'Sac : ' + g.bag.length + ' tuile' + (g.bag.length > 1 ? 's' : '') + ' · ' + g.p[o] + ' a ' + g.racks[o].length + ' tuiles';
   const lg = (g.log || []).slice().reverse().slice(0, 60);
-  $('log').innerHTML = lg.length ? lg.map(e => {
+  setHTML($('log'), lg.length ? lg.map(e => {
     const who = e.by === i ? 'Toi' : g.p[e.by];
     return '<li><span>' + esc(who) + ' · ' + evText(e, g, i, true) + '</span><b>' + (e.k === 'play' ? e.p : '') + '</b></li>';
-  }).join('') : '<li class="muted">Aucun coup pour l\'instant.</li>';
+  }).join('') : '<li class="muted">Aucun coup pour l\'instant.</li>');
   $('quit').hidden = s === 'over';
   // chat
   const cm = msgs.filter(m => m.g === curId).sort((x, y) => x.t - y.t).slice(-100);
   const ch = $('chat'), atEnd = ch.scrollHeight - ch.scrollTop - ch.clientHeight < 40;
   const html = cm.length ? cm.map(m => m.react ? '<li class="sys">' + (m.by === meK ? 'Tu as réagi ' : esc(m.n) + ' a réagi ') + esc(m.txt) + ' · ' + ago(m.t) + '</li>' : '<li class="' + (m.by === meK ? 'me' : '') + '">' + esc(m.txt) + '<small>' + (m.by === meK ? '' : esc(m.n) + ' · ') + ago(m.t) + '</small></li>').join('') : '<li class="muted" style="background:none;padding:0">Aucun message. Dis bonjour !</li>';
-  if (ch.innerHTML !== html) { ch.innerHTML = html; if (atEnd || !ch.dataset.g || ch.dataset.g !== curId) ch.scrollTop = ch.scrollHeight; ch.dataset.g = curId }
+  if (ch.__h !== html) { ch.innerHTML = html; ch.__h = html; if (atEnd || !ch.dataset.g || ch.dataset.g !== curId) ch.scrollTop = ch.scrollHeight; ch.dataset.g = curId }
   const nu = unread(curId); $('chatDot').hidden = !nu; $('chatDot').textContent = nu;
 }
 
