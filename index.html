@@ -92,8 +92,15 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #gWrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){
 #gWrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:24px}
-#vGame #board,#vGame .dock{max-width:none;width:100%}
-#vGame .dock{position:sticky;bottom:8px;z-index:5}
+#gWrap>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start}
+#gWrap>div:first-child>#kiln,#gWrap>div:first-child>#pend{grid-column:1/-1}
+#vGame #board{max-width:none;width:min(100%,calc(100dvh - 225px));margin:0 0 0 auto}
+#vGame .dock{max-width:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:8px;align-self:stretch;max-height:calc(100dvh - 225px)}
+#vGame #rack{grid-template-columns:minmax(0,1fr);max-width:none;width:72px;margin:0 auto;gap:6px}
+#vGame .rt{font-size:30px}
+#vGame #msg{margin:0;font-size:13px}
+#vGame #acts{flex-direction:column;flex-wrap:nowrap;margin:auto 0 0}
+#vGame #acts button{width:100%;padding:0 8px;font-size:14px}
 main:has(#vGame:not([hidden])){max-width:none;padding-inline:24px}
 body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #side{position:sticky;top:12px}
@@ -1101,7 +1108,7 @@ document.addEventListener('pointermove', e => {
     const gh = document.createElement('div'); gh.className = 'rt ghost';
     gh.innerHTML = drag.el.innerHTML; gh.style.width = w + 'px'; gh.style.height = w + 'px'; gh.style.fontSize = (w * .55) + 'px';
     document.body.appendChild(gh); drag.gh = gh; drag.el.classList.add('dragging');
-    drag.slots = [...document.querySelectorAll('#rack .rt')].map(el => { const b = el.getBoundingClientRect(); return { el, cx: b.left + b.width / 2, l: b.left, r: b.right, t: b.top, b: b.bottom } });
+    drag.slots = [...document.querySelectorAll('#rack .rt')].map(el => { const b = el.getBoundingClientRect(); return { el, cx: b.left + b.width / 2, cy: b.top + b.height / 2, l: b.left, r: b.right, t: b.top, b: b.bottom } });
     if (navigator.vibrate) try { navigator.vibrate(8) } catch (err) {}
   }
   e.preventDefault();
@@ -1111,15 +1118,16 @@ document.addEventListener('pointermove', e => {
   drag.gh.classList.toggle('over', !!c);
   if (hot !== c) { if (hot) hot.classList.remove('drop'); hot = c; if (c) c.classList.add('drop') }
 }, { passive: false });
-function inRack(x, y){ const s = drag.slots; if (!s || !s.length) return false; return y > s[0].t - 28 && y < s[0].b + 28 && x > s[0].l - 20 && x < s[s.length - 1].r + 20 }
+function inRack(x, y){ const s = drag.slots; if (!s || !s.length) return false; const t = Math.min(...s.map(o => o.t)), b = Math.max(...s.map(o => o.b)), l = Math.min(...s.map(o => o.l)), r = Math.max(...s.map(o => o.r)); return y > t - 28 && y < b + 28 && x > l - 20 && x < r + 20 }
 function sortPreview(x, y){
   const s = drag.slots, rack = $('rack');
   if (!inRack(x, y)) { if (drag.ti !== undefined) { drag.ti = undefined; rack.classList.remove('sorting'); s.forEach(o => o.el.style.transform = '') } return }
-  let ti = 0, best = 1e9; s.forEach((o, k) => { const dd = Math.abs(o.cx - x); if (dd < best) { best = dd; ti = k } });
+  const vert = s.length > 1 && Math.abs(s[1].cy - s[0].cy) > Math.abs(s[1].cx - s[0].cx);
+  let ti = 0, best = 1e9; s.forEach((o, k) => { const dd = vert ? Math.abs(o.cy - y) : Math.abs(o.cx - x); if (dd < best) { best = dd; ti = k } });
   if (ti === drag.ti) return;
   drag.ti = ti; rack.classList.add('sorting');
-  const d = drag.r, step = s.length > 1 ? s[1].cx - s[0].cx : 0;
-  s.forEach((o, k) => { let dx = 0; if (ti > d && k > d && k <= ti) dx = -step; else if (ti < d && k >= ti && k < d) dx = step; o.el.style.transform = dx ? 'translateX(' + dx + 'px)' : '' });
+  const d = drag.r, step = s.length > 1 ? (vert ? s[1].cy - s[0].cy : s[1].cx - s[0].cx) : 0;
+  s.forEach((o, k) => { let dx = 0; if (ti > d && k > d && k <= ti) dx = -step; else if (ti < d && k >= ti && k < d) dx = step; o.el.style.transform = dx ? (vert ? 'translateY(' : 'translateX(') + dx + 'px)' : '' });
 }
 function moveInRack(d, ti){
   if (ti === undefined || ti === d) return;
