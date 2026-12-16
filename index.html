@@ -92,7 +92,10 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #gWrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){
 #gWrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:24px}
-#vGame #board,#vGame .dock{max-width:min(100%,calc(100vh - 370px))}
+#vGame #board,#vGame .dock{max-width:none;width:100%}
+#vGame .dock{position:sticky;bottom:8px;z-index:5}
+main:has(#vGame:not([hidden])){max-width:none;padding-inline:24px}
+body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #side{position:sticky;top:12px}
 #chat{max-height:calc(100vh - 420px);min-height:200px}
 }
