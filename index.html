@@ -90,9 +90,14 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 .pl .n{font-weight:600;font-size:12px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl .s{font:800 22px/1.05 Figtree,sans-serif}
 #gWrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){#gWrap{grid-template-columns:minmax(0,600px) minmax(0,1fr);align-items:start}}
+@media(min-width:900px){
+#gWrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:24px}
+#vGame #board,#vGame .dock{max-width:min(100%,calc(100vh - 370px))}
+#side{position:sticky;top:12px}
+#chat{max-height:calc(100vh - 420px);min-height:200px}
+}
 #vGame{user-select:none;-webkit-user-select:none}
-#board{--n:13;--k:1;container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;padding:7px;border-radius:22px;background:var(--slab);box-shadow:inset 0 0 0 1px #7f3a2514;max-width:600px;width:100%;margin:0 auto}
+#board{border:2px solid #a9805f;--n:13;--k:1;container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;padding:7px;border-radius:22px;background:var(--slab);box-shadow:inset 0 0 0 1px #7f3a2514;max-width:600px;width:100%;margin:0 auto}
 .c{aspect-ratio:1;background:var(--cell);border-radius:22%;display:grid;place-items:center;position:relative;padding:0;min-height:0;cursor:pointer;line-height:1;font:800 calc(2.5cqw * var(--k))/1 Figtree,sans-serif;letter-spacing:.02em}
 .c.L2{background:var(--L2);color:var(--L2t)}.c.L3{background:var(--L3);color:var(--L3t)}.c.M2,.c.ctr{background:var(--M2);color:var(--M2t)}.c.M3{background:var(--M3);color:var(--M3t)}
 .c.drop{box-shadow:inset 0 0 0 2px var(--acc)}
@@ -168,8 +173,37 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #stats .rec{font:800 22px/1.1 Figtree,sans-serif}
 #stats .rec span{color:var(--vert)}
 .chatdot{margin-left:6px;vertical-align:middle}
+#cele{position:fixed;inset:0;z-index:15;display:grid;place-items:center;pointer-events:auto;background:radial-gradient(circle,#fffaf2cc,#fffaf200 70%)}
+#cele[hidden]{display:none}
+.cele-card{background:var(--card);border-radius:28px;padding:22px 26px;text-align:center;box-shadow:0 20px 50px #3b211840;max-width:min(88vw,360px);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+#cele.lv3 .cele-card,#cele.lv4 .cele-card{box-shadow:0 0 0 3px #d9a441,0 20px 60px #d9a44166}
+.wheel svg{animation:spin 1.2s linear infinite;transform-origin:50% 75%}
+.cele-t{font:800 24px/1.15 Figtree,sans-serif;margin-top:6px;color:var(--ink)}
+.cele-p{font:800 34px/1.1 Figtree,sans-serif;color:var(--vert);margin:4px 0}
+.cele-s{color:var(--soft);font-size:15px}
+.cele-b{margin-top:8px;font-weight:700;color:var(--acc);font-size:14px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:16}
+@media(prefers-reduced-motion:reduce){.cele-card,.wheel svg{animation:none}}
+.c.glazed{background:conic-gradient(from 30deg,#f6e3c9,#cfe7e1,#e9d7f0,#f6e3c9);box-shadow:inset 0 0 0 1.5px #d9a44199}
+.glz{position:absolute;font-size:calc(4cqw * var(--k));color:#c88a2a;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{50%{opacity:.45;transform:scale(.85)}}
+.reacts{display:inline-flex;gap:2px;margin-left:4px}
+.reacts .rc{min-height:28px;min-width:28px;padding:0 4px;background:none;font-size:16px;border-radius:999px}
+.reacts .rc.on{background:var(--chip)}
+.gotreact{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:13px}
+#chat li.sys{justify-self:center;background:none;color:var(--soft);font-size:13px;padding:2px 0}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;background:linear-gradient(transparent calc(100% - 8px),#e8d6c2 0);padding-bottom:4px}
+.bdg{background:none;min-height:0;padding:4px 2px;border-radius:12px;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--soft);line-height:1.2;text-align:center}
+.bdg.on{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.gv{display:grid;justify-items:center;text-align:center;gap:2px;font-size:12px}
+.gv b{font-size:13px}.gv span{color:var(--soft)}
+.kiln{display:flex;gap:14px;align-items:center}
 #netnote{font-size:14px;margin:8px 4px 0;color:var(--soft)}
 @media(max-width:620px){
+header{padding:8px 14px 0}header h1{font-size:16px}#who{min-height:30px;font-size:13px}
 main{padding:6px 4px 20px}
 #vGame #gTop{gap:6px;margin-bottom:6px;padding:0 4px}
 #board{padding:4px;gap:1.5px;border-radius:14px}
@@ -218,6 +252,8 @@ main{padding:6px 4px 20px}
           </form>
           <p class="muted" id="newErr" style="margin:8px 0 0"></p>
         </div>
+        <div class="card" id="shelf" hidden></div>
+        <div class="card" id="gallery" hidden></div>
         <div class="card" id="stats" hidden></div>
         <details id="rules" class="card">
           <summary>Règles de l'atelier</summary>
@@ -244,6 +280,7 @@ main{padding:6px 4px 20px}
     </div>
     <div id="gWrap">
       <div>
+        <div id="kiln" class="card" hidden style="margin-bottom:12px"></div>
         <div id="pend" class="card" hidden style="margin-bottom:12px"></div>
         <div id="board" role="grid" aria-label="Plateau"></div>
         <div class="dock">
@@ -293,6 +330,7 @@ main{padding:6px 4px 20px}
     <div class="row"><button id="instLater" style="flex:1">Plus tard</button><button id="instGo" class="main" style="flex:1">Installer</button></div>
   </div>
 </div>
+<div id="cele" hidden role="status"></div>
 <div id="updBar" hidden>Nouvelle version disponible <button id="updGo">Recharger</button></div>
 <script src="config.js"></script>
 <script src="fb.js"></script>
@@ -327,6 +365,7 @@ const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return 
 
 let db = null, me = store.get('barbotine.pseudo') || '', meK = key(me);
 let games = new Map(), unsub = null, curId = null, rk = [], placed = [], sel = null, xmode = false, xsel = new Set(), busy = false;
+let celeNext = null;
 let dbErr = '', dict = null, lastTurnSeen = new Map(), loaded = false;
 let hist = new Map(), histLoaded = false, msgs = [], unsubH = null, unsubM = null, cleaned = false, flashUntil = 0, wodList = null;
 const DAY = 864e5, MONTH = 30 * DAY;
@@ -408,7 +447,10 @@ function analyze(g, pl){
   }
   if (pl.length === 7) pts += 40;
   const bad = ws.filter(x => !isWord(g, x.w)).map(x => x.w);
-  return { ok: !bad.length, bad, ws, pts, nb: nb.join(''), full: pl.length === 7 };
+  const bon = [];
+  if (g.glaze != null && fresh.has(g.glaze)) { pts += GLAZE_PTS; bon.push('glaze') }
+  const wd = wodToday(); if (wd && ws.some(x => x.w === wd)) { pts += WOD_PTS; bon.push('wod') }
+  return { ok: !bad.length, bad, ws, pts, nb: nb.join(''), full: pl.length === 7, bon };
 }
 
 // apply a move for player p (index) to a copy of g; tiles = [{i,ch,j}] ; rackLeft = string remaining in hand
@@ -421,7 +463,8 @@ function applyMove(g, p, tiles, rackLeft, a, extraWords){
   o.scores[p] += a.pts; o.zero = 0; o.turn = 1 - p; o.pending = null;
   if (extraWords && extraWords.length) o.extra = [...new Set([...(o.extra || []), ...extraWords])];
   o.last = tiles.map(t => t.i);
-  log(o, { by: p, k: 'play', w: a.ws.map(x => x.w), p: a.pts, full: a.full, ok: extraWords && extraWords.length ? extraWords : undefined });
+  log(o, { by: p, k: 'play', w: a.ws.map(x => x.w), p: a.pts, full: a.full, ok: extraWords && extraWords.length ? extraWords : undefined, bon: a.bon && a.bon.length ? a.bon : undefined });
+  if (o.glaze == null || (a.bon || []).includes('glaze') || o.board[o.glaze] !== '.') o.glaze = pickGlaze(o.board);
   if (!bag.length && !hand.length) {
     const q = 1 - p, v = rackVal(o.racks[q]);
     o.scores[p] += v; o.scores[q] -= v; finish(o, 'Plus de tuiles : ' + o.p[p] + ' a tout posé.');
@@ -451,9 +494,10 @@ async function save(id, mutate){
     await ref.set(out);
     games.set(id, out);
     pushAfterSave(g, out, id);
+    if (celeNext) { const c = celeNext; setTimeout(() => celebrate(c), 60) }
   } catch (e) {
     say(e && e.code === 'permission-denied' ? "La base de données a refusé l'enregistrement." : "L'enregistrement a échoué. Vérifie ta connexion et réessaie.", true);
-  } finally { busy = false; render() }
+  } finally { busy = false; celeNext = null; render() }
 }
 function listen(){
   if (unsub) unsub();
@@ -472,11 +516,15 @@ function listen(){
       }
     }
     badge();
-    housekeeping();
+    housekeeping(); checkBadges();
     render();
   }, err => { clearTimeout(timer); const n = $('netnote'); n.hidden = false; n.textContent = 'Connexion aux parties perdue. Recharge la page.' });
   if (unsubH) unsubH(); if (unsubM) unsubM();
-  unsubH = db.collection('hist').where('pk', 'array-contains', meK).onSnapshot(snap => { hist = new Map(snap.docs.map(d => [d.id, d.data()])); if (!snap.metadata.fromCache) histLoaded = true; housekeeping(); render() }, () => {});
+  unsubH = db.collection('hist').where('pk', 'array-contains', meK).onSnapshot(snap => { hist = new Map(snap.docs.map(d => [d.id, d.data()])); if (!snap.metadata.fromCache) histLoaded = true; housekeeping(); checkBadges(); render() }, () => {});
+  myBadges = null;
+  const bK = meK;
+  db.doc(badgeKey(bK)).get().then(snap => { if (bK !== meK) return; myBadges = snap.exists ? snap.data() : { got: {}, loadedEmpty: true }; checkBadges(); render() })
+    .catch(() => { if (bK === meK) { myBadges = { got: {}, ro: true }; render() } });
   let firstM = true;
   unsubM = db.collection('msgs').where('pk', 'array-contains', meK).onSnapshot(snap => {
     const before = new Set(msgs.map(m => m.id));
@@ -489,7 +537,7 @@ function listen(){
 function histOf(g){
   const best = [null, null];
   for (const e of g.log || []) if (e.k === 'play' && (!best[e.by] || e.p > best[e.by].p)) best[e.by] = { w: (e.w || [])[0] || '', p: e.p };
-  return { pk: g.pk, p: g.p, scores: g.scores, winner: g.winner === undefined ? -1 : g.winner, ended: g.updated, best, size: Math.round(Math.sqrt(g.board.length)) };
+  return { pk: g.pk, p: g.p, scores: g.scores, winner: g.winner === undefined ? -1 : g.winner, ended: g.updated, best, size: Math.round(Math.sqrt(g.board.length)), seed: gameSeed(g), remontada: remontadaOf(g) };
 }
 let hkBusy = false;
 async function housekeeping(){
@@ -523,7 +571,7 @@ window.addEventListener('hashchange', route);
 function render(){
   const login = !me;
   $('vLogin').hidden = !login; $('who').hidden = login;
-  document.querySelector('header').hidden = !!(curId && games.get(curId));
+  document.querySelector('header').hidden = false;
   $('who').textContent = me ? me + ' · changer' : '';
   const g = curId && games.get(curId);
   $('vHome').hidden = login || !!g;
@@ -553,6 +601,180 @@ async function alertTurn(id, text){
   if (!window.Notification || Notification.permission !== 'granted' || !('serviceWorker' in navigator)) return;
   try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Barbotine', { body: text, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'turn-' + id, renotify: true, vibrate: [200, 100, 200], data: { url: './#p-' + id } }) } catch (e) {}
 }
+// ---------- gamification : fêtes, four surprise, badges, vases, réactions ----------
+const GLAZE_PTS = 10, WOD_PTS = 20;
+function wodToday(){
+  if (!dict) return null;
+  if (!wodList) wodList = [...dict].filter(w => w.length >= 6 && w.length <= 9 && !/(s|x|z|ent|ait|ai|erai|era|iez|ions|ee|ames|ates|asse|isse|usse|ont|ez)$/.test(w)).sort();
+  const d = parisDay(); let h = 2166136261; for (const c of d) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0 }
+  return wodList[h % wodList.length].toUpperCase();
+}
+function pickGlaze(board){
+  const n = Math.round(Math.sqrt(board.length)), c = (n * n - 1) / 2, B = LAYS[n] || [];
+  const free = []; for (let k = 0; k < board.length; k++) if (board[k] === '.' && k !== c && !B[k]) free.push(k);
+  return free.length ? free[Math.floor(Math.random() * free.length)] : null;
+}
+// Générateur pseudo-aléatoire déterministe (même vase chez les deux joueuses).
+function rng(seed){ let h = 1779033703 ^ seed.length; for (const ch of seed) { h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19 } let a = h >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+const GLAZES = [['#86b9ad','céladon'],['#5fa3ab','turquoise'],['#d9a441','miel'],['#b35437','terre cuite'],['#4a3b35','grès noir'],['#efe6d8','porcelaine'],['#7d93b8','bleu cobalt'],['#a86f8c','prune']];
+const FORMS = ['Amphore','Jarre','Bol','Gourde','Vase boule','Carafe','Pichet','Urne'];
+function vaseSVG(seed, w = 110){
+  const r = rng(seed), H = 140, cx = 60;
+  const foot = 14 + r() * 12, belly = 28 + r() * 18, bellyY = 70 + r() * 35, neck = 9 + r() * 12, neckY = 30 + r() * 18, lip = neck + 3 + r() * 9, top = 12;
+  const p = s => [cx + s, cx - s];
+  const path = `M${cx - foot},${H} L${cx + foot},${H} C${cx + belly},${H - 8} ${cx + belly * 1.05},${bellyY + 12} ${cx + belly},${bellyY} C${cx + belly * .95},${bellyY - 22} ${cx + neck},${neckY + 14} ${cx + neck},${neckY} C${cx + neck},${neckY - 8} ${cx + lip},${top + 6} ${cx + lip},${top} L${cx - lip},${top} C${cx - lip},${top + 6} ${cx - neck},${neckY - 8} ${cx - neck},${neckY} C${cx - neck},${neckY + 14} ${cx - belly * .95},${bellyY - 22} ${cx - belly},${bellyY} C${cx - belly * 1.05},${bellyY + 12} ${cx - belly},${H - 8} ${cx - foot},${H} Z`;
+  const gi = Math.floor(r() * GLAZES.length); let gj = Math.floor(r() * GLAZES.length); if (gj === gi) gj = (gj + 3) % GLAZES.length;
+  const body = GLAZES[gi][0], glaze = GLAZES[gj][0], id = 'v' + Math.floor(r() * 1e9);
+  const dripY = neckY + 10 + r() * 25; let drip = `M0,0 L120,0 L120,${dripY}`;
+  for (let x = 120; x > 0; x -= 10 + r() * 8) { const d = r() < .5 ? 8 + r() * 22 : 0; drip += ` Q${x - 4},${dripY + d} ${x - 8},${dripY}` }
+  drip += ' L0,' + dripY + ' Z';
+  const bands = Math.floor(r() * 3); let bh = '';
+  for (let b = 0; b < bands; b++) { const y = bellyY - 10 + b * 9 + r() * 6; bh += `<rect x="0" y="${y.toFixed(1)}" width="120" height="${(1.5 + r() * 2).toFixed(1)}" fill="${GLAZES[(gi + 2 + b) % GLAZES.length][0]}" opacity=".8"/>` }
+  let dots = ''; for (let s = 0; s < 26; s++) dots += `<circle cx="${(cx - belly + r() * belly * 2).toFixed(1)}" cy="${(neckY + r() * (H - neckY)).toFixed(1)}" r="${(.5 + r() * .9).toFixed(1)}" fill="#3b2118" opacity=".18"/>`;
+  return `<svg width="${w}" height="${Math.round(w * 150 / 120)}" viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="${id}"><path d="${path}"/></clipPath><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>` +
+    `<ellipse cx="60" cy="${H + 3}" rx="${foot + 14}" ry="4" fill="#3b2118" opacity=".12"/><g clip-path="url(#${id})"><rect width="120" height="150" fill="${body}"/>${bh}<path d="${drip}" fill="${glaze}"/>${dots}<rect width="120" height="150" fill="url(#${id}s)"/></g><ellipse cx="60" cy="${top}" rx="${lip}" ry="3" fill="#3b2118" opacity=".25"/></svg>`;
+}
+function vaseName(seed){ const r = rng(seed); const f = FORMS[Math.floor(r() * 100) % FORMS.length]; r(); r(); r(); r(); r(); r(); const gi = Math.floor(r() * GLAZES.length); return f + ' ' + GLAZES[gi][1] }
+const gameSeed = g => (g.log || []).filter(e => e.k === 'play').map(e => (e.w || []).join('')).join('-') + '|' + g.scores.join('-') + '|' + (g.created || '');
+
+// --- fêtes ---
+const CELE = [
+  { min: 20, t: ['Belle pièce !', 'Joli tournage !', 'Ça prend forme !', 'Bien centré !'], s: ["L'argile t'obéit.", 'Les mains sont sûres aujourd\'hui.', 'Une forme qui promet.'] },
+  { min: 40, t: ['Sortie de four parfaite !', 'Émail impeccable !', 'Une pièce de vitrine !'], s: ['Pas une bulle, pas une fêlure.', 'Le four a rendu le meilleur.', "Tout l'atelier s'arrête pour regarder."] },
+  { min: 60, t: ["Chef-d'œuvre de l'atelier !", "Digne d'un musée !", 'Le four en tremble encore !'], s: ["On en parlera longtemps à l'atelier.", 'Une pièce unique, signée de ta main.', 'Le tour tourne encore de plaisir.'] }
+];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function fanfare(level){
+  if (!actx || actx.state !== 'running') return;
+  const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5].slice(0, 2 + level), t0 = actx.currentTime;
+  notes.forEach((f, k) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(actx.destination); const d = k * .09; g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(.16, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + d + .7); o.start(t0 + d); o.stop(t0 + d + .75) });
+}
+function confetti(n){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.className = 'confetti'; document.body.appendChild(c);
+  const dpr = devicePixelRatio || 1, W = innerWidth, H = innerHeight; c.width = W * dpr; c.height = H * dpr; const x = c.getContext('2d'); x.scale(dpr, dpr);
+  const cols = ['#86b9ad', '#5fa3ab', '#d9a441', '#b35437', '#efe6d8', '#7d93b8', '#a86f8c'];
+  const P = Array.from({ length: n }, () => ({ x: W / 2 + (Math.random() - .5) * 80, y: H * .42, vx: (Math.random() - .5) * 11, vy: -6 - Math.random() * 9, r: Math.random() * 6.3, vr: (Math.random() - .5) * .3, s: 5 + Math.random() * 7, c: pick(cols), k: Math.floor(Math.random() * 3) }));
+  const t0 = performance.now();
+  (function f(t){
+    const el = t - t0; x.clearRect(0, 0, W, H);
+    for (const p of P) { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = Math.max(0, 1 - el / 2600); x.fillStyle = p.c; x.beginPath(); if (p.k === 0) { x.moveTo(-p.s / 2, -p.s / 3); x.lineTo(p.s / 2, -p.s / 2); x.lineTo(p.s / 3, p.s / 2); x.lineTo(-p.s / 2, p.s / 3) } else if (p.k === 1) x.ellipse(0, 0, p.s / 2, p.s / 3, 0, 0, 7); else { x.moveTo(0, -p.s / 2); x.lineTo(p.s / 2, p.s / 2); x.lineTo(-p.s / 2, p.s / 3) } x.fill(); x.restore() }
+    if (el < 2700) requestAnimationFrame(f); else c.remove();
+  })(t0);
+}
+let celeT = 0;
+function showCele(title, sub, pts, level, extra){
+  const el = $('cele');
+  el.innerHTML = '<div class="cele-card"><div class="wheel" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><ellipse cx="32" cy="50" rx="27" ry="7" fill="#b35437"/><ellipse cx="32" cy="47" rx="27" ry="7" fill="#d4785a"/><path d="M22 46c0-9 3-13 3-20s-3-8-3-12h20c0 4-3 5-3 12s3 11 3 20z" fill="' + pick(['#86b9ad', '#d9a441', '#5fa3ab', '#efe6d8']) + '" stroke="#3b2118" stroke-opacity=".2"/></svg></div>' +
+    '<div class="cele-t">' + esc(title) + '</div>' + (pts ? '<div class="cele-p">+' + pts + ' pts</div>' : '') + '<div class="cele-s">' + esc(sub) + '</div>' + (extra || '') + '</div>';
+  el.hidden = false; el.classList.remove('lv1', 'lv2', 'lv3', 'lv4'); el.classList.add('lv' + level);
+  confetti(30 + level * 35); fanfare(level);
+  if (navigator.vibrate) try { navigator.vibrate(level > 2 ? [80, 40, 80, 40, 160] : [60, 40, 90]) } catch (e) {}
+  clearTimeout(celeT); celeT = setTimeout(() => el.hidden = true, 3400);
+}
+function celebrate(c){
+  const bon = (c.bon || []).map(b => b === 'glaze' ? '<div class="cele-b">✦ Four surprise : +' + GLAZE_PTS + '</div>' : b === 'wod' ? '<div class="cele-b">★ Mot du jour posé : +' + WOD_PTS + '</div>' : '').join('');
+  if (c.full) return showCele('Fournée complète !', 'Les 7 tuiles d\'un coup : le four est plein à craquer.', c.pts, 4, bon);
+  let lv = 0; CELE.forEach((x, k) => { if (c.pts >= x.min) lv = k + 1 });
+  if (lv) { const x = CELE[lv - 1]; return showCele(pick(x.t), pick(x.s), c.pts, lv, bon) }
+  if (bon) showCele(c.bon.includes('wod') ? 'Le mot du jour !' : 'Four surprise !', c.bon.includes('wod') ? 'Tu as posé le mot du jour.' : 'Tu as trouvé la case émaillée.', c.pts, 1, bon);
+}
+
+// --- badges ---
+const BADGES = [
+  { id: 'premier', n: 'Premier tour de main', d: 'Poser ton premier mot.', f: 0 },
+  { id: 'long7', n: 'Grand vase', d: 'Former un mot de 7 lettres ou plus.', f: 1 },
+  { id: 'long9', n: 'Amphore géante', d: 'Former un mot de 9 lettres ou plus.', f: 6 },
+  { id: 'p40', n: 'Belle cuisson', d: 'Marquer 40 points en un coup.', f: 2 },
+  { id: 'p60', n: 'Grand feu', d: 'Marquer 60 points en un coup.', f: 3 },
+  { id: 'p80', n: 'Four légendaire', d: 'Marquer 80 points en un coup.', f: 7 },
+  { id: 'full', n: 'Fournée complète', d: 'Poser tes 7 tuiles d\'un coup.', f: 4 },
+  { id: 'glaze', n: 'Chasseuse d\'émail', d: 'Couvrir une case du four surprise.', f: 5 },
+  { id: 'wod', n: 'Mot du jour', d: 'Poser le mot du jour sur le plateau.', f: 1 },
+  { id: 'contest', n: 'Avocate de l\'argile', d: 'Faire accepter un mot contesté.', f: 2 },
+  { id: 'win1', n: 'Première victoire', d: 'Gagner une partie.', f: 0 },
+  { id: 'win5', n: 'Main sûre', d: 'Gagner 5 parties.', f: 3 },
+  { id: 'win10', n: 'Maîtresse potière', d: 'Gagner 10 parties.', f: 7 },
+  { id: 'games10', n: 'Habituée de l\'atelier', d: 'Terminer 10 parties.', f: 5 },
+  { id: 'remontada', n: 'Retour de flamme', d: 'Gagner après avoir eu 30 points de retard.', f: 4 },
+  { id: 'chat20', n: 'Bavarde du tour', d: 'Envoyer 20 messages.', f: 6 }
+];
+let myBadges = null, badgeBusy = false;
+const badgeKey = k => 'badges/' + encodeURIComponent(k).replace(/%/g, '_');
+function earnedBadges(){
+  const got = new Set(), plays = [];
+  for (const g of games.values()) { const i = idx(g); for (const e of g.log || []) if (e.k === 'play' && e.by === i) plays.push(e) }
+  if (plays.length) got.add('premier');
+  for (const e of plays) {
+    const L = Math.max(0, ...(e.w || []).map(w => w.length));
+    if (L >= 7) got.add('long7'); if (L >= 9) got.add('long9');
+    if (e.p >= 40) got.add('p40'); if (e.p >= 60) got.add('p60'); if (e.p >= 80) got.add('p80');
+    if (e.full) got.add('full'); if ((e.bon || []).includes('glaze')) got.add('glaze'); if ((e.bon || []).includes('wod')) got.add('wod'); if (e.ok) got.add('contest');
+  }
+  let wins = 0, done = 0;
+  for (const hh of hist.values()) { const i = hh.pk.indexOf(meK); if (i < 0) continue; done++; if (hh.winner === i) wins++; if (hh.remontada && hh.remontada[i]) got.add('remontada') }
+  for (const [gid, g] of games) if (g.status === 'over' && !hist.has(gid)) { done++; if (g.winner === idx(g)) wins++ }
+  if (wins >= 1) got.add('win1'); if (wins >= 5) got.add('win5'); if (wins >= 10) got.add('win10'); if (done >= 10) got.add('games10');
+  if (msgs.filter(m => m.by === meK && !m.react).length >= 20) got.add('chat20');
+  return got;
+}
+async function checkBadges(){
+  if (!db || !loaded || !histLoaded || myBadges === null || myBadges.ro || badgeBusy) return;
+  const have = myBadges.got || {}, now = earnedBadges(), fresh = [...now].filter(b => !have[b]);
+  if (!fresh.length) return;
+  badgeBusy = true;
+  try {
+    const got = { ...have }; fresh.forEach(b => got[b] = Date.now());
+    await db.doc(badgeKey(meK)).set({ name: me, got });
+    const first = !Object.keys(have).length && myBadges.loadedEmpty;
+    myBadges = { got };
+    const b = BADGES.find(x => x.id === fresh[0]);
+    setTimeout(() => showCele(fresh.length > 1 ? fresh.length + ' nouveaux badges !' : 'Nouveau badge !', fresh.length > 1 ? fresh.map(id => BADGES.find(x => x.id === id).n).join(' · ') : b.n + ' : ' + b.d, 0, 2, '<div class="cele-b">Retrouve-les sur ton étagère, à l\'accueil.</div>'), first ? 1500 : 900);
+    render();
+  } catch (e) {} finally { badgeBusy = false }
+}
+const SHAPES = [
+  'M14 40h20c0-8 6-12 6-20 0-6-6-8-6-12h-20c0 4-6 6-6 12 0 8 6 12 6 20z',
+  'M16 40h16c4-6 8-10 8-18 0-7-5-10-7-14h-18c-2 4-7 7-7 14 0 8 4 12 8 18z',
+  'M10 40h28c2-10 4-14 4-20H6c0 6 2 10 4 20z',
+  'M18 40h12c6-4 10-9 10-16s-6-10-9-10V6h-14v8c-3 0-9 3-9 10s4 12 10 16z',
+  'M20 40h8c8-4 12-10 12-18 0-6-5-10-10-11 0-3 2-4 2-7H16c0 3 2 4 2 7-5 1-10 5-10 11 0 8 4 14 12 18z',
+  'M12 40h24l4-30c-6-3-26-3-32 0z',
+  'M19 40h10c5-8 9-14 9-22S30 6 24 6 10 10 10 18s4 14 9 22z',
+  'M15 40h18c3-3 7-8 7-15 0-5-3-9-8-11l2-8H14l2 8c-5 2-8 6-8 11 0 7 4 12 7 15z'
+];
+function renderShelf(){
+  const el = $('shelf'); if (!el) return;
+  const got = { ...((myBadges && myBadges.got) || {}) };
+  if (me && loaded) for (const b of earnedBadges()) got[b] = got[b] || 1;
+  const n = BADGES.filter(b => got[b.id]).length;
+  el.hidden = !me;
+  const html = '<h2 style="font-size:18px">Étagère <span class="muted" style="font-weight:600">' + n + ' / ' + BADGES.length + '</span></h2><div class="shelf">' + BADGES.map((b, k) => {
+    const on = !!got[b.id], col = GLAZES[(k * 3) % GLAZES.length][0];
+    return '<button class="bdg' + (on ? ' on' : '') + '" data-b="' + b.id + '" title="' + esc(b.n + ' : ' + b.d) + '"><svg viewBox="0 0 48 44" width="44" height="40" aria-hidden="true"><path d="' + SHAPES[b.f] + '" fill="' + (on ? col : 'none') + '" stroke="' + (on ? '#3b2118' : '#b9a48f') + '" stroke-opacity="' + (on ? '.25' : '1') + '" stroke-width="1.5" stroke-dasharray="' + (on ? '0' : '3 3') + '"/></svg><span>' + esc(on ? b.n : '?') + '</span></button>';
+  }).join('') + '</div><p class="muted" id="bdgInfo" style="margin:8px 0 0;min-height:20px">Touche une pièce pour voir comment l\'obtenir.</p>';
+  if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html }
+}
+function renderGallery(){
+  const el = $('gallery'); if (!el) return;
+  const items = [...hist.entries()].filter(([, h]) => h.pk.includes(meK)).sort((a, b) => b[1].ended - a[1].ended).slice(0, 12);
+  el.hidden = !items.length; if (!items.length) return;
+  const html = '<h2 style="font-size:18px">Galerie des pièces</h2><div class="gal">' + items.map(([id, h]) => { const i = h.pk.indexOf(meK), o = 1 - i, sd = h.seed || id; return '<div class="gv">' + vaseSVG(sd, 72) + '<b>' + esc(vaseName(sd)) + '</b><span>' + (h.winner === i ? 'Gagnée' : h.winner === -1 ? 'Égalité' : 'Perdue') + ' · ' + h.scores[i] + '–' + h.scores[o] + '<br>contre ' + esc(h.p[o]) + '</span></div>' }).join('') + '</div>';
+  if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html }
+}
+function remontadaOf(g){
+  const s = [0, 0], r = [false, false];
+  for (const e of g.log || []) { if (e.k === 'play') s[e.by] += e.p; for (const q of [0, 1]) if (s[1 - q] - s[q] >= 30) r[q] = true }
+  return [r[0] && g.winner === 0, r[1] && g.winner === 1];
+}
+const REACTS = ['👏', '😮', '😂', '❤️'];
+async function sendReact(em){
+  const g = games.get(curId); if (!g || !db) return;
+  const lg0 = (g.log || [])[(g.log || []).length - 1]; if (!lg0) return;
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), m = { g: curId, pk: g.pk, by: meK, n: me, t: Date.now(), txt: em, react: lg0.t };
+  try { await db.doc('msgs/' + id).set(m); notifyPlayer(g.pk[1 - idx(g)], { title: me, body: me + ' a réagi ' + em + ' à ton coup', url: './#p-' + curId, tag: 'chat-' + curId }) } catch (e) {}
+}
+
 // ---------- notifications push (appli fermée) ----------
 const PUSH = window.BARBOTINE_PUSH || {};
 let pushOn = false;
@@ -624,15 +846,13 @@ function renderHome(){
   const sec = (t, a, m) => a.length ? '<div class="sect' + (m ? ' mine' : '') + '">' + t.toUpperCase() + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
   $('lists').innerHTML = (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
     sec("À toi de jouer", grp.mine, 1) + sec('En attente', grp.wait) + sec('Terminées', grp.over.slice(0, 20));
-  renderWod(); renderStats();
+  renderWod(); renderStats(); renderShelf(); renderGallery();
 }
 function parisDay(){ return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) }
 function renderWod(){
   const el = $('wod'); if (!dict) { el.hidden = true; return }
-  if (!wodList) wodList = [...dict].filter(w => w.length >= 6 && w.length <= 9 && !/(s|x|z|ent|ait|ai|erai|era|iez|ions|ee|ames|ates|asse|isse|usse|ont|ez)$/.test(w)).sort();
-  const d = parisDay(); let h = 2166136261; for (const c of d) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0 }
-  const w = wodList[h % wodList.length].toUpperCase(), pts = [...w].reduce((t, c) => t + VAL[c], 0);
-  const html = '<h2 style="font-size:18px;margin:0">Mot du jour</h2><div class="tiles">' + [...w].map(c => '<span>' + c + '<sub>' + VAL[c] + '</sub></span>').join('') + '</div><p class="muted" style="margin:0">' + pts + ' points sans bonus · <a href="' + wikt(w) + '" target="_blank" rel="noopener">Voir la définition</a></p>';
+  const w = wodToday(), pts = [...w].reduce((t, c) => t + VAL[c], 0);
+  const html = '<h2 style="font-size:18px;margin:0">Mot du jour</h2><div class="tiles">' + [...w].map(c => '<span>' + c + '<sub>' + VAL[c] + '</sub></span>').join('') + '</div><p class="muted" style="margin:0">' + pts + ' points sans bonus · <b>+' + WOD_PTS + ' si tu le poses</b> · <a href="' + wikt(w) + '" target="_blank" rel="noopener">Voir la définition</a></p>';
   if (el.innerHTML !== html) el.innerHTML = html; el.hidden = false;
 }
 function renderStats(){
@@ -678,7 +898,7 @@ function renderGame(g){
   const seenK = 'barbotine.seen.' + curId;
   if (lg0 && lg0.by !== i && lg0.k === 'play' && store.get(seenK) !== String(lg0.t)) { store.set(seenK, String(lg0.t)); flashUntil = Date.now() + 2300 }
   const flash = Date.now() < flashUntil;
-  $('lastMv').innerHTML = lg0 ? '<span>' + (lg0.by === i ? 'Tu as joué' : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + ' pts</b>' : '') + '</span>' + (lg0.k === 'play' && last.size ? '<button id="replay">Revoir</button>' : '') : '';
+  $('lastMv').innerHTML = lg0 ? '<span>' + (lg0.by === i ? 'Tu as joué' : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + ' pts</b>' : '') + '</span>' + (lg0.k === 'play' && last.size ? '<button id="replay">Revoir</button>' : '') + (lg0.k === 'play' && lg0.by !== i ? '<span class="reacts">' + REACTS.map(em => '<button class="rc' + (msgs.some(m => m.g === curId && m.by === meK && m.react === lg0.t && m.txt === em) ? ' on' : '') + '" data-em="' + em + '" aria-label="Réagir ' + em + '">' + em + '</button>').join('') + '</span>' : '') + (lg0.k === 'play' && lg0.by === i ? msgs.filter(m => m.g === curId && m.react === lg0.t && m.by !== meK).map(m => '<span class="gotreact">' + esc(m.n) + ' a réagi ' + esc(m.txt) + '</span>').join('') : '') : '';
   const endK = placed.length ? Math.max(...placed.map(t => t.i)) : -1;
   let h = '';
   for (let k = 0; k < N * N; k++) {
@@ -692,7 +912,8 @@ function renderGame(g){
     else if (k === CTR) inner = '<svg width="62%" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>';
     else if (bo) inner = BLAB[bo];
     if (k === endK && a && a.ws) inner += '<span class="pts' + (a.ok ? '' : ' no') + '">' + (a.ok ? '' : '? ') + a.pts + '</span>';
-    h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? ', centre' : '') + '">' + inner + '</button>';
+    if (k === g.glaze && g.status === 'active' && b === '.' && !pl.has(k)) inner += '<span class="glz" aria-hidden="true">✦</span>';
+    h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (k === g.glaze && g.status === 'active' && b === '.' ? ' glazed' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? ', centre' : '') + '">' + inner + '</button>';
   }
   const bd = $('board'); bd.innerHTML = h; bd.style.setProperty('--n', N); bd.style.setProperty('--k', 13 / N);
   if (rk.length) store.set('barbotine.rk.' + curId, rk.join(''));
@@ -718,12 +939,14 @@ function renderGame(g){
     else if (!placed.length) say(sel !== null ? 'Touche une case du plateau.' : "C'est ton tour : touche une tuile puis une case.");
     else if (a.err) say(a.err, true);
     else if (!a.ok) say((a.bad.length > 1 ? 'Pas dans le dictionnaire : ' : 'Pas dans le dictionnaire : ') + a.bad.join(', ') + '. Tu peux contester.', true);
-    else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? ' · fournée complète +40' : ''));
+    else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? ' · fournée complète +40' : '') + ((a.bon || []).includes('glaze') ? ' · four surprise +' + GLAZE_PTS : '') + ((a.bon || []).includes('wod') ? ' · mot du jour +' + WOD_PTS : ''));
   } else if (s === 'wait') say('Au tour de ' + g.p[o] + '. En attendant, tu peux glisser tes tuiles pour préparer un mot.');
   else if (s === 'waitjudge') say(g.p[o] + ' doit accepter ou refuser ton mot contesté.');
   else if (s === 'judge') say(g.p[o] + ' conteste un mot : décide au-dessus du plateau.');
   else if (s === 'over') say((g.winner === -1 ? 'Égalité ! ' : g.winner === i ? 'Tu as gagné ! ' : g.p[o] + ' a gagné. ') + (g.why || ''));
   // pending card
+  const kl = $('kiln');
+  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + '<div><div class="muted" style="font-size:13px">Sortie du four</div><h2 style="font-size:20px;margin:2px 0 4px">' + esc(vaseName(sd)) + '</h2><p class="muted" style="margin:0">La pièce unique de cette partie, façonnée par vos mots. Elle rejoint la galerie de l\'accueil.</p></div></div>'; if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
   const pc = $('pend');
   if (pend) {
     pc.hidden = false;
@@ -740,7 +963,7 @@ function renderGame(g){
   // chat
   const cm = msgs.filter(m => m.g === curId).sort((x, y) => x.t - y.t).slice(-100);
   const ch = $('chat'), atEnd = ch.scrollHeight - ch.scrollTop - ch.clientHeight < 40;
-  const html = cm.length ? cm.map(m => '<li class="' + (m.by === meK ? 'me' : '') + '">' + esc(m.txt) + '<small>' + (m.by === meK ? '' : esc(m.n) + ' · ') + ago(m.t) + '</small></li>').join('') : '<li class="muted" style="background:none;padding:0">Aucun message. Dis bonjour !</li>';
+  const html = cm.length ? cm.map(m => m.react ? '<li class="sys">' + (m.by === meK ? 'Tu as réagi ' : esc(m.n) + ' a réagi ') + esc(m.txt) + ' · ' + ago(m.t) + '</li>' : '<li class="' + (m.by === meK ? 'me' : '') + '">' + esc(m.txt) + '<small>' + (m.by === meK ? '' : esc(m.n) + ' · ') + ago(m.t) + '</small></li>').join('') : '<li class="muted" style="background:none;padding:0">Aucun message. Dis bonjour !</li>';
   if (ch.innerHTML !== html) { ch.innerHTML = html; if (atEnd || !ch.dataset.g || ch.dataset.g !== curId) ch.scrollTop = ch.scrollHeight; ch.dataset.g = curId }
   const nu = unread(curId); $('chatDot').hidden = !nu; $('chatDot').textContent = nu;
 }
@@ -762,6 +985,7 @@ $('newForm').addEventListener('submit', async e => {
   let bag = newBag(SIZE); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
   const now = Date.now();
   const g = { p: [me, v], pk: [meK, key(v)], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: 'active', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
+  g.glaze = pickGlaze(g.board);
   try { await db.doc('games/' + id).set(g); games.set(id, g); notifyPlayer(g.pk[1], { body: me + " t'a lancé une partie" + (g.turn === 1 ? ' : à toi de jouer !' : '.'), url: './#p-' + id, tag: 'turn-' + id }); $('opp').value = ''; $('newErr').textContent = ''; location.hash = 'p-' + id }
   catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? "La base de données a refusé la création de la partie : les règles Firebase doivent être mises à jour." : 'La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.' }
 });
@@ -814,7 +1038,7 @@ function act(b){
       if (!sameState(base, cur) || cur.turn !== i || cur.status !== 'active' || cur.pending) { say('La partie a changé entre-temps, vérifie le plateau.', true); return null }
       const an2 = analyze(cur, placed);
       placed = []; sel = null;
-      if (a === 'play') return applyMove(cur, i, tiles, left, an2);
+      if (a === 'play') { celeNext = { pts: an2.pts, full: an2.full, bon: an2.bon }; return applyMove(cur, i, tiles, left, an2) }
       const o = structuredClone(cur); o.pending = { by: i, tiles, left, bad: an2.bad, pts: an2.pts }; o.updated = Date.now(); return o;
     });
     if (a === 'contest') confirmBox('Contester ' + an.bad.join(', ') + ' ?', g.p[1 - i] + ' devra accepter ou refuser ce mot. S\'il est accepté, il vaudra ' + an.pts + ' points et restera valable pour toute la partie.', go);
@@ -939,6 +1163,8 @@ document.addEventListener('click', e => { if (Date.now() - dragEnd < 400) { e.st
 // ---------- chat / revoir ----------
 let chatVisible = false;
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { chatVisible = es[0].isIntersecting; if (chatVisible && curId) markRead(curId) }, { threshold: .3 }).observe($('chatCard'));
+$('vHome').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const x = BADGES.find(y => y.id === b.dataset.b), got = myBadges && myBadges.got && myBadges.got[x.id]; $('bdgInfo').textContent = x.n + ' : ' + x.d + (got ? ' Obtenu le ' + new Date(got).toLocaleDateString('fr-FR') + '.' : '') });
+$('cele').addEventListener('click', () => $('cele').hidden = true);
 $('chatBtn').addEventListener('click', () => { $('chatCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('chatIn').focus({ preventScroll: true }), 350) });
 $('chatForm').addEventListener('submit', async e => {
   e.preventDefault(); const txt = $('chatIn').value.trim(), g = games.get(curId);
@@ -948,7 +1174,7 @@ $('chatForm').addEventListener('submit', async e => {
   try { await db.doc('msgs/' + id).set(m); notifyPlayer(g.pk[1 - idx(g)], { title: me, body: m.txt, url: './#p-' + curId, tag: 'chat-' + curId }) }
   catch (err) { $('chatIn').value = txt; $('chatErr').textContent = err && err.code === 'permission-denied' ? "Message refusé par la base : les règles Firebase doivent être mises à jour." : "Message non envoyé. Vérifie ta connexion." }
 });
-$('lastMv').addEventListener('click', e => { if (e.target.closest('#replay')) { flashUntil = Date.now() + 2300; render() } });
+$('lastMv').addEventListener('click', e => { if (e.target.closest('#replay')) { flashUntil = Date.now() + 2300; render() } const rc = e.target.closest('[data-em]'); if (rc) { rc.classList.add('on'); sendReact(rc.dataset.em) } });
 
 // ---------- icône ----------
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
