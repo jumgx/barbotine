@@ -214,6 +214,46 @@ main{padding:6px 4px 20px}
 #rack{gap:5px}
 #back{font-size:16px}
 }
+
+/* ---- version mobile compacte ---- */
+#brandM{display:none}
+@media(max-width:620px){
+body.ing header{display:none}
+body.ing main{padding:calc(env(safe-area-inset-top) + 4px) 4px 0}
+body.ing #nav{grid-template-columns:auto auto 1fr auto;gap:6px;min-height:40px}
+body.ing #back{font-size:0;width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--chip)}
+body.ing #back::before{content:'‹';font-size:24px;line-height:1;margin-top:-3px}
+body.ing #brandM{display:flex;align-items:center;gap:5px;font:800 17px/1 Figtree,sans-serif;color:var(--accent,#b35437)}
+body.ing #brandM::before{content:'';width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cellipse cx='14' cy='23' rx='12' ry='3' fill='%23e9d6c3'/%3E%3Cpath d='M9 4h10c0 3-2.5 4-2.5 7 0 3.5 5.5 4.5 5.5 11H6c0-6.5 5.5-7.5 5.5-11 0-3-2.5-4-2.5-7z' fill='%23b35437'/%3E%3Cpath d='M8 16h12' stroke='%2386b9ad' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat}
+body.ing #brandM::after{content:'Barbotine'}
+body.ing #gTitle{justify-self:end;font-size:13px;padding:6px 11px}
+body.ing #chatBtn{width:34px;height:34px;min-height:0;padding:0;display:grid;place-items:center}
+body.ing #vGame #gTop{gap:4px;margin-bottom:4px}
+body.ing .pl{padding:3px 8px;gap:7px}body.ing .pl .n{font-size:11px}body.ing .pl .s{font-size:17px;line-height:1.05}body.ing .pl .av{width:22px;height:22px;font-size:11px}
+body.ing #lastMv{font-size:12.5px;gap:4px;margin:0;min-height:24px}
+body.ing #lastMv button{min-height:24px;padding:0 8px;font-size:11.5px}
+body.ing #lastMv [data-em]{padding:0 4px;background:none}
+body.ing #board{padding:3px;gap:1.5px;border-width:1.5px}
+body.ing .dock{position:sticky;bottom:0;z-index:5;margin:6px -4px 0;padding:8px 8px calc(env(safe-area-inset-bottom) + 6px);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px #3b211812;max-width:none}
+body.ing #rack{gap:4px}
+body.ing #back{min-height:0;min-width:0;aspect-ratio:1}
+body.ing .pl{padding:4px 8px}body.ing .pl>div{display:flex;align-items:baseline;gap:6px;min-width:0}
+body.ing .pl .n{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ing #lastMv{white-space:nowrap;overflow:hidden}
+body.ing #lastMv>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}body.ing #lastMv>*{flex-shrink:0}body.ing #lastMv>span:first-child{flex-shrink:1}body.ing .reacts{display:flex}
+body.ing #msg{font-size:12.5px;min-height:0;margin:4px 0 0}
+body.ing #msg:empty{display:none}
+body.ing #acts{flex-wrap:nowrap;gap:5px;margin-top:6px}
+body.ing #acts button{flex:1 1 0;min-height:40px;padding:0 6px;font-size:13.5px;border-radius:12px}
+body.ing #acts button.main{flex:2 1 0;min-height:40px;font-size:15px}
+}
+
+/* ---- plateau plus contrasté ---- */
+:root{--slab:#e3cfb6;--cell:#f6ecdf;--L2:#bfe0d4;--L3:#93c9cf;--M2:#f0c97f;--M3:#b9a99f;--L2t:#245448;--L3t:#0b3f45;--M2t:#5e3906;--M3t:#1f1612}
+#board{gap:1px;padding:4px;background:var(--slab);border-color:#8f6648}
+.c{font-size:calc(3.5cqw * var(--k));letter-spacing:0;border-radius:16%}
+.c.glazed{box-shadow:inset 0 0 0 2px #c58a1f}
+@media(max-width:620px){#board,body.ing #board{gap:1px;padding:3px}.c{font-size:calc(3.6cqw * var(--k));border-radius:14%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -274,7 +314,7 @@ main{padding:6px 4px 20px}
 
   <section id="vGame" class="view" hidden>
     <div id="gTop">
-      <div id="nav"><button id="back" aria-label="Retour à l'accueil">‹ Parties</button><h1 id="gTitle"></h1><button id="chatBtn" aria-label="Discussion"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="dot" id="chatDot" hidden></span></button></div>
+      <div id="nav"><button id="back" aria-label="Retour à l'accueil">‹ Parties</button><span id="brandM" aria-hidden="true"></span><h1 id="gTitle"></h1><button id="chatBtn" aria-label="Discussion"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="dot" id="chatDot" hidden></span></button></div>
       <div id="players"></div>
       <div id="lastMv"></div>
     </div>
@@ -571,7 +611,7 @@ window.addEventListener('hashchange', route);
 function render(){
   const login = !me;
   $('vLogin').hidden = !login; $('who').hidden = login;
-  document.querySelector('header').hidden = false;
+  document.querySelector('header').hidden = false; document.body.classList.toggle('ing', !!(curId && games.get(curId)));
   $('who').textContent = me ? me + ' · changer' : '';
   const g = curId && games.get(curId);
   $('vHome').hidden = login || !!g;
