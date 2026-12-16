@@ -11,6 +11,6 @@ window.BARBOTINE_FIREBASE = {
 // Notifications (Web Push via le Worker Cloudflare). "worker" = adresse du Worker une fois en ligne ; vide = désactivé.
 // La clé "vapid" est publique ; la clé privée correspondante est seulement dans le Worker.
 window.BARBOTINE_PUSH = {
-  worker: "",
+  worker: "https://barbotine-push.atelier-barbotine.workers.dev/",
   vapid: "BJCUDbi0atc6Vn8xv2bWoaJGvYPxRej_S9fRldacRh4ALlSBWZr4nPb-22pZp9G85kQXSNbuY4matmM7izcWkTg"
 };
