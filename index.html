@@ -103,6 +103,7 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 .t.j{color:#2d7f86}
 .t.new{color:#b35437;background:linear-gradient(180deg,#fff,#fbeee6);box-shadow:0 0 0 1.5px #b35437,0 2px 4px #b354374d}
 .t.bad{color:#b3261e;box-shadow:0 0 0 1.5px #b3261e}
+.t.new.ok{color:#2f6f47;background:linear-gradient(180deg,#fff,#e9f5ec);box-shadow:0 0 0 2px var(--vert),0 2px 6px #3f8a5a59;transition:box-shadow .2s,color .2s}
 .t.last{box-shadow:0 1px 2px #3b211840,0 0 0 1.5px #c88a2a}
 .t.pend{box-shadow:0 0 0 1.5px #c88a2a}
 .dock{margin-top:14px;padding:14px;border-radius:24px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 3px #3b211814;max-width:600px;margin-inline:auto}
@@ -685,7 +686,7 @@ function renderGame(g){
     let inner = '';
     let ch = null, cls = '';
     if (b !== '.') { ch = b; cls = last.has(k) ? ' last' + (flash ? ' flash' : '') : '' }
-    else if (pl.has(k)) { const t = pl.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' new' + (a && a.ok === false ? ' bad' : '') }
+    else if (pl.has(k)) { const t = pl.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' new' + (a && a.ok ? ' ok' : '') }
     else if (pmap.has(k)) { const t = pmap.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' pend' }
     if (ch) { const j = ch === ch.toLowerCase(); inner = '<span class="t' + cls + (j ? ' j' : '') + '">' + ch.toUpperCase() + (j ? '' : '<sub>' + VAL[ch] + '</sub>') + '</span>' }
     else if (k === CTR) inner = '<svg width="62%" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>';
