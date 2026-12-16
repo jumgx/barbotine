@@ -884,7 +884,7 @@ function renderHome(){
     const st = { mine: "À toi de jouer", judge: g.p[o] + ' conteste un mot : à toi de juger', wait: 'Au tour de ' + g.p[o], waitjudge: g.p[o] + ' juge ton mot contesté',
       over: g.winner === -1 ? 'Égalité' : (g.winner === i ? 'Gagnée' : 'Perdue') }[s];
     const nu = unread(id);
-    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="av" style="background:' + avc(g.p[o]) + '">' + esc((g.p[o] || '?').charAt(0).toUpperCase()) + '</span><span class="opp">Contre ' + esc(g.p[o]) + (nu ? '<span class="dot chatdot" aria-label="' + nu + ' message(s) non lu(s)">' + nu + '</span>' : '') + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
+    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="av" style="background:' + avc(g.p[o]) + '">' + esc((g.p[o] || '?').charAt(0).toUpperCase()) + '</span><span class="opp">' + esc(g.p[o]) + (nu ? '<span class="dot chatdot" aria-label="' + nu + ' message(s) non lu(s)">' + nu + '</span>' : '') + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
   };
   const sec = (t, a, m) => a.length ? '<div class="sect' + (m ? ' mine' : '') + '">' + t.toUpperCase() + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
   $('lists').innerHTML = (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
@@ -911,7 +911,7 @@ function renderStats(){
   }
   if (!by.size) { el.hidden = true; return }
   el.hidden = false;
-  el.innerHTML = '<h2 style="font-size:18px">Statistiques</h2>' + [...by.values()].map(r => '<div class="pair"><div class="muted">Contre ' + esc(r.name) + ' · ' + r.n + ' partie' + (r.n > 1 ? 's' : '') + ' terminée' + (r.n > 1 ? 's' : '') + '</div>' +
+  el.innerHTML = '<h2 style="font-size:18px">Statistiques</h2>' + [...by.values()].map(r => '<div class="pair"><div class="muted">' + esc(r.name) + ' · ' + r.n + ' partie' + (r.n > 1 ? 's' : '') + ' terminée' + (r.n > 1 ? 's' : '') + '</div>' +
     '<div class="rec"><span>' + r.w + '</span> – ' + r.l + (r.d ? ' <small class="muted">(' + r.d + ' égalité' + (r.d > 1 ? 's' : '') + ')</small>' : '') + '</div>' +
     '<div class="muted">Record de points : toi ' + r.top[0] + ', ' + esc(r.name) + ' ' + r.top[1] + '</div>' +
     (r.best ? '<div class="muted">Meilleur coup : ' + (r.best.me ? 'toi' : esc(r.name)) + ', ' + wlink(r.best.w) + ', ' + r.best.p + ' pts</div>' : '') + '</div>').join('');
