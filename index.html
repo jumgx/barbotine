@@ -21,8 +21,8 @@
 --ink:light-dark(#3b2118,#f6e9dc);--soft:light-dark(#8a6a5c,#c3a797);--line:light-dark(#f1e6d9,#3a2b24);
 --acc:light-dark(#b35437,#e07a58);--vert:light-dark(#3f8a5a,#6cc28a);
 --slab:light-dark(#fbf3e8,#2a1e19);--cell:light-dark(#f4e8d8,#3a2b24);
---L2:light-dark(#d7e9e3,#2f4a43);--L3:light-dark(#c4dfe1,#23474b);--M2:light-dark(#f4dfb8,#5a4220);--M3:light-dark(#ddd4cf,#4a403b);
---L2t:light-dark(#3f7466,#a9d6c9);--L3t:light-dark(#1d5a60,#9fd3d8);--M2t:light-dark(#8a5a12,#f0c879);--M3t:light-dark(#3a2e29,#e6dcd6);
+--L2:light-dark(#d5ecd9,#2f4a43);--L3:light-dark(#9cc6e0,#23474b);--M2:light-dark(#f2cf6f,#5a4220);--M3:light-dark(#e2786a,#4a403b);
+--L2t:light-dark(#2e6b3e,#a9d6c9);--L3t:light-dark(#123f63,#9fd3d8);--M2t:light-dark(#6a4700,#f0c879);--M3t:light-dark(#5a120a,#e6dcd6);
 --tileink:#3b2118}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -90,7 +90,7 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 .pl .n{font-weight:600;font-size:12px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl .s{font:800 22px/1.05 Figtree,sans-serif}
 #gWrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){
+@media(min-width:900px) and (orientation:portrait){
 #gWrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:24px}
 #gWrap>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start}
 #gWrap>div:first-child>#kiln,#gWrap>div:first-child>#pend{grid-column:1/-1}
@@ -113,13 +113,14 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 .c.drop{box-shadow:inset 0 0 0 2px var(--acc)}
 .c.mv{touch-action:none}
 .t,.rt{background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4)}
-.t{position:absolute;inset:0;border-radius:22%;box-shadow:0 1px 2px #3b211840,inset 0 -1.5px 0 #7f3a251f;display:grid;place-items:center;color:var(--tileink);font:700 calc(5.4cqw * var(--k))/1 Figtree,sans-serif}
+.t{position:absolute;inset:0;border-radius:22%;box-shadow:0 0 0 1px #7f3a2566,0 2px 3px #3b211866,inset 0 -1.5px 0 #7f3a2526;display:grid;place-items:center;color:var(--tileink);font:800 calc(5.8cqw * var(--k))/1 Figtree,sans-serif;z-index:1}
 .t sub{position:absolute;right:9%;bottom:5%;font:700 calc(2.1cqw * var(--k)) Figtree,sans-serif;opacity:.6}
 .t.j{color:#2d7f86}
 .t.new{color:#b35437;background:linear-gradient(180deg,#fff,#fbeee6);box-shadow:0 0 0 1.5px #b35437,0 2px 4px #b354374d}
 .t.bad{color:#b3261e;box-shadow:0 0 0 1.5px #b3261e}
 .t.new.ok{color:#2f6f47;background:linear-gradient(180deg,#fff,#e9f5ec);box-shadow:0 0 0 2px var(--vert),0 2px 6px #3f8a5a59;transition:box-shadow .2s,color .2s}
-.t.last{box-shadow:0 1px 2px #3b211840,0 0 0 1.5px #c88a2a}
+.t.last{box-shadow:0 2px 3px #3b211866,0 0 0 1.5px #c88a2a}
+.t.last.theirs{background:#fde9b8;box-shadow:0 0 0 2.5px #d08a1e,0 0 10px 2px #e9a83a88;z-index:1}
 .t.pend{box-shadow:0 0 0 1.5px #c88a2a}
 .dock{margin-top:14px;padding:14px;border-radius:24px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 3px #3b211814;max-width:600px;margin-inline:auto}
 #rack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:440px;margin:0 auto;min-height:48px}
@@ -223,6 +224,35 @@ main{padding:6px 4px 20px}
 .dock{margin-top:8px;padding:10px 10px 8px;border-radius:18px}
 #rack{gap:5px}
 #back{font-size:16px}
+}
+
+/* ---- paysage (ordinateur et mobile) : plateau à gauche sur toute la hauteur ---- */
+@media(orientation:landscape) and (min-width:560px){
+body.ing header{max-width:none;padding:10px 16px 0}
+body.ing main{max-width:none;padding:8px 16px}
+body.ing #vGame{--B:min(calc(100dvh - 76px),68vw);display:grid;grid-template-columns:var(--B) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:20px;row-gap:10px;height:calc(100dvh - 76px);align-items:start}
+body.ing #gWrap,body.ing #gWrap>div:first-child{display:contents}
+body.ing #board{grid-column:1;grid-row:1/4;width:var(--B);max-width:none;margin:0;align-self:center}
+body.ing #gTop{grid-column:2;grid-row:1;margin:0}
+body.ing #kiln,body.ing #pend{grid-column:2;grid-row:2;margin:0!important}
+body.ing .dock{grid-column:2;grid-row:2;margin:0;max-width:none;width:100%}
+body.ing #rack{max-width:460px}
+body.ing #side{grid-column:2;grid-row:3;min-height:0;height:100%;overflow:auto;display:grid;gap:10px;align-content:start}
+body.ing #chat{max-height:none}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px){
+body.ing header{display:none}
+body.ing main{padding:6px 10px}
+body.ing #vGame{--B:min(calc(100dvh - 12px),64vw);height:calc(100dvh - 12px);column-gap:12px;row-gap:6px}
+body.ing #gTop{gap:4px}
+body.ing #players .pl{padding:3px 8px}body.ing .pl .s{font-size:16px}body.ing .pl .av{width:22px;height:22px;font-size:11px}
+body.ing #lastMv{font-size:12px}body.ing #lastMv button{min-height:24px;font-size:11px;padding:0 8px}
+body.ing .dock{padding:6px 8px}
+body.ing .rt{font-size:22px}
+body.ing #msg{font-size:12px;margin-top:4px;min-height:0}
+body.ing #acts{margin-top:4px}body.ing #acts button{min-height:32px;font-size:13px}body.ing #acts button.main{min-height:34px;font-size:14px}
+body.ing #gTitle{font-size:12px;padding:4px 10px}
+body.ing #back{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -620,6 +650,7 @@ function render(){
   $('vGame').hidden = login || !g;
   if (login) return;
   if (!db) { $('netnote').hidden = false; $('netnote').textContent = dbErr || (window.BARBOTINE_FIREBASE ? 'Connexion à la base de données…' : "Le jeu n'est pas encore relié à sa base de données.") }
+  document.body.classList.toggle('ing', !!g);
   if (g) renderGame(g); else renderHome();
 }
 // N'écrit dans la page que si le contenu a changé (évite de reconstruire 225 cases à chaque mise à jour).
@@ -935,7 +966,7 @@ function renderGame(g){
   const pl = new Map(placed.map(t => [t.i, t]));
   const a = s === 'mine' && placed.length ? analyze(g, placed) : null;
   const badCells = new Set();
-  const last = new Set(g.last || []);
+  const last = new Set(g.last || []), lgL = (g.log || []).filter(e => e.k === 'play').slice(-1)[0], theirs = !!(lgL && lgL.by !== idx(g));
   const lg0 = (g.log || [])[(g.log || []).length - 1];
   const seenK = 'barbotine.seen.' + curId;
   if (lg0 && lg0.by !== i && lg0.k === 'play' && store.get(seenK) !== String(lg0.t)) { store.set(seenK, String(lg0.t)); flashUntil = Date.now() + 2300 }
@@ -948,7 +979,7 @@ function renderGame(g){
     const b = g.board[k], bo = BONUS[k];
     let inner = '';
     let ch = null, cls = '';
-    if (b !== '.') { ch = b; cls = last.has(k) ? ' last' + (flash ? ' flash' : '') : '' }
+    if (b !== '.') { ch = b; cls = last.has(k) ? ' last' + (theirs ? ' theirs' : '') + (flash ? ' flash' : '') : '' }
     else if (pl.has(k)) { const t = pl.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' new' + (a && a.ok ? ' ok' : '') }
     else if (pmap.has(k)) { const t = pmap.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' pend' }
     if (ch) { const j = ch === ch.toLowerCase(); inner = '<span class="t' + cls + (j ? ' j' : '') + '">' + ch.toUpperCase() + (j ? '' : '<sub>' + VAL[ch] + '</sub>') + '</span>' }
