@@ -636,7 +636,7 @@ async function register(){
 function route(){
   const h = location.hash.slice(1);
   curId = h.startsWith('p-') ? h.slice(2) : null;
-  placed = []; sel = null; xmode = false; xsel.clear(); rk = []; say('');
+  placed = []; sel = null; xmode = false; xsel.clear(); rk = []; say(''); plLoadedFor = null;
   render();
   if (h === 'new' && me) { history.replaceState(null, '', location.pathname); setTimeout(() => { $('opp').scrollIntoView({ block: 'center' }); $('opp').focus() }, 100) }
 }
@@ -956,17 +956,25 @@ function syncRack(g){
     rk = kept && same(kept) ? [...kept] : [...r]; placed = []; sel = null; xsel.clear();
   }
 }
+let plLoadedFor = null;
 function renderGame(g){
   setSize(g);
   syncRack(g);
   const i = idx(g), o = 1 - i, s = state(g);
+  // Tuiles préparées : retrouvées après fermeture de l'appli, et renvoyées au chevalet si l'autre joueuse a pris la case.
+  const plK = 'barbotine.pl.' + curId;
+  if (plLoadedFor !== curId) { plLoadedFor = curId; try { const sv = JSON.parse(store.get(plK) || 'null'); if (sv && sv.rack === rk.join('') && Array.isArray(sv.pl)) placed = sv.pl } catch (e) {} }
+  if (s === 'over') placed = [];
+  const taken = placed.filter(t => g.board[t.i] !== '.');
+  if (taken.length) { placed = placed.filter(t => g.board[t.i] === '.'); banner(g.p[o] + ' a joué sur ' + (taken.length > 1 ? 'des cases que tu préparais : tes tuiles sont revenues' : 'une case que tu préparais : ta tuile est revenue') + ' sur le chevalet.') }
+  { const sv = JSON.stringify({ rack: rk.join(''), pl: placed }); if (store.get(plK) !== sv) store.set(plK, sv) }
   setHTML($('players'), [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '"><span class="av" style="background:' + avc(g.p[k]) + '">' + esc((g.p[k] || '?').charAt(0).toUpperCase()) + '</span><div><div class="n">' + (k === i ? 'Toi' : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join(''));
   const tt = s === 'mine' ? 'À toi de jouer' : s === 'wait' ? 'Au tour de ' + g.p[o] : s === 'judge' ? 'À toi de décider' : s === 'waitjudge' ? 'Décision de ' + g.p[o] : 'Partie terminée';
   $('gTitle').textContent = tt; $('gTitle').className = s === 'mine' || s === 'judge' ? 'mine' : '';
   const dk = document.querySelector('.dock'); if (dk) { dk.classList.toggle('mine', s === 'mine'); dk.classList.toggle('wait', s !== 'mine') }
   const pend = g.pending, pmap = new Map((pend ? pend.tiles : []).map(t => [t.i, t]));
-  const pl = new Map(placed.map(t => [t.i, t]));
-  const a = s === 'mine' && placed.length ? analyze(g, placed) : null;
+  const pl = new Map((s === 'mine' || s === 'wait' ? placed : []).map(t => [t.i, t]));
+  const a = (s === 'mine' || s === 'wait') && placed.length ? analyze(g, placed) : null;
   const badCells = new Set();
   const last = new Set(g.last || []), lgL = (g.log || []).filter(e => e.k === 'play').slice(-1)[0], theirs = !!(lgL && lgL.by !== idx(g));
   const lg0 = (g.log || [])[(g.log || []).length - 1];
@@ -1005,6 +1013,7 @@ function renderGame(g){
       else if (a && a.bad && a.bad.length) acts += '<button class="main" data-a="contest">Contester</button>';
     } else acts = '<button data-a="shuffle">Mélanger</button><button data-a="xmode"' + (g.bag.length >= 7 ? '' : ' disabled') + '>Échanger</button><button data-a="pass">Passer</button>';
   } else if (s === 'over') acts = '<button class="main" data-a="rematch">Revanche</button>';
+  else if (s === 'wait' && placed.length) acts = '<button data-a="recall">Reprendre</button><button class="main" disabled>Valider à ton tour</button>';
   else acts = '<button data-a="shuffle">Mélanger</button>';
   setHTML($('acts'), acts);
   // message
@@ -1016,7 +1025,12 @@ function renderGame(g){
     else if (a.err) say(a.err, true);
     else if (!a.ok) say((a.bad.length > 1 ? 'Pas dans le dictionnaire : ' : 'Pas dans le dictionnaire : ') + a.bad.join(', ') + '. Tu peux contester.', true);
     else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? ' · fournée complète +40' : '') + ((a.bon || []).includes('glaze') ? ' · four surprise +' + GLAZE_PTS : '') + ((a.bon || []).includes('wod') ? ' · mot du jour +' + WOD_PTS : ''));
-  } else if (s === 'wait') say('Au tour de ' + g.p[o] + '. En attendant, tu peux glisser tes tuiles pour préparer un mot.');
+  } else if (s === 'wait') {
+    if (!placed.length) say('Au tour de ' + g.p[o] + '. En attendant, tu peux préparer ton mot sur le plateau.');
+    else if (!dict || !a) say('Coup préparé.');
+    else if (a.err) say(a.err, true);
+    else say((a.ok ? 'Coup préparé : ' + a.ws.map(x => x.w + ' ' + x.p).join(' · ') : 'Pas dans le dictionnaire : ' + a.bad.join(', ')) + '. Tu pourras valider quand ce sera ton tour.', !a.ok);
+  }
   else if (s === 'waitjudge') say(g.p[o] + ' doit accepter ou refuser ton mot contesté.');
   else if (s === 'judge') say(g.p[o] + ' conteste un mot : décide au-dessus du plateau.');
   else if (s === 'over') say((g.winner === -1 ? 'Égalité ! ' : g.winner === i ? 'Tu as gagné ! ' : g.p[o] + ' a gagné. ') + (g.why || ''));
@@ -1068,7 +1082,7 @@ $('newForm').addEventListener('submit', async e => {
 let jPend = null;
 $('board').addEventListener('click', e => {
   const c = e.target.closest('[data-k]'); if (!c) return;
-  const g = games.get(curId); if (!g || state(g) !== 'mine' || xmode) return;
+  const g = games.get(curId); if (!g || !['mine', 'wait'].includes(state(g)) || xmode) return;
   const k = +c.dataset.k;
   const at = placed.findIndex(t => t.i === k);
   if (at >= 0) { sel = null; placed.splice(at, 1); render(); return }
@@ -1151,7 +1165,7 @@ function act(b){
 
 // ---------- drag and drop ----------
 let drag = null, dragEnd = 0;
-function canMove(){ const g = games.get(curId); return g && state(g) === 'mine' && !xmode && !busy }
+function canMove(){ const g = games.get(curId); return g && (state(g) === 'mine' || state(g) === 'wait') && !xmode && !busy }
 function canSort(){ const g = games.get(curId); return g && g.status !== 'over' && !xmode && !busy }
 document.addEventListener('pointerdown', e => {
   dragEnd = 0;
