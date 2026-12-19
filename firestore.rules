@@ -41,6 +41,22 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.resource.data.got is map && request.resource.data.got.size() <= 50;
     }
+    // Coup préparé hors tour (au plus 7 tuiles), pour le retrouver sur un autre appareil.
+    match /prep/{prepId} {
+      allow read, delete: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.g is string && request.resource.data.by is string
+        && request.resource.data.pl is list && request.resource.data.pl.size() <= 7;
+    }
+    // Défi du jour : un document par joueuse et par jour. Supprimable après 30 jours.
+    match /defi/{defiId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.day is string && request.resource.data.k is string
+        && request.resource.data.w is string && request.resource.data.w.size() >= 2 && request.resource.data.w.size() <= 7
+        && request.resource.data.p is number && request.resource.data.p >= 0 && request.resource.data.p <= 200;
+      allow delete: if request.auth != null && old(resource.data.t);
+    }
     match /pseudos/{pseudoId} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && request.resource.data.name is string

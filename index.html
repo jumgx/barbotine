@@ -74,6 +74,9 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #rules li{margin:6px 0;color:var(--soft)}#rules b{color:var(--ink)}
 #gTop{display:grid;gap:10px;margin-bottom:12px}
 #nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+#navR{justify-self:end;display:flex;align-items:center;gap:2px}
+#sndBtn{background:none;color:var(--soft);padding:0 6px;min-height:36px;display:flex;align-items:center;opacity:.75}
+#sndBtn.on{color:var(--acc);opacity:1}
 #gTitle{margin:0;font:700 15px/1.2 Figtree,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--soft)}
 #gTitle.mine{background:var(--vert);color:#fff;box-shadow:0 2px 10px #3f8a5a55;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 2px 18px #3f8a5a99}}
@@ -93,6 +96,7 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 @media(min-width:900px) and (orientation:portrait){
 #gWrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:24px}
 #gWrap>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start}
+#lists3 .sect:first-child{margin-top:0}
 #gWrap>div:first-child>#kiln,#gWrap>div:first-child>#pend{grid-column:1/-1}
 #vGame #board{max-width:none;width:min(100%,calc(100dvh - 225px));margin:0 0 0 auto}
 #vGame .dock{max-width:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:8px;align-self:stretch;max-height:calc(100dvh - 225px)}
@@ -176,10 +180,32 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #chatForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 #chatForm input{min-height:44px}
 #quit{background:none;color:var(--soft);font-size:13px;font-weight:500;min-height:36px;padding:0 6px;margin-top:8px}
+#log .bm{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+#log .bm.top{color:var(--vert)}
+#wordsBox{margin:12px 0 4px}
+#wordsBox summary{cursor:pointer;font-weight:700;color:var(--acc)}
+#words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#words li a,.wk{display:inline-block;padding:3px 9px;border-radius:8px;font:700 14px/1.4 Figtree,sans-serif;text-decoration:none;color:var(--ink);background:#f3e7d7}
+#words li.them a,.wk.them{background:#fde9b8}
+#words li.me a,.wk.me{background:#e3efe4}
+.wk{font-size:12px;padding:1px 7px}
+table.bilan{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.bilan th,table.bilan td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.bilan thead th{color:var(--acc);font-weight:700}
+table.bilan tbody th{color:var(--soft);font-weight:500}
+table.bilan td{font-weight:700}
 #log a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 50%,transparent);text-underline-offset:3px}
 #wod .tiles{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
 #wod .tiles span{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;position:relative;font:700 19px/1 Figtree,sans-serif;color:var(--tileink);box-shadow:0 1px 3px #3b211829;background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4)}
 #wod .tiles sub{position:absolute;right:3px;bottom:2px;font-size:9px;opacity:.6}
+#defi .dtiles{display:flex;flex-wrap:wrap;gap:6px}
+#defi .dt{width:40px;height:40px;min-height:0;padding:0;border-radius:8px;display:grid;place-items:center;position:relative;font:700 21px/1 Figtree,sans-serif;color:var(--tileink);box-shadow:0 1px 3px #3b211829;background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4);border:0}
+#defi .dt sub{position:absolute;right:3px;bottom:2px;font-size:9px;opacity:.6}
+#defi .dt.off{opacity:.28}
+#defi .dlist{list-style:none;margin:6px 0 0;padding:0;display:grid}
+#defi .dlist li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+#defi .dlist li.me{font-weight:700}
+#defi a{color:var(--acc);font-weight:600}
 #wod a,#stats a{color:var(--acc);font-weight:600}
 #stats .pair{padding:10px 0;border-top:1px solid var(--line)}#stats .pair:first-of-type{border-top:0}
 #stats .rec{font:800 22px/1.1 Figtree,sans-serif}
@@ -285,6 +311,7 @@ body.ing #back{font-size:14px}
         <div id="lists2"></div>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
+        <div class="card" id="defi" hidden></div>
         <div class="card">
           <h2>Nouvelle partie</h2>
           <form id="newForm">
@@ -297,6 +324,7 @@ body.ing #back{font-size:14px}
         <div class="card" id="shelf" hidden></div>
         <div class="card" id="gallery" hidden></div>
         <div class="card" id="stats" hidden></div>
+        <div id="lists3"></div>
         <details id="rules" class="card">
           <summary>Règles de l'atelier</summary>
           <ul>
@@ -316,7 +344,7 @@ body.ing #back{font-size:14px}
 
   <section id="vGame" class="view" hidden>
     <div id="gTop">
-      <div id="nav"><button id="back" aria-label="Retour à l'accueil">‹ Parties</button><h1 id="gTitle"></h1><button id="chatBtn" aria-label="Discussion"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="dot" id="chatDot" hidden></span></button></div>
+      <div id="nav"><button id="back" aria-label="Retour à l'accueil">‹ Parties</button><h1 id="gTitle"></h1><div id="navR"><button id="sndBtn" aria-label="Sons d'atelier"></button><button id="chatBtn" aria-label="Discussion"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="dot" id="chatDot" hidden></span></button></div></div>
       <div id="players"></div>
       <div id="lastMv"></div>
     </div>
@@ -342,6 +370,7 @@ body.ing #back{font-size:14px}
         <div class="card">
           <h2 style="font-size:18px">Coups joués</h2>
           <ul id="log"></ul>
+          <details id="wordsBox"><summary id="wordsN">Tous les mots de la partie</summary><p class="muted" style="margin:6px 0 8px;font-size:13px">Touche un mot pour voir sa définition. <span class="wk me">toi</span> <span class="wk them">ton adversaire</span></p><ul id="words"></ul></details>
           <button id="quit" data-a="quit">Abandonner la partie</button>
         </div>
       </div>
@@ -409,6 +438,7 @@ const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return 
 let db = null, me = store.get('barbotine.pseudo') || '', meK = key(me);
 let games = new Map(), unsub = null, curId = null, rk = [], placed = [], sel = null, xmode = false, xsel = new Set(), busy = false;
 let celeNext = null;
+let dictArr = [];
 let dbErr = '', dict = null, lastTurnSeen = new Map(), loaded = false;
 let hist = new Map(), histLoaded = false, msgs = [], unsubH = null, unsubM = null, cleaned = false, flashUntil = 0, flashT = 0, wodList = null;
 const DAY = 864e5, MONTH = 30 * DAY;
@@ -424,15 +454,71 @@ function markRead(id){ const l = msgs.filter(m => m.g === id).reduce((t, m) => M
 
 // ---------- dictionary ----------
 const dictP = fetch('mots.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text() }).then(s => {
-  const set = new Set(); let prev = '', i = 0;
+  const set = new Set(), arr = []; let prev = '', i = 0;
   while (i < s.length) {
     const n = s.charCodeAt(i) - 65; let j = i + 1;
     while (j < s.length && s.charCodeAt(j) > 96) j++;
-    const w = prev.slice(0, n) + s.slice(i + 1, j); set.add(w); prev = w; i = j;
+    const w = prev.slice(0, n) + s.slice(i + 1, j); set.add(w); arr.push(w); prev = w; i = j;
   }
-  dict = set; render();
+  dict = set; dictArr = arr; render();
 }).catch(() => { say('Le dictionnaire ne se charge pas. Recharge la page.', true) });
 const isWord = (g, w) => (dict && dict.has(w.toLowerCase())) || (g.extra || []).includes(w);
+// Le dictionnaire est trié : recherche dichotomique d'un début de mot.
+function hasPrefix(p){
+  let lo = 0, hi = dictArr.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (dictArr[m] < p) lo = m + 1; else hi = m }
+  return lo < dictArr.length && dictArr[lo].startsWith(p);
+}
+// ---------- meilleur coup possible (révélé seulement après avoir joué) ----------
+function bestMove(g, rack, budget = 3000){
+  setSize(g);
+  const n = N, b = g.board, t0 = performance.now(), extra = new Set((g.extra || []).map(w => w.toLowerCase()));
+  const ok = w => dict.has(w) || extra.has(w);
+  const pre = new Map(), hasP = w => { let v = pre.get(w); if (v === undefined) { v = hasPrefix(w) || [...extra].some(x => x.startsWith(w)); pre.set(w, v) } return v };
+  const emptyB = !/[^.]/.test(b);
+  const cnt = {}; for (const c of rack) cnt[c] = (cnt[c] || 0) + 1;
+  const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let best = null, stop = false;
+  const anchor = k => { if (emptyB) return k === CTR; const r = Math.floor(k / n), c = k % n; return (r > 0 && b[k - n] !== '.') || (r < n - 1 && b[k + n] !== '.') || (c > 0 && b[k - 1] !== '.') || (c < n - 1 && b[k + 1] !== '.') };
+  for (const horiz of [true, false]) {
+    const cell = (line, pos) => horiz ? line * n + pos : pos * n + line;
+    const xc = new Map();
+    const crossOK = (line, pos, ch) => {
+      const k = cell(line, pos), ck = k * 32 + ch.charCodeAt(0); let v = xc.get(ck); if (v !== undefined) return v;
+      let up = '', l = line - 1; while (l >= 0 && b[cell(l, pos)] !== '.') { up = b[cell(l, pos)].toLowerCase() + up; l-- }
+      let dn = ''; l = line + 1; while (l < n && b[cell(l, pos)] !== '.') { dn += b[cell(l, pos)].toLowerCase(); l++ }
+      v = (!up && !dn) || ok(up + ch.toLowerCase() + dn); xc.set(ck, v); return v;
+    };
+    const pl = [];
+    const dfs = (line, pos, word, touch) => {
+      if (stop) return;
+      if (pos < n && b[cell(line, pos)] !== '.') { const w2 = word + b[cell(line, pos)].toLowerCase(); if (hasP(w2)) dfs(line, pos + 1, w2, true); return }
+      if (pl.length && word.length >= 2 && touch && ok(word)) {
+        const a = analyze(g, pl.slice());
+        if (a.ok && !a.err && (!best || a.pts > best.pts)) best = { pts: a.pts, ws: a.ws, w: a.ws[0].w, tiles: pl.slice() };
+      }
+      if (pos >= n || pl.length >= rack.length) return;
+      if (performance.now() - t0 > budget) { stop = true; return }
+      const k = cell(line, pos), t2 = touch || anchor(k);
+      for (const c in cnt) {
+        if (!cnt[c]) continue;
+        for (const ch of c === '?' ? L : c) {
+          if (!crossOK(line, pos, ch)) continue;
+          const w2 = word + ch.toLowerCase(); if (!hasP(w2)) continue;
+          cnt[c]--; pl.push({ i: k, ch, j: c === '?' }); dfs(line, pos + 1, w2, t2); pl.pop(); cnt[c]++;
+        }
+      }
+    };
+    for (let line = 0; line < n && !stop; line++) for (let st = 0; st < n && !stop; st++) {
+      if (st > 0 && b[cell(line, st - 1)] !== '.') continue;
+      // inutile de partir d'ici si aucune case d'accroche n'est atteignable
+      let reach = false, e = 0; for (let p2 = st; p2 < n && e <= rack.length; p2++) { const k = cell(line, p2); if (b[k] !== '.') { reach = true; break } if (anchor(k)) { reach = true; break } e++ }
+      if (reach) dfs(line, st, '', false);
+    }
+  }
+  if (best) best.partial = stop;
+  return best;
+}
 
 // ---------- helpers ----------
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
@@ -448,7 +534,7 @@ function state(g){
   return g.turn === i ? 'mine' : 'wait';
 }
 let bt = 0;
-function banner(t){ const b = $('banner'); b.textContent = t; b.hidden = false; clearTimeout(bt); bt = setTimeout(() => b.hidden = true, 3500) }
+function banner(t, ms){ const b = $('banner'); b.textContent = t; b.hidden = false; clearTimeout(bt); bt = setTimeout(() => b.hidden = true, ms || 3500) }
 function say(t, err){ const m = $('msg'); m.textContent = t || ''; m.className = err ? 'err' : '' }
 
 // ---------- move analysis ----------
@@ -537,7 +623,7 @@ async function save(id, mutate){
     await ref.set(out);
     games.set(id, out);
     pushAfterSave(g, out, id);
-    if (celeNext) { const c = celeNext; setTimeout(() => celebrate(c), 60) }
+    if (celeNext) { const c = celeNext; kilnSnd(); setTimeout(() => celebrate(c), 60); if (c.bm) setTimeout(() => revealBest(c), c.full || c.pts >= 20 || (c.bon || []).length ? 3600 : 400) }
   } catch (e) {
     say(e && e.code === 'permission-denied' ? "La base de données a refusé l'enregistrement." : "L'enregistrement a échoué. Vérifie ta connexion et réessaie.", true);
   } finally { busy = false; celeNext = null; render() }
@@ -593,6 +679,8 @@ async function housekeeping(){
       const lim = Date.now() - MONTH - DAY; // un jour de marge
       for (const [id, g] of [...games]) if ((g.updated || 0) < lim) { try { await db.doc('games/' + id).delete(); games.delete(id) } catch (e) {} }
       for (const m of msgs) if (m.t < lim) { try { await db.doc('msgs/' + m.id).delete() } catch (e) {} }
+      try { const ps = await db.collection('prep').where('by', '==', meK).get(); for (const d of ps.docs) { const x = d.data(); if (!games.has(x.g) || games.get(x.g).status !== 'active' || (x.t || 0) < lim) await db.doc('prep/' + d.id).delete() } } catch (e) {}
+      try { const ds = await db.collection('defi').where('k', '==', meK).get(); for (const d of ds.docs) if ((d.data().t || 0) < lim) await db.doc('defi/' + d.id).delete() } catch (e) {}
     }
     await checkIdle();
   } catch (e) {} finally { hkBusy = false }
@@ -671,6 +759,30 @@ function chime(){
     o.start(t0 + d); o.stop(t0 + d + .6);
   });
 }
+// Sons d'atelier (coupés par défaut) : « toc » de céramique en posant une tuile, souffle du four en validant.
+let sndOn = store.get('barbotine.snd') === '1';
+function toc(){
+  if (!sndOn || !actx || actx.state !== 'running') return;
+  const t = actx.currentTime;
+  [[2100, .07, .16], [3300, .045, .08], [760, .1, .13]].forEach(([f, d, v]) => {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .9, t + d);
+    o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0005, t + d); o.start(t); o.stop(t + d + .02);
+  });
+}
+function kilnSnd(){
+  if (!sndOn || !actx || actx.state !== 'running') return;
+  const t = actx.currentTime, len = 1.1, buf = actx.createBuffer(1, actx.sampleRate * len, actx.sampleRate), d = buf.getChannelData(0);
+  for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+  const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+  src.buffer = buf; f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(220, t); f.frequency.exponentialRampToValueAtTime(1400, t + .7);
+  src.connect(f); f.connect(g); g.connect(actx.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .35); g.gain.exponentialRampToValueAtTime(.001, t + len);
+  src.start(t); src.stop(t + len);
+  [[523.25, .55], [783.99, .68]].forEach(([fr, dl]) => { const o = actx.createOscillator(), gg = actx.createGain(); o.type = 'sine'; o.frequency.value = fr; o.connect(gg); gg.connect(actx.destination); gg.gain.setValueAtTime(0, t + dl); gg.gain.linearRampToValueAtTime(.12, t + dl + .02); gg.gain.exponentialRampToValueAtTime(.001, t + dl + .7); o.start(t + dl); o.stop(t + dl + .75) });
+}
+function sndUI(){ const b = $('sndBtn'); if (!b) return; b.classList.toggle('on', sndOn); b.setAttribute('aria-pressed', sndOn); b.title = sndOn ? 'Sons d\'atelier : activés' : 'Sons d\'atelier : coupés'; b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' + (sndOn ? '<path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.7 3 2.7 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>' }
 async function alertTurn(id, text){
   if (!document.hidden) { chime(); if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]) } catch (e) {} return }
   if (pushOn) return; // la notification arrive déjà par le serveur
@@ -747,6 +859,76 @@ function showCele(title, sub, pts, level, extra){
   confetti(30 + level * 35); fanfare(level);
   if (navigator.vibrate) try { navigator.vibrate(level > 2 ? [80, 40, 80, 40, 160] : [60, 40, 90]) } catch (e) {}
   clearTimeout(celeT); celeT = setTimeout(() => el.hidden = true, 3400);
+}
+function revealBest(c){
+  if (!c.bm) return;
+  if (c.bm.p <= c.pts) banner("C'était le meilleur coup possible avec ton chevalet. Bravo !", 5000);
+  else banner('Meilleur coup possible : ' + c.bm.w + ' pour ' + c.bm.p + ' pts (toi : ' + c.pts + ').', 6000);
+}
+// ---------- bilan de fin de partie ----------
+function bilanOf(g){
+  return [0, 1].map(k => {
+    const pl = (g.log || []).filter(e => e.k === 'play' && e.by === k);
+    const sum = pl.reduce((t, e) => t + e.p, 0);
+    const top = pl.reduce((m, e) => !m || e.p > m.p ? e : m, null);
+    let long = ''; for (const e of pl) for (const w of e.w || []) if (w.length > long.length) long = w;
+    const wb = pl.filter(e => e.bm);
+    return { n: pl.length, avg: pl.length ? Math.round(sum / pl.length) : 0, top: top ? { w: (top.w || [])[0] || '', p: top.p } : null, long,
+      full: pl.filter(e => e.full).length, glaze: pl.filter(e => (e.bon || []).includes('glaze')).length, wod: pl.filter(e => (e.bon || []).includes('wod')).length,
+      found: wb.filter(e => e.p >= e.bm.p).length, withBm: wb.length, eff: wb.length ? Math.round(100 * wb.reduce((t, e) => t + e.p, 0) / wb.reduce((t, e) => t + Math.max(e.bm.p, e.p), 0)) : null };
+  });
+}
+function bilanRows(g, i){
+  const B = bilanOf(g), o = 1 - i, ks = [i, o];
+  const bonus = b => { const x = []; if (b.full) x.push(b.full + ' fournée' + (b.full > 1 ? 's' : '')); if (b.glaze) x.push(b.glaze + ' four' + (b.glaze > 1 ? 's' : '') + ' surprise'); if (b.wod) x.push(b.wod + ' mot' + (b.wod > 1 ? 's' : '') + ' du jour'); return x.join(', ') || 'aucun' };
+  return [
+    ['Score', ks.map(k => String(g.scores[k]))],
+    ['Mots posés', ks.map(k => String(B[k].n))],
+    ['Moyenne par coup', ks.map(k => B[k].avg + ' pts')],
+    ['Coup le plus rentable', ks.map(k => B[k].top ? B[k].top.w + ' · ' + B[k].top.p + ' pts' : '–')],
+    ['Mot le plus long', ks.map(k => B[k].long || '–')],
+    ['Bonus', ks.map(k => bonus(B[k]))],
+    ['Meilleurs coups trouvés', ks.map(k => B[k].withBm ? B[k].found + ' / ' + B[k].withBm + ' (' + B[k].eff + ' % du max)' : '–')]
+  ];
+}
+function bilanHTML(g, i){
+  const o = 1 - i;
+  return '<table class="bilan"><thead><tr><th></th><th>Toi</th><th>' + esc(g.p[o]) + '</th></tr></thead><tbody>' + bilanRows(g, i).map(([l, v]) => '<tr><th>' + l + '</th><td>' + esc(v[0]) + '</td><td>' + esc(v[1]) + '</td></tr>').join('') + '</tbody></table><button data-a="share" class="main" style="width:100%;margin-top:10px">Partager le bilan</button>';
+}
+async function shareBilan(g, i){
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g), o = 1 - i;
+  x.fillStyle = '#fffaf2'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#b35437'; x.fillRect(0, 0, W, 14);
+  const F = (w, z) => w + ' ' + z + 'px Figtree, sans-serif';
+  x.fillStyle = '#b35437'; x.font = F(800, 46); x.textAlign = 'left'; x.fillText('Barbotine', 70, 100);
+  x.fillStyle = '#8a6f62'; x.font = F(500, 30); x.fillText('Bilan de partie · ' + new Date(g.updated || Date.now()).toLocaleDateString('fr-FR'), 70, 148);
+  try {
+    const img = new Image(); const svg = vaseSVG(sd, 260).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+    x.drawImage(img, W - 70 - 260, 40, 260, 260 * img.height / img.width || 260);
+  } catch (e) {}
+  x.fillStyle = '#3b2118'; x.font = F(700, 34); x.fillText(vaseName(sd), 70, 214);
+  const res = g.winner === -1 ? 'Égalité' : g.p[g.winner] + ' gagne';
+  x.font = F(800, 64); x.fillText(res, 70, 300);
+  x.font = F(800, 92); x.fillText(g.scores[i] + ' – ' + g.scores[o], 70, 410);
+  x.font = F(600, 30); x.fillStyle = '#8a6f62'; x.fillText(g.p[i] + '  ·  ' + g.p[o], 70, 456);
+  const rows = bilanRows(g, i).slice(1);
+  let y = 560; const c1 = 70, c2 = 440, c3 = 760;
+  x.font = F(700, 30); x.fillStyle = '#b35437'; x.fillText(g.p[i], c2, y - 40); x.fillText(g.p[o], c3, y - 40);
+  for (const [l, v] of rows) {
+    x.strokeStyle = '#ecdccb'; x.lineWidth = 2; x.beginPath(); x.moveTo(70, y - 26); x.lineTo(W - 70, y - 26); x.stroke();
+    x.fillStyle = '#8a6f62'; x.font = F(500, 28); x.fillText(l, c1, y + 14);
+    x.fillStyle = '#3b2118';
+    const put = (t, px, mw) => { let z = 28; x.font = F(700, z); while (x.measureText(t).width > mw && z > 18) { z--; x.font = F(700, z) } let s2 = t; while (x.measureText(s2).width > mw && s2.length > 3) s2 = s2.slice(0, -2) + '…'; x.fillText(s2, px, y + 14) };
+    put(v[0], c2, c3 - c2 - 16); put(v[1], c3, W - 70 - c3);
+    y += 96;
+  }
+  x.fillStyle = '#b8a597'; x.font = F(500, 24); x.fillText('Un jeu de lettres à deux, façonné à l\'atelier.', 70, H - 60);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const file = new File([blob], 'barbotine-bilan.png', { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Barbotine : bilan de partie' }); return } } catch (e) { if (e && e.name === 'AbortError') return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'barbotine-bilan.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 function celebrate(c){
   const bon = (c.bon || []).map(b => b === 'glaze' ? '<div class="cele-b">✦ Four surprise : +' + GLAZE_PTS + '</div>' : b === 'wod' ? '<div class="cele-b">★ Mot du jour posé : +' + WOD_PTS + '</div>' : '').join('');
@@ -922,8 +1104,9 @@ function renderHome(){
   const sec = (t, a, m) => a.length ? '<div class="sect' + (m ? ' mine' : '') + '">' + t.toUpperCase() + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
   setHTML($('lists'), (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
     sec("À toi de jouer", grp.mine, 1));
-  setHTML($('lists2'), sec('En attente', grp.wait) + sec('Terminées', grp.over.slice(0, 20)));
-  renderWod(); renderStats(); renderShelf(); renderGallery();
+  setHTML($('lists2'), sec('En attente', grp.wait));
+  setHTML($('lists3'), sec('Terminées', grp.over.slice(0, 20)));
+  renderWod(); renderDefi(); renderStats(); renderShelf(); renderGallery();
 }
 function parisDay(){ return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) }
 function renderWod(){
@@ -932,6 +1115,73 @@ function renderWod(){
   const html = '<h2 style="font-size:18px;margin:0">Mot du jour</h2><div class="tiles">' + [...w].map(c => '<span>' + c + '<sub>' + VAL[c] + '</sub></span>').join('') + '</div><p class="muted" style="margin:0">' + pts + ' points sans bonus · <b>+' + WOD_PTS + ' si tu le poses</b> · <a href="' + wikt(w) + '" target="_blank" rel="noopener">Voir la définition</a></p>';
   setHTML(el, html); el.hidden = false;
 }
+// ---------- défi du jour : même tirage de 7 lettres pour tout le monde, le mot qui rapporte le plus gagne ----------
+const DEFI_FULL = 40;
+const defiKey = (day, k) => 'defi/' + encodeURIComponent(day + '_' + k).replace(/%/g, '_');
+const fits = (w, letters) => { const c = {}; for (const x of letters) c[x] = (c[x] || 0) + 1; for (const x of w) { if (!c[x]) return false; c[x]-- } return true };
+const defiPts = w => [...w].reduce((t, c) => t + VAL[c], 0) + (w.length === 7 ? DEFI_FULL : 0);
+let defiCache = null, defiRows = [], defiPrev = [], defiDay = '', unsubD = null, defiInput = '';
+function defiOf(day){
+  if (defiCache && defiCache.day === day) return defiCache;
+  if (!dict) return null;
+  const D = Object.entries(DIST15).filter(([c]) => c !== '?'), pool = []; for (const [c, n] of D) for (let k = 0; k < n; k++) pool.push(c);
+  for (let tr = 0; tr < 40; tr++) {
+    const r = rng('defi|' + day + '|' + tr), bag = pool.slice(), out = [];
+    for (let k = 0; k < 7; k++) out.push(bag.splice(Math.floor(r() * bag.length) % bag.length, 1)[0]);
+    const v = out.filter(c => 'AEIOUY'.includes(c)).length; if (v < 2 || v > 4) continue;
+    const L = out.join(''); let best = null;
+    for (const w0 of dictArr) { if (w0.length > 7 || w0.length < 2) continue; const w = w0.toUpperCase(); if (!fits(w, L)) continue; const p = defiPts(w); if (!best || p > best.p || (p === best.p && w.length > best.w.length)) best = { w, p } }
+    if (best && best.w.length >= 5) { defiCache = { day, letters: out.sort((a, b) => VAL[a] - VAL[b] || a.localeCompare(b)), best }; return defiCache }
+  }
+  return null;
+}
+function prevDay(day){ const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10) }
+function listenDefi(){
+  const day = parisDay(); if (!db || !me || (day === defiDay && unsubD)) return;
+  defiDay = day; if (unsubD) unsubD();
+  unsubD = db.collection('defi').where('day', '==', day).onSnapshot(sn => { defiRows = sn.docs.map(d => d.data()); render() }, () => {});
+  db.collection('defi').where('day', '==', prevDay(day)).get().then(sn => { defiPrev = sn.docs.map(d => d.data()); render() }).catch(() => {});
+}
+function renderDefi(){
+  const el = $('defi'); listenDefi();
+  const day = parisDay(), D = defiOf(day); if (!D) { el.hidden = true; return }
+  const mine = defiRows.find(r => r.k === meK), used = {};
+  const tiles = D.letters.map((c, k) => { const n = [...defiInput].filter(x => x === c).length; used[c] = (used[c] || 0) + 1; const off = used[c] <= n; return '<button type="button" class="dt' + (off ? ' off' : '') + '" data-l="' + c + '">' + c + '<sub>' + VAL[c] + '</sub></button>' }).join('');
+  const rows = defiRows.slice().sort((a, b) => b.p - a.p || a.t - b.t);
+  const lead = rows.length ? '<ol class="dlist">' + rows.map((r, k) => '<li' + (r.k === meK ? ' class="me"' : '') + '><span>' + (k === 0 ? '🏆 ' : '') + esc(r.k === meK ? 'Toi' : r.n) + '</span><span>' + (mine ? wlink(r.w) + ' · ' : '') + '<b>' + r.p + ' pts</b></span></li>').join('') + '</ol>' : '<p class="muted" style="margin:6px 0 0">Personne n\'a encore joué aujourd\'hui.</p>';
+  const pr = defiPrev.slice().sort((a, b) => b.p - a.p || a.t - b.t)[0];
+  const prevT = pr ? '<p class="muted" style="margin:10px 0 0;font-size:13px">Hier : ' + esc(pr.k === meK ? 'tu as gagné' : pr.n + ' a gagné') + ' avec ' + wlink(pr.w) + ' (' + pr.p + ' pts).</p>' : '';
+  const html = '<h2 style="font-size:18px;margin:0">Défi du jour</h2><p class="muted" style="margin:2px 0 8px;font-size:13.5px">Le même tirage pour tout le monde. Trouve le mot qui rapporte le plus (+' + DEFI_FULL + ' si tu utilises les 7 lettres). Tu peux réessayer, ton meilleur mot est gardé.</p>' +
+    '<div class="dtiles">' + tiles + '</div>' +
+    '<form id="defiForm" class="row" style="margin-top:8px"><input id="defiIn" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Ton mot" value="' + esc(defiInput) + '" style="flex:1 1 120px;text-transform:uppercase"><button type="button" data-d="clear">Effacer</button><button class="main">Valider</button></form>' +
+    '<p id="defiMsg" class="muted" style="margin:6px 0 0;min-height:1.2em"></p>' +
+    (mine ? '<p style="margin:4px 0 8px">Ton mot : <b>' + wlink(mine.w) + '</b>, ' + mine.p + ' pts. Meilleur mot possible : ' + wlink(D.best.w) + ' (' + D.best.p + ' pts).</p>' : '<p class="muted" style="margin:4px 0 8px;font-size:13px">Les mots des autres s\'affichent une fois que tu as joué.</p>') + lead + prevT;
+  if (el.__h !== html) { const msg = $('defiMsg') ? $('defiMsg').textContent : '', focus = document.activeElement && document.activeElement.id === 'defiIn'; el.innerHTML = html; el.__h = html; $('defiMsg').textContent = msg; if (focus) { const inp = $('defiIn'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length) } }
+  el.hidden = false;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('#defi .dt'), c = e.target.closest('#defi [data-d="clear"]');
+  if (c) { defiInput = ''; render(); return }
+  if (!t || t.classList.contains('off') || defiInput.length >= 7) return;
+  defiInput += t.dataset.l; toc(); render();
+});
+document.addEventListener('input', e => { if (e.target.id !== 'defiIn') return; const D = defiOf(parisDay()); let v = e.target.value.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, ''); while (D && v && !fits(v, D.letters.join(''))) v = v.slice(0, -1); defiInput = v; if (e.target.value !== v) e.target.value = v; render() });
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'defiForm') return; e.preventDefault();
+  const day = parisDay(), D = defiOf(day), m = $('defiMsg'), w = defiInput;
+  if (!D || !db) return;
+  if (w.length < 2) { m.textContent = 'Un mot fait au moins 2 lettres.'; return }
+  if (!fits(w, D.letters.join(''))) { m.textContent = 'Utilise seulement les lettres du tirage.'; return }
+  if (!dict.has(w.toLowerCase())) { m.textContent = w + " n'est pas dans le dictionnaire."; return }
+  const p = defiPts(w), mine = defiRows.find(r => r.k === meK);
+  if (mine && mine.p >= p) { m.textContent = w + ' vaut ' + p + ' pts : ton mot ' + mine.w + ' (' + mine.p + ' pts) reste le meilleur.'; return }
+  try {
+    const row = { day, k: meK, n: me, w, p, t: Date.now() };
+    await db.doc(defiKey(day, meK)).set(row);
+    defiRows = [...defiRows.filter(r => r.k !== meK), row]; defiInput = ''; render();
+    $('defiMsg').textContent = w + ' : ' + p + ' pts' + (p >= D.best.p ? ". C'est le meilleur mot possible, bravo !" : ' enregistrés.'); kilnSnd();
+  } catch (err) { m.textContent = err && err.code === 'permission-denied' ? 'La base de données refuse le défi : les règles Firebase doivent être mises à jour.' : "Le mot n'a pas pu être enregistré. Vérifie ta connexion." }
+});
 function renderStats(){
   const el = $('stats'), by = new Map();
   for (const [id, hh] of hist) {
@@ -958,18 +1208,55 @@ function syncRack(g){
     rk = kept && same(kept) ? [...kept] : [...r]; placed = []; sel = null; xsel.clear();
   }
 }
-let plLoadedFor = null;
+let plLoadedFor = null, plCount = -1, plSaved = { t: 0, k: '' };
+// Coup préparé : gardé sur l'appareil et dans la base (collection prep/), pour le retrouver sur un autre appareil.
+const plSig = pl => pl.map(t => t.i + t.ch + (t.j ? '*' : '')).sort().join(',');
+const prepKey = id => 'prep/' + encodeURIComponent(id + '_' + meK).replace(/%/g, '_');
+function remapPl(pl){
+  const used = new Set(), out = [];
+  for (const t of pl) {
+    const want = t.j ? '?' : t.ch; let r = -1;
+    if (t.r != null && rk[t.r] === want && !used.has(t.r)) r = t.r; else r = rk.findIndex((c, q) => c === want && !used.has(q));
+    if (r < 0) return null; used.add(r); out.push({ i: t.i, ch: t.ch, j: !!t.j, r });
+  }
+  return out;
+}
+let prepT = 0;
+function pushPrep(id){
+  if (!db) return; clearTimeout(prepT);
+  const snap = { g: id, by: meK, pl: placed.map(t => ({ i: t.i, ch: t.ch, j: t.j })), t: plSaved.t };
+  prepT = setTimeout(() => db.doc(prepKey(id)).set(snap).catch(() => {}), 1200);
+}
+async function pullPrep(id){
+  if (!db) return;
+  try {
+    const snap = await db.doc(prepKey(id)).get(); if (!snap.exists || curId !== id) return;
+    const d = snap.data(); if (!d || !Array.isArray(d.pl) || !(d.t > plSaved.t)) return;
+    const g = games.get(id); if (!g) return;
+    const pl = remapPl(d.pl.filter(t => g.board[t.i] === '.'));
+    if (!pl) return;
+    placed = pl; plSaved = { t: d.t, k: plSig(pl) }; plCount = pl.length;
+    store.set('barbotine.pl.' + id, JSON.stringify({ t: d.t, pl: d.pl })); render();
+    if (pl.length) banner('Coup préparé retrouvé depuis ton autre appareil.');
+  } catch (e) {}
+}
 function renderGame(g){
   setSize(g);
   syncRack(g);
   const i = idx(g), o = 1 - i, s = state(g);
   // Tuiles préparées : retrouvées après fermeture de l'appli, et renvoyées au chevalet si l'autre joueuse a pris la case.
   const plK = 'barbotine.pl.' + curId;
-  if (plLoadedFor !== curId) { plLoadedFor = curId; try { const sv = JSON.parse(store.get(plK) || 'null'); if (sv && sv.rack === rk.join('') && Array.isArray(sv.pl)) placed = sv.pl } catch (e) {} }
+  if (plLoadedFor !== curId) {
+    plLoadedFor = curId; plCount = -1;
+    try { const sv = JSON.parse(store.get(plK) || 'null'); if (sv && Array.isArray(sv.pl)) { placed = remapPl(sv.pl) || []; plSaved = { t: sv.t || 0, k: plSig(placed) } } else plSaved = { t: 0, k: '' } } catch (e) { plSaved = { t: 0, k: '' } }
+    if (s !== 'over') pullPrep(curId);
+  }
   if (s === 'over') placed = [];
   const taken = placed.filter(t => g.board[t.i] !== '.');
   if (taken.length) { placed = placed.filter(t => g.board[t.i] === '.'); banner(g.p[o] + ' a joué sur ' + (taken.length > 1 ? 'des cases que tu préparais : tes tuiles sont revenues' : 'une case que tu préparais : ta tuile est revenue') + ' sur le chevalet.') }
-  { const sv = JSON.stringify({ rack: rk.join(''), pl: placed }); if (store.get(plK) !== sv) store.set(plK, sv) }
+  if (plCount >= 0 && placed.length > plCount) toc();
+  plCount = placed.length;
+  if (plSig(placed) !== plSaved.k) { plSaved = { t: Date.now(), k: plSig(placed) }; store.set(plK, JSON.stringify({ t: plSaved.t, pl: placed.map(t => ({ i: t.i, ch: t.ch, j: t.j })) })); if (s !== 'over') pushPrep(curId) }
   setHTML($('players'), [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '"><span class="av" style="background:' + avc(g.p[k]) + '">' + esc((g.p[k] || '?').charAt(0).toUpperCase()) + '</span><div><div class="n">' + (k === i ? 'Toi' : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join(''));
   const tt = s === 'mine' ? 'À toi de jouer' : s === 'wait' ? 'Au tour de ' + g.p[o] : s === 'judge' ? 'À toi de décider' : s === 'waitjudge' ? 'Décision de ' + g.p[o] : 'Partie terminée';
   $('gTitle').textContent = tt; $('gTitle').className = s === 'mine' || s === 'judge' ? 'mine' : '';
@@ -1038,7 +1325,7 @@ function renderGame(g){
   else if (s === 'over') say((g.winner === -1 ? 'Égalité ! ' : g.winner === i ? 'Tu as gagné ! ' : g.p[o] + ' a gagné. ') + (g.why || ''));
   // pending card
   const kl = $('kiln');
-  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + '<div><div class="muted" style="font-size:13px">Sortie du four</div><h2 style="font-size:20px;margin:2px 0 4px">' + esc(vaseName(sd)) + '</h2><p class="muted" style="margin:0">La pièce unique de cette partie, façonnée par vos mots. Elle rejoint la galerie de l\'accueil.</p></div></div>'; if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
+  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + '<div><div class="muted" style="font-size:13px">Sortie du four</div><h2 style="font-size:20px;margin:2px 0 4px">' + esc(vaseName(sd)) + '</h2><p class="muted" style="margin:0">La pièce unique de cette partie, façonnée par vos mots. Elle rejoint la galerie de l\'accueil.</p></div></div>' + bilanHTML(g, i); if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
   const pc = $('pend');
   if (pend) {
     pc.hidden = false;
@@ -1049,8 +1336,13 @@ function renderGame(g){
   const lg = (g.log || []).slice().reverse().slice(0, 60);
   setHTML($('log'), lg.length ? lg.map(e => {
     const who = e.by === i ? 'Toi' : g.p[e.by];
-    return '<li><span>' + esc(who) + ' · ' + evText(e, g, i, true) + '</span><b>' + (e.k === 'play' ? e.p : '') + '</b></li>';
+    const bmT = e.k === 'play' && e.bm && (e.by === i || s === 'over') ? (e.p >= e.bm.p ? '<small class="bm top">meilleur coup possible ✓</small>' : '<small class="bm">meilleur possible : ' + wlink(e.bm.w) + ' · ' + e.bm.p + ' pts</small>') : '';
+    return '<li><span>' + esc(who) + ' · ' + evText(e, g, i, true) + bmT + '</span><b>' + (e.k === 'play' ? e.p : '') + '</b></li>';
   }).join('') : '<li class="muted">Aucun coup pour l\'instant.</li>');
+  // historique des mots, avec lien vers la définition
+  const wl = []; for (const e of g.log || []) if (e.k === 'play') for (const w of e.w || []) wl.push([w, e.by]);
+  $('wordsN').textContent = 'Tous les mots de la partie (' + wl.length + ')';
+  setHTML($('words'), wl.length ? wl.slice().reverse().map(([w, by]) => '<li class="' + (by === i ? 'me' : 'them') + '"><a href="' + wikt(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a></li>').join('') : '<li class="muted">Aucun mot pour l\'instant.</li>');
   $('quit').hidden = s === 'over';
   // chat
   const cm = msgs.filter(m => m.g === curId).sort((x, y) => x.t - y.t).slice(-100);
@@ -1070,6 +1362,7 @@ $('who').addEventListener('click', () => { $('pseudo').value = me; me = ''; meK 
 $('back').addEventListener('click', () => { location.hash = '' });
 $('lists').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
 $('lists2').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
+$('lists3').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
 $('newForm').addEventListener('submit', async e => {
   e.preventDefault(); const v = $('opp').value.trim().replace(/\s+/g, ' ');
   if (!v || !db) return;
@@ -1115,6 +1408,7 @@ const sameState = (g, snap) => g.updated === snap.updated && JSON.stringify(g.ra
 $('acts').addEventListener('click', e => act(e.target.closest('[data-a]')));
 $('quit').addEventListener('click', e => act(e.currentTarget));
 $('pend').addEventListener('click', e => act(e.target.closest('[data-a]')));
+$('kiln').addEventListener('click', e => { const b = e.target.closest('[data-a="share"]'); const g = games.get(curId); if (!b || !g) return; b.disabled = true; shareBilan(g, idx(g)).catch(() => banner("Le bilan n'a pas pu être partagé.")).finally(() => b.disabled = false) });
 function act(b){
   if (!b || busy) return;
   const g = games.get(curId); if (!g) return;
@@ -1127,13 +1421,21 @@ function act(b){
     const an = analyze(g, placed); if (an.err) return;
     if (a === 'play' && !an.ok) return;
     const tiles = placed.map(t => ({ i: t.i, ch: t.ch, j: t.j })), left = leftAfter(), base = g;
-    const go = () => save(id, cur => {
+    let bm = null;
+    const go0 = () => save(id, cur => {
       if (!sameState(base, cur) || cur.turn !== i || cur.status !== 'active' || cur.pending) { say('La partie a changé entre-temps, vérifie le plateau.', true); return null }
       const an2 = analyze(cur, placed);
       placed = []; sel = null;
-      if (a === 'play') { celeNext = { pts: an2.pts, full: an2.full, bon: an2.bon }; return applyMove(cur, i, tiles, left, an2) }
+      if (a === 'play') {
+        const out = applyMove(cur, i, tiles, left, an2);
+        if (bm && !bm.partial) out.log[out.log.length - 1].bm = { w: bm.w, p: Math.max(bm.pts, an2.pts) };
+        celeNext = { pts: an2.pts, full: an2.full, bon: an2.bon, bm: bm && !bm.partial ? { w: bm.w, p: bm.pts } : null };
+        return out;
+      }
       const o = structuredClone(cur); o.pending = { by: i, tiles, left, bad: an2.bad, pts: an2.pts }; o.updated = Date.now(); return o;
     });
+    // Le meilleur coup possible est calculé avant d'enregistrer, avec le chevalet d'avant le coup.
+    const go = () => { if (a !== 'play' || !dict) return go0(); say('Le four chauffe…'); setTimeout(() => { try { bm = bestMove(base, rk.join(''), 2500) } catch (e) { bm = null } go0() }, 30) };
     if (a === 'contest') confirmBox('Contester ' + an.bad.join(', ') + ' ?', g.p[1 - i] + ' devra accepter ou refuser ce mot. S\'il est accepté, il vaudra ' + an.pts + ' points et restera valable pour toute la partie.', go);
     else go();
     return;
@@ -1259,6 +1561,8 @@ let chatVisible = false;
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { chatVisible = es[0].isIntersecting; if (chatVisible && curId) markRead(curId) }, { threshold: .3 }).observe($('chatCard'));
 $('vHome').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const x = BADGES.find(y => y.id === b.dataset.b), got = myBadges && myBadges.got && myBadges.got[x.id]; $('bdgInfo').textContent = x.n + ' : ' + x.d + (got ? ' Obtenu le ' + new Date(got).toLocaleDateString('fr-FR') + '.' : '') });
 $('cele').addEventListener('click', () => $('cele').hidden = true);
+sndUI();
+$('sndBtn').addEventListener('click', () => { sndOn = !sndOn; store.set('barbotine.snd', sndOn ? '1' : '0'); sndUI(); if (sndOn) setTimeout(toc, 30); banner(sndOn ? "Sons d'atelier activés." : "Sons d'atelier coupés.") });
 $('chatBtn').addEventListener('click', () => { $('chatCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('chatIn').focus({ preventScroll: true }), 350) });
 $('chatForm').addEventListener('submit', async e => {
   e.preventDefault(); const txt = $('chatIn').value.trim(), g = games.get(curId);
