@@ -57,10 +57,16 @@ service cloud.firestore {
         && request.resource.data.p is number && request.resource.data.p >= 0 && request.resource.data.p <= 200;
       allow delete: if request.auth != null && old(resource.data.t);
     }
+    // Pseudos, avec code à 4 chiffres haché (pin). Le code s'ajoute une seule fois
+    // aux anciens pseudos qui n'en avaient pas ; ensuite il ne peut plus être changé.
     match /pseudos/{pseudoId} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && request.resource.data.name is string
-        && request.resource.data.name.size() <= 20;
+        && request.resource.data.name.size() <= 20
+        && (!('pin' in request.resource.data) || request.resource.data.pin is string);
+      allow update: if request.auth != null && !('pin' in resource.data)
+        && request.resource.data.pin is string && request.resource.data.pin.size() == 64
+        && request.resource.data.name == resource.data.name;
     }
   }
 }

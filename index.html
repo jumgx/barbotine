@@ -55,6 +55,10 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #login{max-width:440px;margin:8vh auto 0}
 #login p{margin:0 0 16px;color:var(--soft)}
+#login .seg{display:flex;gap:4px;background:#f3e7d7;border-radius:12px;padding:4px;margin-bottom:12px}
+#login .seg button{flex:1;min-height:36px;background:none;font-size:14px;font-weight:600;color:var(--soft);border-radius:9px}
+#login .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #3b211822}
+#login .err{color:#b3372a}
 #homeGrid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){#homeGrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
 .hero{padding:6px 4px 4px}
@@ -303,10 +307,14 @@ body.ing #back{font-size:14px}
   <section id="vLogin" class="view">
     <div id="login" class="card">
       <h2>Bienvenue à l'atelier</h2>
-      <p>Un jeu de mots croisés à deux, en français, tuiles en céramique. Choisis ton pseudo : garde le même sur chaque appareil pour retrouver tes parties.</p>
-      <form id="loginForm" class="row">
-        <input id="pseudo" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" required style="flex:1 1 180px">
-        <button class="main">Entrer</button>
+      <p>Un jeu de mots croisés à deux, en français, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.</p>
+      <div class="seg" role="tablist"><button type="button" id="modeNew" class="on" role="tab">Créer mon pseudo</button><button type="button" id="modeBack" role="tab">J'ai déjà un pseudo</button></div>
+      <form id="loginForm" style="display:grid;gap:10px">
+        <input id="pseudo" maxlength="20" autocomplete="username" placeholder="Ton pseudo" required>
+        <input id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" placeholder="Code à 4 chiffres" required style="letter-spacing:.3em;-webkit-text-security:disc">
+        <p id="pinHint" class="muted" style="margin:0;font-size:13.5px">Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.</p>
+        <button class="main" id="loginGo">Créer mon pseudo</button>
+        <p id="loginErr" class="err" style="margin:0" hidden></p>
       </form>
     </div>
   </section>
@@ -1409,12 +1417,39 @@ function renderGame(g){
 }
 
 // ---------- interactions ----------
-$('loginForm').addEventListener('submit', e => {
-  e.preventDefault(); const v = $('pseudo').value.trim().replace(/\s+/g, ' ');
-  if (!v) return; me = v; meK = key(v); store.set('barbotine.pseudo', me);
-  games = new Map(); loaded = false; listen(); if (db) { register(); pushSubscribe() } render();
+// Connexion : pseudo + code à 4 chiffres (le code est stocké haché dans pseudos/).
+let loginNew = true;
+function loginMode(n){ loginNew = n; $('modeNew').classList.toggle('on', n); $('modeBack').classList.toggle('on', !n); $('loginGo').textContent = n ? 'Créer mon pseudo' : 'Me reconnecter'; $('pinHint').textContent = n ? 'Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.' : 'Ton code à 4 chiffres. Si tu n\'en as jamais choisi, celui que tu tapes devient ton code.'; $('loginErr').hidden = true }
+$('modeNew').addEventListener('click', () => loginMode(true));
+$('modeBack').addEventListener('click', () => loginMode(false));
+async function pinHash(k, pin){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('barbotine|' + k + '|' + pin)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') }
+const pseudoRef = k => db.doc('pseudos/' + encodeURIComponent(k).replace(/%/g, '_'));
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('pseudo').value.trim().replace(/\s+/g, ' '), pin = $('pin').value.trim(), er = $('loginErr'), go = $('loginGo');
+  const fail = t => { er.textContent = t; er.hidden = false };
+  er.hidden = true;
+  if (!v) return;
+  if (!/^[0-9]{4}$/.test(pin)) return fail('Le code doit contenir 4 chiffres.');
+  if (!db) return fail('Connexion à la base de données en cours, réessaie dans un instant.');
+  const k = key(v); go.disabled = true;
+  try {
+    const ref = pseudoRef(k), snap = await ref.get(), h = await pinHash(k, pin);
+    if (loginNew) {
+      if (snap.exists) return fail('Ce pseudo existe déjà, choisis un autre pseudo.');
+      await ref.set({ name: v, pin: h });
+    } else {
+      if (!snap.exists) return fail('Ce pseudo n\'existe pas. Vérifie l\'orthographe ou crée ton pseudo.');
+      const d = snap.data();
+      if (d.pin && d.pin !== h) return fail('Code incorrect.');
+      if (!d.pin) { try { await ref.set({ name: d.name || v, pin: h }) } catch (e2) {} } // règles pas encore à jour : on laisse entrer comme avant
+    }
+    me = snap.exists && snap.data().name ? snap.data().name : v; meK = k; store.set('barbotine.pseudo', me); $('pin').value = '';
+    games = new Map(); loaded = false; listen(); pushSubscribe(); render();
+  } catch (err) { fail(err && err.code === 'permission-denied' ? 'La base de données refuse la connexion : les règles Firebase doivent être mises à jour.' : 'La connexion a échoué. Vérifie ta connexion internet et réessaie.') }
+  finally { go.disabled = false }
 });
-$('who').addEventListener('click', () => { $('pseudo').value = me; me = ''; meK = ''; if (unsub) unsub(); games = new Map(); location.hash = ''; render() });
+$('who').addEventListener('click', () => { $('pseudo').value = me; loginMode(false); me = ''; meK = ''; if (unsub) unsub(); games = new Map(); location.hash = ''; render() });
 $('back').addEventListener('click', () => { location.hash = '' });
 $('lists').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
 $('lists2').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
