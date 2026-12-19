@@ -179,6 +179,9 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #chat li small{display:block;font-size:11px;opacity:.7;margin-top:2px}
 #chatForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 #chatForm input{min-height:44px}
+.shareL{background:none;color:var(--acc);font-size:14px;font-weight:600;min-height:36px;padding:0 6px;display:inline-flex;align-items:center;gap:6px}
+.shareL::before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1v11M4 5l4-4 4 4M2 9v9h12V9' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1v11M4 5l4-4 4 4M2 9v9h12V9' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#shareGame{display:flex;margin-top:8px}
 #quit{background:none;color:var(--soft);font-size:13px;font-weight:500;min-height:36px;padding:0 6px;margin-top:8px}
 #log .bm{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
 #log .bmv{min-height:0;padding:2px 9px;margin-left:6px;font-size:12px;border-radius:8px;vertical-align:1px}
@@ -311,7 +314,7 @@ body.ing #back{font-size:14px}
   <section id="vHome" class="view" hidden>
     <div id="homeGrid">
       <div>
-        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
+        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><button id="shareApp" class="shareL" type="button">Partager l'appli</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
         <p id="netnote" hidden></p>
         <div id="lists"></div>
         <div class="card" id="wod" hidden style="margin:8px 0 4px"></div>
@@ -378,6 +381,7 @@ body.ing #back{font-size:14px}
           <h2 style="font-size:18px">Coups joués</h2>
           <ul id="log"></ul>
           <details id="wordsBox"><summary id="wordsN">Tous les mots de la partie</summary><p class="muted" style="margin:6px 0 8px;font-size:13px">Touche un mot pour voir sa définition. <span class="wk me">toi</span> <span class="wk them">ton adversaire</span></p><ul id="words"></ul></details>
+          <button id="shareGame" class="shareL" type="button">Partager le lien de la partie</button>
           <button id="quit" data-a="quit">Abandonner la partie</button>
         </div>
       </div>
@@ -1460,6 +1464,14 @@ const sameState = (g, snap) => g.updated === snap.updated && JSON.stringify(g.ra
 $('acts').addEventListener('click', e => act(e.target.closest('[data-a]')));
 $('quit').addEventListener('click', e => act(e.currentTarget));
 $('pend').addEventListener('click', e => act(e.target.closest('[data-a]')));
+// Partage : feuille de partage du téléphone, sinon copie du lien.
+const appUrl = () => location.origin + location.pathname;
+async function shareLink(title, text, url){
+  try { if (navigator.share) { await navigator.share({ title, text, url }); return } } catch (e) { if (e && e.name === 'AbortError') return }
+  try { await navigator.clipboard.writeText(url); banner('Lien copié : ' + url, 5000) } catch (e) { prompt('Copie ce lien :', url) }
+}
+$('shareApp').addEventListener('click', () => shareLink('Barbotine', 'Barbotine, un jeu de lettres à deux autour de la poterie. Viens jouer avec moi !', appUrl()));
+$('shareGame').addEventListener('click', () => { const g = games.get(curId); if (!g) return; const o = 1 - idx(g); shareLink('Barbotine : notre partie', 'Notre partie de Barbotine (' + g.scores[idx(g)] + ' – ' + g.scores[o] + '). Connecte-toi avec ton pseudo ' + g.p[o] + ' pour la retrouver.', appUrl() + '#p-' + curId) });
 $('log').addEventListener('click', e => {
   const b = e.target.closest('[data-gt]'); const g = games.get(curId); if (!b || !g) return;
   const t = +b.dataset.gt; if (ghost && ghost.id === curId && ghost.t === t) return hideGhost();
