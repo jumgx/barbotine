@@ -281,9 +281,10 @@ body.ing #back{font-size:14px}
         <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
         <p id="netnote" hidden></p>
         <div id="lists"></div>
+        <div class="card" id="wod" hidden style="margin:8px 0 4px"></div>
+        <div id="lists2"></div>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
-        <div class="card" id="wod" hidden></div>
         <div class="card">
           <h2>Nouvelle partie</h2>
           <form id="newForm">
@@ -920,7 +921,8 @@ function renderHome(){
   };
   const sec = (t, a, m) => a.length ? '<div class="sect' + (m ? ' mine' : '') + '">' + t.toUpperCase() + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
   setHTML($('lists'), (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
-    sec("À toi de jouer", grp.mine, 1) + sec('En attente', grp.wait) + sec('Terminées', grp.over.slice(0, 20)));
+    sec("À toi de jouer", grp.mine, 1));
+  setHTML($('lists2'), sec('En attente', grp.wait) + sec('Terminées', grp.over.slice(0, 20)));
   renderWod(); renderStats(); renderShelf(); renderGallery();
 }
 function parisDay(){ return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) }
@@ -1067,6 +1069,7 @@ $('loginForm').addEventListener('submit', e => {
 $('who').addEventListener('click', () => { $('pseudo').value = me; me = ''; meK = ''; if (unsub) unsub(); games = new Map(); location.hash = ''; render() });
 $('back').addEventListener('click', () => { location.hash = '' });
 $('lists').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
+$('lists2').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
 $('newForm').addEventListener('submit', async e => {
   e.preventDefault(); const v = $('opp').value.trim().replace(/\s+/g, ' ');
   if (!v || !db) return;
