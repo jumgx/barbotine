@@ -181,6 +181,9 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #chatForm input{min-height:44px}
 #quit{background:none;color:var(--soft);font-size:13px;font-weight:500;min-height:36px;padding:0 6px;margin-top:8px}
 #log .bm{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+#log .bmv{min-height:0;padding:2px 9px;margin-left:6px;font-size:12px;border-radius:8px;vertical-align:1px}
+.t.bmg{color:#6b4aa0;background:linear-gradient(180deg,#fff,#f1ebfa);box-shadow:0 0 0 2px #8a6cc4,0 0 10px 2px #8a6cc466;opacity:.92;animation:ghostIn .35s ease-out;z-index:2}
+@keyframes ghostIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:.92}}
 #log .bm.top{color:var(--vert)}
 #wordsBox{margin:12px 0 4px}
 #wordsBox summary{cursor:pointer;font-weight:700;color:var(--acc)}
@@ -864,10 +867,19 @@ function showCele(title, sub, pts, level, extra){
   if (navigator.vibrate) try { navigator.vibrate(level > 2 ? [80, 40, 80, 40, 160] : [60, 40, 90]) } catch (e) {}
   clearTimeout(celeT); celeT = setTimeout(() => el.hidden = true, 3400);
 }
+// Montre un instant sur le plateau où se plaçait le meilleur coup, puis le retire.
+let ghost = null, ghostT = 0;
+function showGhost(id, tiles, ms = 6000){
+  clearTimeout(ghostT); ghost = { id, tiles: new Map(tiles.map(t => [t.i, t])) }; render();
+  const b = document.querySelector('#board .c .t.bmg'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  ghostT = setTimeout(() => { ghost = null; render() }, ms);
+}
+function hideGhost(){ clearTimeout(ghostT); ghost = null; render() }
 function revealBest(c){
+  if (c.bm && c.bm.t && c.bm.p > c.pts && curId === c.id) showGhost(c.id, c.bm.t, 10000);
   if (!c.bm) return;
   if (c.bm.p <= c.pts) banner("C'était le meilleur coup possible avec ton chevalet. Bravo !", 5000);
-  else banner('Meilleur coup possible : ' + c.bm.w + ' pour ' + c.bm.p + ' pts (toi : ' + c.pts + ').', 6000);
+  else banner('Meilleur coup possible : ' + c.bm.w + ' pour ' + c.bm.p + ' pts (toi : ' + c.pts + '). Il apparaît en violet sur le plateau.', 5000);
 }
 // ---------- bilan de fin de partie ----------
 function bilanOf(g){
@@ -1319,6 +1331,7 @@ function renderGame(g){
     let ch = null, cls = '';
     if (b !== '.') { ch = b; cls = last.has(k) ? ' last' + (theirs ? ' theirs' : '') + (flash ? ' flash' : '') : '' }
     else if (pl.has(k)) { const t = pl.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' new' + (a && a.ok ? ' ok' : '') }
+    else if (ghost && ghost.id === curId && ghost.tiles.has(k)) { const t = ghost.tiles.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' bmg' }
     else if (pmap.has(k)) { const t = pmap.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' pend' }
     if (ch) { const j = ch === ch.toLowerCase(); inner = '<span class="t' + cls + (j ? ' j' : '') + '">' + ch.toUpperCase() + (j ? '' : '<sub>' + VAL[ch] + '</sub>') + '</span>' }
     else if (k === CTR) inner = '<svg width="62%" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>';
@@ -1375,7 +1388,7 @@ function renderGame(g){
   const lg = (g.log || []).slice().reverse().slice(0, 60);
   setHTML($('log'), lg.length ? lg.map(e => {
     const who = e.by === i ? 'Toi' : g.p[e.by];
-    const bmT = e.k === 'play' && e.bm && (e.by === i || s === 'over') ? (e.p >= e.bm.p ? '<small class="bm top">meilleur coup possible ✓</small>' : '<small class="bm">meilleur possible : ' + wlink(e.bm.w) + ' · ' + e.bm.p + ' pts</small>') : '';
+    const bmT = e.k === 'play' && e.bm && (e.by === i || s === 'over') ? (e.p >= e.bm.p ? '<small class="bm top">meilleur coup possible ✓</small>' : '<small class="bm">meilleur possible : ' + wlink(e.bm.w) + ' · ' + e.bm.p + ' pts' + (e.bm.t ? ' <button class="bmv" data-gt="' + e.t + '">' + (ghost && ghost.id === curId && ghost.t === e.t ? 'Retirer' : 'Voir sur le plateau') + '</button>' : '') + '</small>') : '';
     return '<li><span>' + esc(who) + ' · ' + evText(e, g, i, true) + bmT + '</span><b>' + (e.k === 'play' ? e.p : '') + '</b></li>';
   }).join('') : '<li class="muted">Aucun coup pour l\'instant.</li>');
   // historique des mots, avec lien vers la définition
@@ -1447,6 +1460,15 @@ const sameState = (g, snap) => g.updated === snap.updated && JSON.stringify(g.ra
 $('acts').addEventListener('click', e => act(e.target.closest('[data-a]')));
 $('quit').addEventListener('click', e => act(e.currentTarget));
 $('pend').addEventListener('click', e => act(e.target.closest('[data-a]')));
+$('log').addEventListener('click', e => {
+  const b = e.target.closest('[data-gt]'); const g = games.get(curId); if (!b || !g) return;
+  const t = +b.dataset.gt; if (ghost && ghost.id === curId && ghost.t === t) return hideGhost();
+  const en = (g.log || []).find(x => x.t === t && x.bm && x.bm.t); if (!en) return;
+  const free = en.bm.t.filter(x => g.board[x.i] === '.');
+  if (free.length < en.bm.t.length) banner(free.length ? 'Certaines cases de ce coup ont été prises depuis : seules les cases encore libres sont montrées.' : 'Les cases de ce coup ont toutes été prises depuis.', 4500);
+  if (!free.length) return;
+  showGhost(curId, free, 8000); ghost.t = t; render();
+});
 $('kiln').addEventListener('click', e => { const b = e.target.closest('[data-a="share"]'); const g = games.get(curId); if (!b || !g) return; b.disabled = true; shareBilan(g, idx(g)).catch(() => banner("Le bilan n'a pas pu être partagé.")).finally(() => b.disabled = false) });
 function act(b){
   if (!b || busy) return;
@@ -1467,8 +1489,9 @@ function act(b){
       placed = []; sel = null;
       if (a === 'play') {
         const out = applyMove(cur, i, tiles, left, an2);
-        if (bm && !bm.partial) out.log[out.log.length - 1].bm = { w: bm.w, p: Math.max(bm.pts, an2.pts) };
-        celeNext = { pts: an2.pts, full: an2.full, bon: an2.bon, bm: bm && !bm.partial ? { w: bm.w, p: bm.pts } : null };
+        const bmT = bm && !bm.partial ? bm.tiles.map(t => ({ i: t.i, ch: t.ch, j: t.j })) : null;
+        if (bmT) out.log[out.log.length - 1].bm = { w: bm.w, p: Math.max(bm.pts, an2.pts), t: bmT };
+        celeNext = { pts: an2.pts, full: an2.full, bon: an2.bon, bm: bmT ? { w: bm.w, p: bm.pts, t: bmT } : null, id };
         return out;
       }
       const o = structuredClone(cur); o.pending = { by: i, tiles, left, bad: an2.bad, pts: an2.pts }; o.updated = Date.now(); return o;
