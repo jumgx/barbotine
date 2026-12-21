@@ -324,13 +324,7 @@ body.ing #back{font-size:14px}
       <div>
         <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><button id="shareApp" class="shareL" type="button">Partager l'appli</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
         <p id="netnote" hidden></p>
-        <div id="lists"></div>
-        <div class="card" id="wod" hidden style="margin:8px 0 4px"></div>
-        <div id="lists2"></div>
-      </div>
-      <div style="display:grid;gap:16px;align-content:start">
-        <div class="card" id="defi" hidden></div>
-        <div class="card">
+        <div class="card" id="newCard" style="margin:14px 0 4px">
           <h2>Nouvelle partie</h2>
           <form id="newForm">
             <input id="opp" list="known" maxlength="20" placeholder="Pseudo de l'adversaire" required>
@@ -339,6 +333,11 @@ body.ing #back{font-size:14px}
           </form>
           <p class="muted" id="newErr" style="margin:8px 0 0"></p>
         </div>
+        <div id="lists"></div>
+        <div id="lists2"></div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="card" id="defi" hidden></div>
         <div class="card" id="shelf" hidden></div>
         <div class="card" id="gallery" hidden></div>
         <div class="card" id="stats" hidden></div>
@@ -597,7 +596,6 @@ function analyze(g, pl){
   const bad = ws.filter(x => !isWord(g, x.w)).map(x => x.w);
   const bon = [];
   if (g.glaze != null && fresh.has(g.glaze)) { pts += GLAZE_PTS; bon.push('glaze') }
-  const wd = wodToday(); if (wd && ws.some(x => x.w === wd)) { pts += WOD_PTS; bon.push('wod') }
   return { ok: !bad.length, bad, ws, pts, nb: nb.join(''), full: pl.length === 7, bon };
 }
 
@@ -1033,10 +1031,11 @@ function renderShelf(){
   const el = $('shelf'); if (!el) return;
   const got = { ...((myBadges && myBadges.got) || {}) };
   if (me && loaded) for (const b of earnedBadges()) got[b] = got[b] || 1;
-  const n = BADGES.filter(b => got[b.id]).length;
+  const LIST = BADGES.filter(b => b.id !== 'wod' || got[b.id]); // mot du jour retiré : badge gardé seulement s'il est déjà gagné
+  const n = LIST.filter(b => got[b.id]).length;
   el.hidden = !me;
-  const html = '<h2 style="font-size:18px">Étagère <span class="muted" style="font-weight:600">' + n + ' / ' + BADGES.length + '</span></h2><div class="shelf">' + BADGES.map((b, k) => {
-    const on = !!got[b.id], col = GLAZES[(k * 3) % GLAZES.length][0];
+  const html = '<h2 style="font-size:18px">Étagère <span class="muted" style="font-weight:600">' + n + ' / ' + BADGES.length + '</span></h2><div class="shelf">' + LIST.map(b => {
+    const k = BADGES.indexOf(b), on = !!got[b.id], col = GLAZES[(k * 3) % GLAZES.length][0];
     return '<button class="bdg' + (on ? ' on' : '') + '" data-b="' + b.id + '" title="' + esc(b.n + ' : ' + b.d) + '"><svg viewBox="0 0 48 44" width="44" height="40" aria-hidden="true"><path d="' + SHAPES[b.f] + '" fill="' + (on ? col : 'none') + '" stroke="' + (on ? '#3b2118' : '#b9a48f') + '" stroke-opacity="' + (on ? '.25' : '1') + '" stroke-width="1.5" stroke-dasharray="' + (on ? '0' : '3 3') + '"/></svg><span>' + esc(on ? b.n : '?') + '</span></button>';
   }).join('') + '</div><p class="muted" id="bdgInfo" style="margin:8px 0 0;min-height:20px">Touche une pièce pour voir comment l\'obtenir.</p>';
   if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html }
@@ -1134,7 +1133,7 @@ function renderHome(){
     sec("À toi de jouer", grp.mine, 1));
   setHTML($('lists2'), sec('En attente', grp.wait));
   setHTML($('lists3'), sec('Terminées', grp.over.slice(0, 20)));
-  renderWod(); renderDefi(); renderStats(); renderShelf(); renderGallery();
+  renderDefi(); renderStats(); renderShelf(); renderGallery();
 }
 function parisDay(){ return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) }
 function renderWod(){
@@ -1186,9 +1185,9 @@ function renderDefi(){
   const lead = rows.length ? '<ol class="dlist">' + rows.map((r, k) => '<li' + (r.k === meK ? ' class="me"' : '') + '><span>' + (k === 0 ? '🏆 ' : '') + esc(r.k === meK ? 'Toi' : r.n) + '</span><span>' + (mine ? wlink(r.w) + ' · ' : '') + '<b>' + r.p + ' pts</b></span></li>').join('') + '</ol>' : '<p class="muted" style="margin:6px 0 0">Personne n\'a encore joué aujourd\'hui.</p>';
   const pr = defiPrev.slice().sort((a, b) => b.p - a.p || a.t - b.t)[0];
   const prevT = pr ? '<p class="muted" style="margin:10px 0 0;font-size:13px">Hier : ' + esc(pr.k === meK ? 'tu as gagné' : pr.n + ' a gagné') + ' avec ' + wlink(pr.w) + ' (' + pr.p + ' pts).</p>' : '';
-  const html = '<h2 style="font-size:18px;margin:0">Défi du jour</h2><p class="muted" style="margin:2px 0 8px;font-size:13.5px">Le même tirage pour tout le monde. Trouve le mot qui rapporte le plus (+' + DEFI_FULL + ' si tu utilises les 7 lettres). Fais glisser les tuiles pour chercher des combinaisons, touche-les pour écrire ton mot. Tu peux réessayer, ton meilleur mot est gardé.</p>' +
-    '<div class="dtiles">' + tiles + '</div>' +
-    '<form id="defiForm" class="row" style="margin-top:8px"><input id="defiIn" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Ton mot" value="' + esc(defiInput) + '" style="flex:1 1 120px;text-transform:uppercase"><button class="main">Valider</button></form><div class="dsec"><button type="button" data-d="mix">Mélanger</button><button type="button" data-d="clear">Effacer le mot</button></div>' +
+  const html = '<h2 style="font-size:18px;margin:0">Défi du jour</h2><p class="muted" style="margin:2px 0 8px;font-size:13.5px">Le même tirage pour tout le monde. Trouve le mot qui rapporte le plus (+' + DEFI_FULL + ' si tu utilises les 7 lettres). ' + (mine ? 'Tu as joué ton mot du jour : rendez-vous demain pour un nouveau tirage.' : 'Fais glisser les tuiles pour chercher des combinaisons, touche-les pour écrire ton mot. <b>Un seul essai par jour.</b>') + '</p>' +
+    '<div class="dtiles">' + tiles + '</div>' + (mine ? '' :
+    '<form id="defiForm" class="row" style="margin-top:8px"><input id="defiIn" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Ton mot" value="' + esc(defiInput) + '" style="flex:1 1 120px;text-transform:uppercase"><button class="main">Valider</button></form><div class="dsec"><button type="button" data-d="mix">Mélanger</button><button type="button" data-d="clear">Effacer le mot</button></div>') +
     '<p id="defiMsg" class="muted" style="margin:6px 0 0;min-height:1.2em"></p>' +
     (mine ? '<p style="margin:4px 0 8px">Ton mot : <b>' + wlink(mine.w) + '</b>, ' + mine.p + ' pts. Meilleur mot possible : ' + wlink(D.best.w) + ' (' + D.best.p + ' pts).</p>' : '<p class="muted" style="margin:4px 0 8px;font-size:13px">Les mots des autres s\'affichent une fois que tu as joué.</p>') + lead + prevT;
   if (el.__h !== html) { const msg = $('defiMsg') ? $('defiMsg').textContent : '', focus = document.activeElement && document.activeElement.id === 'defiIn'; el.innerHTML = html; el.__h = html; $('defiMsg').textContent = msg; if (focus) { const inp = $('defiIn'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length) } }
@@ -1199,7 +1198,7 @@ document.addEventListener('click', e => {
   if (c) { defiInput = ''; render(); return }
   if (mx) { const D = defiOf(parisDay()); if (D) { setDefiOrder(D, shuffle(defiOrder(D))); render() } return }
   if (t && Date.now() - dDragEnd < 350) return;
-  if (!t || t.classList.contains('off') || defiInput.length >= 7) return;
+  if (!t || t.classList.contains('off') || defiInput.length >= 7 || !$('defiIn')) return;
   defiInput += t.dataset.l; toc(); render();
 });
 // glisser-déposer des tuiles du défi
@@ -1237,13 +1236,16 @@ document.addEventListener('submit', async e => {
   if (!fits(w, D.letters.join(''))) { m.textContent = 'Utilise seulement les lettres du tirage.'; return }
   if (!dict.has(w.toLowerCase())) { m.textContent = w + " n'est pas dans le dictionnaire."; return }
   const p = defiPts(w), mine = defiRows.find(r => r.k === meK);
-  if (mine && mine.p >= p) { m.textContent = w + ' vaut ' + p + ' pts : ton mot ' + mine.w + ' (' + mine.p + ' pts) reste le meilleur.'; return }
+  if (mine) { m.textContent = 'Tu as déjà joué le défi aujourd\'hui.'; return }
+  confirmBox('Valider ' + w + ' pour ' + p + ' pts ?', 'Tu n\'as qu\'un essai par jour : ce mot sera ton mot du défi aujourd\'hui.', async () => {
   try {
+    const ex = await db.doc(defiKey(day, meK)).get(); if (ex.exists) { defiRows = [...defiRows.filter(r => r.k !== meK), ex.data()]; render(); return }
     const row = { day, k: meK, n: me, w, p, t: Date.now() };
     await db.doc(defiKey(day, meK)).set(row);
     defiRows = [...defiRows.filter(r => r.k !== meK), row]; defiInput = ''; render();
     $('defiMsg').textContent = w + ' : ' + p + ' pts' + (p >= D.best.p ? ". C'est le meilleur mot possible, bravo !" : ' enregistrés.'); kilnSnd();
-  } catch (err) { m.textContent = err && err.code === 'permission-denied' ? 'La base de données refuse le défi : les règles Firebase doivent être mises à jour.' : "Le mot n'a pas pu être enregistré. Vérifie ta connexion." }
+  } catch (err) { $('defiMsg').textContent = err && err.code === 'permission-denied' ? 'La base de données refuse le défi : les règles Firebase doivent être mises à jour.' : "Le mot n'a pas pu être enregistré. Vérifie ta connexion." }
+  });
 });
 function renderStats(){
   const el = $('stats'), by = new Map();
