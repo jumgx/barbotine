@@ -300,7 +300,7 @@ body.ing #back{font-size:14px}
 </head>
 <body>
 <header>
-  <h1><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="23" rx="12" ry="3" fill="#e9d6c3"/><path d="M9 4h10c0 3-2.5 4-2.5 7 0 3.5 5.5 4.5 5.5 11H6c0-6.5 5.5-7.5 5.5-11 0-3-2.5-4-2.5-7z" fill="#b35437"/><path d="M8 16h12" stroke="#86b9ad" stroke-width="2.4"/></svg>Barbotine</h1>
+  <h1 id="logo" role="link" tabindex="0" title="Accueil" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="23" rx="12" ry="3" fill="#e9d6c3"/><path d="M9 4h10c0 3-2.5 4-2.5 7 0 3.5 5.5 4.5 5.5 11H6c0-6.5 5.5-7.5 5.5-11 0-3-2.5-4-2.5-7z" fill="#b35437"/><path d="M8 16h12" stroke="#86b9ad" stroke-width="2.4"/></svg>Barbotine</h1>
   <button id="who" hidden></button>
 </header>
 <main>
@@ -1453,6 +1453,8 @@ $('loginForm').addEventListener('submit', async e => {
 });
 $('who').addEventListener('click', () => { $('pseudo').value = me; loginMode(false); me = ''; meK = ''; if (unsub) unsub(); games = new Map(); location.hash = ''; render() });
 $('back').addEventListener('click', () => { location.hash = '' });
+$('logo').addEventListener('click', () => { if (location.hash) location.hash = ''; else window.scrollTo({ top: 0, behavior: 'smooth' }) });
+$('logo').addEventListener('keydown', e => { if (e.key === 'Enter') $('logo').click() });
 $('lists').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
 $('lists2').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
 $('lists3').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
