@@ -186,6 +186,8 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 .shareL{background:none;color:var(--acc);font-size:14px;font-weight:600;min-height:36px;padding:0 6px;display:inline-flex;align-items:center;gap:6px}
 .shareL::before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1v11M4 5l4-4 4 4M2 9v9h12V9' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1v11M4 5l4-4 4 4M2 9v9h12V9' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 #shareGame{display:flex;margin-top:8px}
+#hdrR{display:flex;align-items:center;gap:6px}
+#flag{background:none;font-size:22px;line-height:1;min-height:36px;padding:0 4px}
 #quit{background:none;color:var(--soft);font-size:13px;font-weight:500;min-height:36px;padding:0 6px;margin-top:8px}
 #log .bm{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
 #log .bmv{min-height:0;padding:2px 9px;margin-left:6px;font-size:12px;border-radius:8px;vertical-align:1px}
@@ -301,13 +303,13 @@ body.ing #back{font-size:14px}
 <body>
 <header>
   <h1 id="logo" role="link" tabindex="0" title="Accueil" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="23" rx="12" ry="3" fill="#e9d6c3"/><path d="M9 4h10c0 3-2.5 4-2.5 7 0 3.5 5.5 4.5 5.5 11H6c0-6.5 5.5-7.5 5.5-11 0-3-2.5-4-2.5-7z" fill="#b35437"/><path d="M8 16h12" stroke="#86b9ad" stroke-width="2.4"/></svg>Barbotine</h1>
-  <button id="who" hidden></button>
+  <div id="hdrR"><button id="who" hidden></button><button id="flag" type="button"></button></div>
 </header>
 <main>
   <section id="vLogin" class="view">
     <div id="login" class="card">
       <h2>Bienvenue à l'atelier</h2>
-      <p>Un jeu de mots croisés à deux, en français, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.</p>
+      <p>Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.</p>
       <div class="seg" role="tablist"><button type="button" id="modeNew" class="on" role="tab">Créer mon pseudo</button><button type="button" id="modeBack" role="tab">J'ai déjà un pseudo</button></div>
       <form id="loginForm" style="display:grid;gap:10px">
         <input id="pseudo" maxlength="20" autocomplete="username" placeholder="Ton pseudo" required>
@@ -346,7 +348,7 @@ body.ing #back{font-size:14px}
           <summary>Règles de l'atelier</summary>
           <ul>
             <li>Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.</li>
-            <li>Tous les mots formés doivent être dans le dictionnaire (formes conjuguées et accordées comprises, accents ignorés).</li>
+            <li>Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.</li>
             <li>Mot refusé mais tu es sûre de toi ? <b>Contester</b> : ton adversaire décide. S'il est accepté, il compte pour toute la partie.</li>
             <li>Cases émaillées : <b>LD</b> lettre double, <b>LT</b> lettre triple, <b>MD</b> mot double, <b>MT</b> mot triple ; le <b>tour de potier</b> au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.</li>
             <li>Les 7 tuiles posées d'un coup : <b>fournée complète</b>, +40 points.</li>
@@ -426,12 +428,31 @@ body.ing #back{font-size:14px}
 <script src="fb.js"></script>
 
 <script>
+// ---------- langue de l'interface (drapeau en haut à droite) ----------
+const LANG = (() => { try { return localStorage.getItem('barbotine.lang') === 'en' ? 'en' : 'fr' } catch (e) { return 'fr' } })();
+const L = (fr, en) => LANG === 'en' ? en : fr;
+const LOC = LANG === 'en' ? 'en-GB' : 'fr-FR';
+document.documentElement.lang = LANG;
+// Textes fixes de la page, traduits au chargement si l'interface est en anglais.
+const STATIC_EN = {"Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Code à 4 chiffres": "4-digit code", "Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.": "Pick an easy-to-remember code: you'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and 4-digit code let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
+if (LANG === 'en') {
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = tw.nextNode());) { const t = n.nodeValue.trim(); if (t && STATIC_EN[t] && !n.parentNode.closest('script')) n.nodeValue = n.nodeValue.replace(t, STATIC_EN[t]) }
+  for (const a of ['placeholder', 'aria-label', 'title']) document.querySelectorAll('[' + a + ']').forEach(el => { const v = el.getAttribute(a); if (STATIC_EN[v]) el.setAttribute(a, STATIC_EN[v]) });
+  document.title = 'Barbotine';
+}
 {
 let N = 13, CTR = 84, BONUS = [];
-const VAL = {A:1,E:1,I:1,N:1,O:1,R:1,S:1,T:1,U:1,L:2,D:2,M:2,C:3,P:3,G:3,B:3,V:4,F:4,H:4,J:8,Q:8,X:9,Y:9,Z:9,K:10,W:10,'?':0};
+const VAL_FR = {A:1,E:1,I:1,N:1,O:1,R:1,S:1,T:1,U:1,L:2,D:2,M:2,C:3,P:3,G:3,B:3,V:4,F:4,H:4,J:8,Q:8,X:9,Y:9,Z:9,K:10,W:10,'?':0};
 const DIST13 = {E:13,A:7,I:6,S:6,N:5,R:5,T:5,U:5,O:5,L:4,D:3,C:3,M:3,P:2,G:2,B:2,V:2,F:2,H:2,J:1,Q:1,X:1,Y:1,Z:1,K:1,W:1,'?':2};
-const BLAB = {L2:'LD',L3:'LT',M2:'MD',M3:'MT'};
-const BNAME = {L2:'Céladon, lettre double',L3:'Turquoise, lettre triple',M2:'Miel, mot double',M3:'Grès noir, mot triple'};
+// Anglais : répartition et valeurs maison, calculées d'après la fréquence des lettres du dictionnaire anglais.
+const VAL_EN = {E:1,S:1,I:1,A:1,R:1,N:1,T:1,O:1,L:2,C:2,D:2,U:3,G:3,P:3,M:3,H:4,B:4,Y:4,F:5,V:5,K:5,W:5,Z:7,X:8,Q:10,J:10,'?':0};
+const DIST_EN = {E:12,A:8,I:7,O:7,N:6,R:6,T:6,S:6,L:5,D:4,C:4,U:4,G:3,P:3,M:3,H:3,B:2,Y:2,F:2,V:1,K:1,W:1,Z:1,X:1,Q:1,J:1,'?':2};
+let VAL = VAL_FR, gLang = 'fr';
+const DICTS = {}, dictLoading = {};
+let dict = null, dictArr = [];
+const BLAB = LANG === 'en' ? {L2:'DL',L3:'TL',M2:'DW',M3:'TW'} : {L2:'LD',L3:'LT',M2:'MD',M3:'MT'};
+const BNAME = {L2:L('Céladon, lettre double', "Celadon, double letter"),L3:L('Turquoise, lettre triple', "Turquoise, triple letter"),M2:L('Miel, mot double', "Honey, double word"),M3:L('Grès noir, mot triple', "Black stoneware, triple word")};
 const DIST15 = {E:15,A:8,I:7,S:7,N:6,R:6,T:6,U:6,O:6,L:5,D:3,C:3,M:3,P:2,G:2,B:2,V:2,F:2,H:2,J:1,Q:1,X:1,Y:1,Z:1,K:1,W:1,'?':2};
 const SIZE = 15; // taille des nouvelles parties
 // Dispositions originales des bonus : un quart du plateau, reflété sur les diagonales et les axes.
@@ -445,7 +466,7 @@ for (const n of [13, 15]) {
   for (const k in Q) for (const [r, c] of Q[k]) for (const [a, b] of [[r,c],[c,r]]) for (const [x, y] of [[a,b],[n-1-a,b],[a,n-1-b],[n-1-a,n-1-b]]) B[x*n+y] = k;
   B[(n * n - 1) / 2] = 'M2'; LAYS[n] = B;
 }
-function setSize(g){ const n = Math.round(Math.sqrt(g.board.length)) === 15 ? 15 : 13; N = n; CTR = (n * n - 1) / 2; BONUS = LAYS[n] }
+function setSize(g){ useLang(g.lang || 'fr'); const n = Math.round(Math.sqrt(g.board.length)) === 15 ? 15 : 13; N = n; CTR = (n * n - 1) / 2; BONUS = LAYS[n] }
 setSize({ board: '.'.repeat(169) });
 
 const $ = id => document.getElementById(id);
@@ -456,30 +477,41 @@ const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return 
 let db = null, me = store.get('barbotine.pseudo') || '', meK = key(me);
 let games = new Map(), unsub = null, curId = null, rk = [], placed = [], sel = null, xmode = false, xsel = new Set(), busy = false;
 let celeNext = null;
-let dictArr = [];
-let dbErr = '', dict = null, lastTurnSeen = new Map(), loaded = false;
+let dbErr = '', lastTurnSeen = new Map(), loaded = false;
 let hist = new Map(), histLoaded = false, msgs = [], unsubH = null, unsubM = null, cleaned = false, flashUntil = 0, flashT = 0, wodList = null;
 const DAY = 864e5, MONTH = 30 * DAY;
 const wikt = w => 'https://fr.wiktionary.org/w/index.php?search=' + encodeURIComponent(w.toLowerCase()) + '&go=Lire';
 const wlink = w => '<a href="' + wikt(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a>';
 function evText(e, g, i, link){
   const W = ws => (ws || []).map(link ? wlink : esc).join(', ');
-  return { play: W(e.w) + (e.full ? ' (fournée complète)' : '') + (e.ok ? ' · contesté, accepté' : ''), pass: 'passe', swap: 'échange ' + e.n + ' tuile' + (e.n > 1 ? 's' : ''), refused: 'mot contesté refusé : ' + W(e.w), quit: 'abandonne', forfeit: 'forfait (72 h sans jouer)' }[e.k] || '';
+  return { play: W(e.w) + (e.full ? L(' (fournée complète)', " (full kiln)") : '') + (e.ok ? L(' · contesté, accepté', " · challenged, accepted") : ''), pass: L('passe', "passes"), swap: L('échange ', "swaps ") + e.n + L(' tuile', " tile") + (e.n > 1 ? 's' : ''), refused: L('mot contesté refusé : ', "challenged word refused: ") + W(e.w), quit: L('abandonne', "resigns"), forfeit: L('forfait (72 h sans jouer)', "forfeit (72 h without playing)") }[e.k] || '';
 }
 const readK = id => 'barbotine.read.' + id;
 const unread = id => { const r = +(store.get(readK(id)) || 0); return msgs.filter(m => m.g === id && m.by !== meK && m.t > r).length };
 function markRead(id){ const l = msgs.filter(m => m.g === id).reduce((t, m) => Math.max(t, m.t), 0); if (l > +(store.get(readK(id)) || 0)) { store.set(readK(id), String(l)); render() } }
 
 // ---------- dictionary ----------
-const dictP = fetch('mots.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text() }).then(s => {
-  const set = new Set(), arr = []; let prev = '', i = 0;
-  while (i < s.length) {
-    const n = s.charCodeAt(i) - 65; let j = i + 1;
-    while (j < s.length && s.charCodeAt(j) > 96) j++;
-    const w = prev.slice(0, n) + s.slice(i + 1, j); set.add(w); arr.push(w); prev = w; i = j;
-  }
-  dict = set; dictArr = arr; render();
-}).catch(() => { say('Le dictionnaire ne se charge pas. Recharge la page.', true) });
+// Dictionnaires : français (mots.txt) et anglais (mots-en.txt), chargés à la demande.
+function loadDict(l){
+  if (DICTS[l] || dictLoading[l]) return;
+  dictLoading[l] = fetch(l === 'en' ? 'mots-en.txt' : 'mots.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text() }).then(s => {
+    const set = new Set(), arr = []; let prev = '', i = 0;
+    while (i < s.length) {
+      const n = s.charCodeAt(i) - 65; let j = i + 1;
+      while (j < s.length && s.charCodeAt(j) > 96) j++;
+      const w = prev.slice(0, n) + s.slice(i + 1, j); set.add(w); arr.push(w); prev = w; i = j;
+    }
+    DICTS[l] = { set, arr }; if (gLang === l) { dict = set; dictArr = arr } render();
+  }).catch(() => { dictLoading[l] = null; say(L('Le dictionnaire ne se charge pas. Recharge la page.', "The dictionary won't load. Reload the page."), true) });
+}
+// Langue de la partie affichée (ou de l'interface sur l'accueil) : valeurs des lettres + dictionnaire.
+function useLang(l){
+  if (l !== 'en') l = 'fr';
+  gLang = l; VAL = l === 'en' ? VAL_EN : VAL_FR;
+  const D = DICTS[l]; dict = D ? D.set : null; dictArr = D ? D.arr : [];
+  if (!D) loadDict(l);
+}
+useLang(LANG);
 const isWord = (g, w) => (dict && dict.has(w.toLowerCase())) || (g.extra || []).includes(w);
 // Le dictionnaire est trié : recherche dichotomique d'un début de mot.
 function hasPrefix(p){
@@ -540,11 +572,11 @@ function bestMove(g, rack, budget = 3000){
 
 // ---------- helpers ----------
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
-function newBag(n){ const D = n === 15 ? DIST15 : DIST13, a = []; for (const k in D) for (let i = 0; i < D[k]; i++) a.push(k); return shuffle(a).join('') }
+function newBag(n, l){ const D = l === 'en' ? DIST_EN : n === 15 ? DIST15 : DIST13, a = []; for (const k in D) for (let i = 0; i < D[k]; i++) a.push(k); return shuffle(a).join('') }
 const idx = g => g.pk.indexOf(meK);
 const avc = n => ['#6fa597','#c88a2a','#2d7f86','#b35437','#7f3a25'][[...String(n || '')].reduce((t, c) => t + c.charCodeAt(0), 0) % 5];
 const rackVal = s => [...s].reduce((t, c) => t + VAL[c], 0);
-function ago(t){ const m = Math.round((Date.now() - t) / 60000); if (m < 1) return "à l'instant"; if (m < 60) return 'il y a ' + m + ' min'; const h = Math.round(m / 60); if (h < 24) return 'il y a ' + h + ' h'; const d = Math.round(h / 24); return 'il y a ' + d + ' j' }
+function ago(t){ const m = Math.round((Date.now() - t) / 60000); if (m < 1) return L("à l'instant", 'just now'); const v = m < 60 ? m + ' min' : Math.round(m / 60) < 24 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + L(' j', ' d'); return L('il y a ' + v, v + ' ago') }
 function state(g){
   const i = idx(g);
   if (g.status === 'over') return 'over';
@@ -563,10 +595,10 @@ function analyze(g, pl){
   const nb = b.slice(); pl.forEach(t => nb[t.i] = t.j ? t.ch.toLowerCase() : t.ch);
   const rows = new Set(pl.map(t => Math.floor(t.i / N))), cols = new Set(pl.map(t => t.i % N));
   let dir = null;
-  if (pl.length > 1) { if (rows.size === 1) dir = 1; else if (cols.size === 1) dir = N; else return { err: 'Les lettres doivent être sur une même ligne ou une même colonne.' } }
+  if (pl.length > 1) { if (rows.size === 1) dir = 1; else if (cols.size === 1) dir = N; else return { err: L('Les lettres doivent être sur une même ligne ou une même colonne.', "Letters must be in a single row or column.") } }
   const empty = b.every(x => x === '.');
-  if (empty && !pl.some(t => t.i === CTR)) return { err: 'Le premier mot doit passer par le tour, au centre.' };
-  if (dir) { const is = pl.map(t => t.i).sort((x, y) => x - y); for (let k = is[0]; k <= is[is.length - 1]; k += dir) if (nb[k] === '.') return { err: 'Il y a un trou dans ton mot.' } }
+  if (empty && !pl.some(t => t.i === CTR)) return { err: L('Le premier mot doit passer par le tour, au centre.', "The first word must cover the wheel in the centre.") };
+  if (dir) { const is = pl.map(t => t.i).sort((x, y) => x - y); for (let k = is[0]; k <= is[is.length - 1]; k += dir) if (nb[k] === '.') return { err: L('Il y a un trou dans ton mot.', "There is a gap in your word.") } }
   const fresh = new Set(pl.map(t => t.i));
   const span = (i, d) => {
     const same = (a, c) => d === N || Math.floor(a / N) === Math.floor(c / N);
@@ -579,8 +611,8 @@ function analyze(g, pl){
   const words = [];
   const mw = span(pl[0].i, main); if (mw.length > 1) words.push(mw);
   for (const t of pl) { const w = span(t.i, cross); if (w.length > 1) words.push(w) }
-  if (!words.length) return { err: empty ? 'Un mot fait au moins 2 lettres.' : 'Ton mot doit toucher une lettre déjà posée.' };
-  if (!empty && !words.some(w => w.some(k => !fresh.has(k)))) return { err: 'Ton mot doit toucher une lettre déjà posée.' };
+  if (!words.length) return { err: empty ? L('Un mot fait au moins 2 lettres.', "A word has at least 2 letters.") : L('Ton mot doit toucher une lettre déjà posée.', "Your word must touch a letter already on the board.") };
+  if (!empty && !words.some(w => w.some(k => !fresh.has(k)))) return { err: L('Ton mot doit toucher une lettre déjà posée.', "Your word must touch a letter already on the board.") };
   let pts = 0; const ws = [];
   for (const w of words) {
     let s = 0, m = 1;
@@ -613,7 +645,7 @@ function applyMove(g, p, tiles, rackLeft, a, extraWords){
   if (o.glaze == null || (a.bon || []).includes('glaze') || o.board[o.glaze] !== '.') o.glaze = pickGlaze(o.board);
   if (!bag.length && !hand.length) {
     const q = 1 - p, v = rackVal(o.racks[q]);
-    o.scores[p] += v; o.scores[q] -= v; finish(o, 'Plus de tuiles : ' + o.p[p] + ' a tout posé.');
+    o.scores[p] += v; o.scores[q] -= v; finish(o, L('Plus de tuiles : ', "Out of tiles: ") + o.p[p] + L(' a tout posé.', " played every tile."));
   }
   return o;
 }
@@ -624,7 +656,7 @@ function finish(o, why){
 }
 function zeroTurn(o){
   o.zero = (o.zero || 0) + 1;
-  if (o.zero >= 6) { for (const q of [0, 1]) o.scores[q] -= rackVal(o.racks[q]); finish(o, '6 tours sans points d\'affilée.') }
+  if (o.zero >= 6) { for (const q of [0, 1]) o.scores[q] -= rackVal(o.racks[q]); finish(o, L('6 tours sans points d\'affilée.', "6 scoreless turns in a row.")) }
 }
 
 // ---------- db ----------
@@ -642,13 +674,13 @@ async function save(id, mutate){
     pushAfterSave(g, out, id);
     if (celeNext) { const c = celeNext; kilnSnd(); setTimeout(() => celebrate(c), 60); if (c.bm) setTimeout(() => revealBest(c), c.full || c.pts >= 20 || (c.bon || []).length ? 3600 : 400) }
   } catch (e) {
-    say(e && e.code === 'permission-denied' ? "La base de données a refusé l'enregistrement." : "L'enregistrement a échoué. Vérifie ta connexion et réessaie.", true);
+    say(e && e.code === 'permission-denied' ? L("La base de données a refusé l'enregistrement.", "The database refused to save.") : L("L'enregistrement a échoué. Vérifie ta connexion et réessaie.", "Saving failed. Check your connection and try again."), true);
   } finally { busy = false; celeNext = null; render() }
 }
 function listen(){
   if (unsub) unsub();
   if (!db || !me) return;
-  let timer = setTimeout(() => { const n = $('netnote'); n.hidden = false; n.textContent = 'Les parties ne se chargent pas encore. Vérifie ta connexion.' }, 10000);
+  let timer = setTimeout(() => { const n = $('netnote'); n.hidden = false; n.textContent = L('Les parties ne se chargent pas encore. Vérifie ta connexion.', "Games aren't loading yet. Check your connection.") }, 10000);
   unsub = db.collection('games').where('pk', 'array-contains', meK).onSnapshot(snap => {
     if (!snap.metadata.fromCache) { clearTimeout(timer); $('netnote').hidden = true; loaded = true }
     const prev = new Map(games);
@@ -656,7 +688,7 @@ function listen(){
     for (const [id, g] of games) {
       const s = state(g), was = prev.get(id);
       if (was && (s === 'mine' || s === 'judge') && state(was) !== s) {
-        const t = s === 'judge' ? g.p[1 - idx(g)] + ' conteste un mot : à toi de juger' : "C'est ton tour contre " + g.p[1 - idx(g)];
+        const t = s === 'judge' ? g.p[1 - idx(g)] + L(' conteste un mot : à toi de juger', " challenges a word: your call") : L("C'est ton tour contre ", "Your turn against ") + g.p[1 - idx(g)];
         if (id !== curId) banner(t);
         alertTurn(id, t);
       }
@@ -664,7 +696,7 @@ function listen(){
     badge();
     housekeeping(); checkBadges();
     render();
-  }, err => { clearTimeout(timer); const n = $('netnote'); n.hidden = false; n.textContent = 'Connexion aux parties perdue. Recharge la page.' });
+  }, err => { clearTimeout(timer); const n = $('netnote'); n.hidden = false; n.textContent = L('Connexion aux parties perdue. Recharge la page.', "Lost connection to games. Reload the page.") });
   if (unsubH) unsubH(); if (unsubM) unsubM();
   unsubH = db.collection('hist').where('pk', 'array-contains', meK).onSnapshot(snap => { hist = new Map(snap.docs.map(d => [d.id, d.data()])); if (!snap.metadata.fromCache) histLoaded = true; housekeeping(); checkBadges(); render() }, () => {});
   myBadges = null;
@@ -710,7 +742,7 @@ const idleTarget = g => { const el = Date.now() - (g.updated || Date.now()); ret
 function forfeit(o){
   const w = idleOf(o);
   o.log = [...(o.log || []), { by: w, k: 'forfeit', t: Date.now() }].slice(-300);
-  finish(o, 'Forfait : ' + o.p[w] + " n'a pas joué pendant 72 h.");
+  finish(o, L('Forfait : ', "Forfeit: ") + o.p[w] + L(" n'a pas joué pendant 72 h.", " didn't play for 72 h."));
   o.winner = 1 - w; o.updated = Date.now();
   return w;
 }
@@ -725,11 +757,11 @@ async function checkIdle(){
       const w = idleOf(g), url = './#p-' + id, tag = 'turn-' + id;
       if (t === 3) {
         forfeit(g); await ref.set(g); games.set(id, g);
-        if (w !== i) notifyPlayer(g.pk[w], { body: 'Partie perdue par forfait contre ' + g.p[1 - w] + ' : 72 h sans jouer.', url, tag });
-        else notifyPlayer(g.pk[1 - w], { body: g.p[w] + ' a déclaré forfait (72 h sans jouer) : tu gagnes la partie.', url, tag });
+        if (w !== i) notifyPlayer(g.pk[w], { body: L('Partie perdue par forfait contre ', "Game lost by forfeit against ") + g.p[1 - w] + L(' : 72 h sans jouer.', ": 72 h without playing."), url, tag });
+        else notifyPlayer(g.pk[1 - w], { body: g.p[w] + L(' a déclaré forfait (72 h sans jouer) : tu gagnes la partie.', " forfeited (72 h without playing): you win the game."), url, tag });
       } else {
         g.nudge = { at: g.updated, n: t }; await ref.set(g); games.set(id, g);
-        if (w !== i) notifyPlayer(g.pk[w], { body: t === 1 ? g.p[1 - w] + " t'attend depuis 24 h. Forfait au bout de 72 h." : 'Dernier rappel : plus que 24 h pour jouer contre ' + g.p[1 - w] + ', sinon forfait.', url, tag });
+        if (w !== i) notifyPlayer(g.pk[w], { body: t === 1 ? g.p[1 - w] + L(" t'attend depuis 24 h. Forfait au bout de 72 h.", " has been waiting for 24 h. Forfeit after 72 h.") : L('Dernier rappel : plus que 24 h pour jouer contre ', "Last reminder: 24 h left to play against ") + g.p[1 - w] + L(', sinon forfait.', ", or it's a forfeit."), url, tag });
       }
     } catch (e) {}
   }
@@ -752,12 +784,12 @@ window.addEventListener('hashchange', route);
 function render(){
   const login = !me;
   $('vLogin').hidden = !login; $('who').hidden = login;
-  $('who').textContent = me ? me + ' · changer' : '';
+  $('who').textContent = me ? me + L(' · changer', " · change") : '';
   const g = curId && games.get(curId);
   $('vHome').hidden = login || !!g;
   $('vGame').hidden = login || !g;
   if (login) return;
-  if (!db) { $('netnote').hidden = false; $('netnote').textContent = dbErr || (window.BARBOTINE_FIREBASE ? 'Connexion à la base de données…' : "Le jeu n'est pas encore relié à sa base de données.") }
+  if (!db) { $('netnote').hidden = false; $('netnote').textContent = dbErr || (window.BARBOTINE_FIREBASE ? L('Connexion à la base de données…', "Connecting to the database…") : L("Le jeu n'est pas encore relié à sa base de données.", "The game isn't connected to its database yet.")) }
   document.body.classList.toggle('ing', !!g);
   if (g) renderGame(g); else renderHome();
 }
@@ -799,7 +831,7 @@ function kilnSnd(){
   src.start(t); src.stop(t + len);
   [[523.25, .55], [783.99, .68]].forEach(([fr, dl]) => { const o = actx.createOscillator(), gg = actx.createGain(); o.type = 'sine'; o.frequency.value = fr; o.connect(gg); gg.connect(actx.destination); gg.gain.setValueAtTime(0, t + dl); gg.gain.linearRampToValueAtTime(.12, t + dl + .02); gg.gain.exponentialRampToValueAtTime(.001, t + dl + .7); o.start(t + dl); o.stop(t + dl + .75) });
 }
-function sndUI(){ const b = $('sndBtn'); if (!b) return; b.classList.toggle('on', sndOn); b.setAttribute('aria-pressed', sndOn); b.title = sndOn ? 'Sons d\'atelier : activés' : 'Sons d\'atelier : coupés'; b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' + (sndOn ? '<path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.7 3 2.7 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>' }
+function sndUI(){ const b = $('sndBtn'); if (!b) return; b.classList.toggle('on', sndOn); b.setAttribute('aria-pressed', sndOn); b.title = sndOn ? L('Sons d\'atelier : activés', "Studio sounds: on") : L('Sons d\'atelier : coupés', "Studio sounds: off"); b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' + (sndOn ? '<path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.7 3 2.7 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>' }
 async function alertTurn(id, text){
   if (!document.hidden) { chime(); if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]) } catch (e) {} return }
   if (pushOn) return; // la notification arrive déjà par le serveur
@@ -821,8 +853,8 @@ function pickGlaze(board){
 }
 // Générateur pseudo-aléatoire déterministe (même vase chez les deux joueuses).
 function rng(seed){ let h = 1779033703 ^ seed.length; for (const ch of seed) { h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19 } let a = h >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
-const GLAZES = [['#86b9ad','céladon'],['#5fa3ab','turquoise'],['#d9a441','miel'],['#b35437','terre cuite'],['#4a3b35','grès noir'],['#efe6d8','porcelaine'],['#7d93b8','bleu cobalt'],['#a86f8c','prune']];
-const FORMS = ['Amphore','Jarre','Bol','Gourde','Vase boule','Carafe','Pichet','Urne'];
+const GLAZES = [['#86b9ad',L('céladon', "celadon")],['#5fa3ab',L('turquoise', "turquoise")],['#d9a441',L('miel', "honey")],['#b35437',L('terre cuite', "terracotta")],['#4a3b35',L('grès noir', "black stoneware")],['#efe6d8',L('porcelaine', "porcelain")],['#7d93b8',L('bleu cobalt', "cobalt blue")],['#a86f8c',L('prune', "plum")]];
+const FORMS = [L('Amphore', "Amphora"),L('Jarre', "Jar"),L('Bol', "Bowl"),L('Gourde', "Flask"),L('Vase boule', "Globe vase"),L('Carafe', "Carafe"),L('Pichet', "Pitcher"),L('Urne', "Urn")];
 function vaseSVG(seed, w = 110){
   const r = rng(seed), H = 140, cx = 60;
   const foot = 14 + r() * 12, belly = 28 + r() * 18, bellyY = 70 + r() * 35, neck = 9 + r() * 12, neckY = 30 + r() * 18, lip = neck + 3 + r() * 9, top = 12;
@@ -839,14 +871,14 @@ function vaseSVG(seed, w = 110){
   return `<svg width="${w}" height="${Math.round(w * 150 / 120)}" viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="${id}"><path d="${path}"/></clipPath><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>` +
     `<ellipse cx="60" cy="${H + 3}" rx="${foot + 14}" ry="4" fill="#3b2118" opacity=".12"/><g clip-path="url(#${id})"><rect width="120" height="150" fill="${body}"/>${bh}<path d="${drip}" fill="${glaze}"/>${dots}<rect width="120" height="150" fill="url(#${id}s)"/></g><ellipse cx="60" cy="${top}" rx="${lip}" ry="3" fill="#3b2118" opacity=".25"/></svg>`;
 }
-function vaseName(seed){ const r = rng(seed); const f = FORMS[Math.floor(r() * 100) % FORMS.length]; r(); r(); r(); r(); r(); r(); const gi = Math.floor(r() * GLAZES.length); return f + ' ' + GLAZES[gi][1] }
+function vaseName(seed){ const r = rng(seed); const f = FORMS[Math.floor(r() * 100) % FORMS.length]; r(); r(); r(); r(); r(); r(); const gi = Math.floor(r() * GLAZES.length); return L(f + ' ' + GLAZES[gi][1], GLAZES[gi][1].charAt(0).toUpperCase() + GLAZES[gi][1].slice(1) + ' ' + f.toLowerCase()) }
 const gameSeed = g => (g.log || []).filter(e => e.k === 'play').map(e => (e.w || []).join('')).join('-') + '|' + g.scores.join('-') + '|' + (g.created || '');
 
 // --- fêtes ---
 const CELE = [
-  { min: 20, t: ['Belle pièce !', 'Joli tournage !', 'Ça prend forme !', 'Bien centré !'], s: ["L'argile t'obéit.", 'Les mains sont sûres aujourd\'hui.', 'Une forme qui promet.'] },
-  { min: 40, t: ['Sortie de four parfaite !', 'Émail impeccable !', 'Une pièce de vitrine !'], s: ['Pas une bulle, pas une fêlure.', 'Le four a rendu le meilleur.', "Tout l'atelier s'arrête pour regarder."] },
-  { min: 60, t: ["Chef-d'œuvre de l'atelier !", "Digne d'un musée !", 'Le four en tremble encore !'], s: ["On en parlera longtemps à l'atelier.", 'Une pièce unique, signée de ta main.', 'Le tour tourne encore de plaisir.'] }
+  { min: 20, t: [L('Belle pièce !', "Lovely piece!"), L('Joli tournage !', "Nice throwing!"), L('Ça prend forme !', "It's taking shape!"), L('Bien centré !', "Well centred!")], s: [L("L'argile t'obéit.", "The clay obeys you."), L('Les mains sont sûres aujourd\'hui.', "Steady hands today."), L('Une forme qui promet.', "A promising shape.")] },
+  { min: 40, t: [L('Sortie de four parfaite !', "Perfect firing!"), L('Émail impeccable !', "Flawless glaze!"), L('Une pièce de vitrine !', "A showcase piece!")], s: [L('Pas une bulle, pas une fêlure.', "Not a bubble, not a crack."), L('Le four a rendu le meilleur.', "The kiln gave its best."), L("Tout l'atelier s'arrête pour regarder.", "The whole studio stops to look.")] },
+  { min: 60, t: [L("Chef-d'œuvre de l'atelier !", "Studio masterpiece!"), L("Digne d'un musée !", "Museum-worthy!"), L('Le four en tremble encore !', "The kiln is still shaking!")], s: [L("On en parlera longtemps à l'atelier.", "The studio will talk about it for ages."), L('Une pièce unique, signée de ta main.', "A one-of-a-kind piece, signed by your hand."), L('Le tour tourne encore de plaisir.', "The wheel is still spinning with joy.")] }
 ];
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function fanfare(level){
@@ -871,7 +903,7 @@ let celeT = 0;
 function showCele(title, sub, pts, level, extra){
   const el = $('cele');
   el.innerHTML = '<div class="cele-card"><div class="wheel" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><ellipse cx="32" cy="50" rx="27" ry="7" fill="#b35437"/><ellipse cx="32" cy="47" rx="27" ry="7" fill="#d4785a"/><path d="M22 46c0-9 3-13 3-20s-3-8-3-12h20c0 4-3 5-3 12s3 11 3 20z" fill="' + pick(['#86b9ad', '#d9a441', '#5fa3ab', '#efe6d8']) + '" stroke="#3b2118" stroke-opacity=".2"/></svg></div>' +
-    '<div class="cele-t">' + esc(title) + '</div>' + (pts ? '<div class="cele-p">+' + pts + ' pts</div>' : '') + '<div class="cele-s">' + esc(sub) + '</div>' + (extra || '') + '</div>';
+    '<div class="cele-t">' + esc(title) + '</div>' + (pts ? '<div class="cele-p">+' + pts + L(' pts</div>', " pts</div>") : '') + '<div class="cele-s">' + esc(sub) + '</div>' + (extra || '') + '</div>';
   el.hidden = false; el.classList.remove('lv1', 'lv2', 'lv3', 'lv4'); el.classList.add('lv' + level);
   confetti(30 + level * 35); fanfare(level);
   if (navigator.vibrate) try { navigator.vibrate(level > 2 ? [80, 40, 80, 40, 160] : [60, 40, 90]) } catch (e) {}
@@ -888,8 +920,8 @@ function hideGhost(){ clearTimeout(ghostT); ghost = null; render() }
 function revealBest(c){
   if (c.bm && c.bm.t && c.bm.p > c.pts && curId === c.id) showGhost(c.id, c.bm.t, 10000);
   if (!c.bm) return;
-  if (c.bm.p <= c.pts) banner("C'était le meilleur coup possible avec ton chevalet. Bravo !", 5000);
-  else banner('Meilleur coup possible : ' + c.bm.w + ' pour ' + c.bm.p + ' pts (toi : ' + c.pts + '). Il apparaît en violet sur le plateau.', 5000);
+  if (c.bm.p <= c.pts) banner(L("C'était le meilleur coup possible avec ton chevalet. Bravo !", "That was the best possible move with your rack. Well done!"), 5000);
+  else banner(L('Meilleur coup possible : ', "Best possible move: ") + c.bm.w + L(' pour ', " for ") + c.bm.p + L(' pts (toi : ', " pts (you: ") + c.pts + L('). Il apparaît en violet sur le plateau.', "). It appears in purple on the board."), 5000);
 }
 // ---------- bilan de fin de partie ----------
 function bilanOf(g){
@@ -906,20 +938,20 @@ function bilanOf(g){
 }
 function bilanRows(g, i){
   const B = bilanOf(g), o = 1 - i, ks = [i, o];
-  const bonus = b => { const x = []; if (b.full) x.push(b.full + ' fournée' + (b.full > 1 ? 's' : '')); if (b.glaze) x.push(b.glaze + ' four' + (b.glaze > 1 ? 's' : '') + ' surprise'); if (b.wod) x.push(b.wod + ' mot' + (b.wod > 1 ? 's' : '') + ' du jour'); return x.join(', ') || 'aucun' };
+  const bonus = b => { const x = []; if (b.full) x.push(b.full + L(' fournée', " full kiln") + (b.full > 1 ? 's' : '')); if (b.glaze) x.push(b.glaze + ' four' + (b.glaze > 1 ? 's' : '') + ' surprise'); if (b.wod) x.push(b.wod + L(' mot', " word") + (b.wod > 1 ? 's' : '') + L(' du jour', " of the day")); return x.join(', ') || L('aucun', "none") };
   return [
-    ['Score', ks.map(k => String(g.scores[k]))],
-    ['Mots posés', ks.map(k => String(B[k].n))],
-    ['Moyenne par coup', ks.map(k => B[k].avg + ' pts')],
-    ['Coup le plus rentable', ks.map(k => B[k].top ? B[k].top.w + ' · ' + B[k].top.p + ' pts' : '–')],
-    ['Mot le plus long', ks.map(k => B[k].long || '–')],
-    ['Bonus', ks.map(k => bonus(B[k]))],
-    ['Meilleurs coups trouvés', ks.map(k => B[k].withBm ? B[k].found + ' / ' + B[k].withBm + ' (' + B[k].eff + ' % du max)' : '–')]
+    [L('Score', "Score"), ks.map(k => String(g.scores[k]))],
+    [L('Mots posés', "Words played"), ks.map(k => String(B[k].n))],
+    [L('Moyenne par coup', "Average per move"), ks.map(k => B[k].avg + L(' pts', " pts"))],
+    [L('Coup le plus rentable', "Best-scoring move"), ks.map(k => B[k].top ? B[k].top.w + ' · ' + B[k].top.p + L(' pts', " pts") : '–')],
+    [L('Mot le plus long', "Longest word"), ks.map(k => B[k].long || '–')],
+    [L('Bonus', "Bonuses"), ks.map(k => bonus(B[k]))],
+    [L('Meilleurs coups trouvés', "Best moves found"), ks.map(k => B[k].withBm ? B[k].found + ' / ' + B[k].withBm + ' (' + B[k].eff + L(' % du max)', " % of max)") : '–')]
   ];
 }
 function bilanHTML(g, i){
   const o = 1 - i;
-  return '<table class="bilan"><thead><tr><th></th><th>Toi</th><th>' + esc(g.p[o]) + '</th></tr></thead><tbody>' + bilanRows(g, i).map(([l, v]) => '<tr><th>' + l + '</th><td>' + esc(v[0]) + '</td><td>' + esc(v[1]) + '</td></tr>').join('') + '</tbody></table><button data-a="share" class="main" style="width:100%;margin-top:10px">Partager le bilan</button>';
+  return L('<table class="bilan"><thead><tr><th></th><th>Toi</th><th>', "<table class=\"bilan\"><thead><tr><th></th><th>You</th><th>") + esc(g.p[o]) + '</th></tr></thead><tbody>' + bilanRows(g, i).map(([l, v]) => '<tr><th>' + l + '</th><td>' + esc(v[0]) + '</td><td>' + esc(v[1]) + '</td></tr>').join('') + L('</tbody></table><button data-a="share" class="main" style="width:100%;margin-top:10px">Partager le bilan</button>', "</tbody></table><button data-a=\"share\" class=\"main\" style=\"width:100%;margin-top:10px\">Share the summary</button>");
 }
 async function shareBilan(g, i){
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
@@ -928,14 +960,14 @@ async function shareBilan(g, i){
   x.fillStyle = '#b35437'; x.fillRect(0, 0, W, 14);
   const F = (w, z) => w + ' ' + z + 'px Figtree, sans-serif';
   x.fillStyle = '#b35437'; x.font = F(800, 46); x.textAlign = 'left'; x.fillText('Barbotine', 70, 100);
-  x.fillStyle = '#8a6f62'; x.font = F(500, 30); x.fillText('Bilan de partie · ' + new Date(g.updated || Date.now()).toLocaleDateString('fr-FR'), 70, 148);
+  x.fillStyle = '#8a6f62'; x.font = F(500, 30); x.fillText(L('Bilan de partie · ', "Game summary · ") + new Date(g.updated || Date.now()).toLocaleDateString(LOC), 70, 148);
   try {
     const img = new Image(); const svg = vaseSVG(sd, 260).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
     x.drawImage(img, W - 70 - 260, 40, 260, 260 * img.height / img.width || 260);
   } catch (e) {}
   x.fillStyle = '#3b2118'; x.font = F(700, 34); x.fillText(vaseName(sd), 70, 214);
-  const res = g.winner === -1 ? 'Égalité' : g.p[g.winner] + ' gagne';
+  const res = g.winner === -1 ? L('Égalité', "Draw") : g.p[g.winner] + ' gagne';
   x.font = F(800, 64); x.fillText(res, 70, 300);
   x.font = F(800, 92); x.fillText(g.scores[i] + ' – ' + g.scores[o], 70, 410);
   x.font = F(600, 30); x.fillStyle = '#8a6f62'; x.fillText(g.p[i] + '  ·  ' + g.p[o], 70, 456);
@@ -950,38 +982,38 @@ async function shareBilan(g, i){
     put(v[0], c2, c3 - c2 - 16); put(v[1], c3, W - 70 - c3);
     y += 96;
   }
-  x.fillStyle = '#b8a597'; x.font = F(500, 24); x.fillText('Un jeu de lettres à deux, façonné à l\'atelier.', 70, H - 60);
+  x.fillStyle = '#b8a597'; x.font = F(500, 24); x.fillText(L('Un jeu de lettres à deux, façonné à l\'atelier.', "A word game for two, shaped in the studio."), 70, H - 60);
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   const file = new File([blob], 'barbotine-bilan.png', { type: 'image/png' });
-  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Barbotine : bilan de partie' }); return } } catch (e) { if (e && e.name === 'AbortError') return }
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: L('Barbotine : bilan de partie', "Barbotine: game summary") }); return } } catch (e) { if (e && e.name === 'AbortError') return }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'barbotine-bilan.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 function celebrate(c){
-  const bon = (c.bon || []).map(b => b === 'glaze' ? '<div class="cele-b">✦ Four surprise : +' + GLAZE_PTS + '</div>' : b === 'wod' ? '<div class="cele-b">★ Mot du jour posé : +' + WOD_PTS + '</div>' : '').join('');
-  if (c.full) return showCele('Fournée complète !', 'Les 7 tuiles d\'un coup : le four est plein à craquer.', c.pts, 4, bon);
+  const bon = (c.bon || []).map(b => b === 'glaze' ? L('<div class="cele-b">✦ Four surprise : +', "<div class=\"cele-b\">✦ Surprise kiln: +") + GLAZE_PTS + '</div>' : b === 'wod' ? L('<div class="cele-b">★ Mot du jour posé : +', "<div class=\"cele-b\">★ Word of the day: +") + WOD_PTS + '</div>' : '').join('');
+  if (c.full) return showCele(L('Fournée complète !', "Full kiln!"), L('Les 7 tuiles d\'un coup : le four est plein à craquer.', "All 7 tiles at once: the kiln is packed full."), c.pts, 4, bon);
   let lv = 0; CELE.forEach((x, k) => { if (c.pts >= x.min) lv = k + 1 });
   if (lv) { const x = CELE[lv - 1]; return showCele(pick(x.t), pick(x.s), c.pts, lv, bon) }
-  if (bon) showCele(c.bon.includes('wod') ? 'Le mot du jour !' : 'Four surprise !', c.bon.includes('wod') ? 'Tu as posé le mot du jour.' : 'Tu as trouvé la case émaillée.', c.pts, 1, bon);
+  if (bon) showCele(c.bon.includes('wod') ? L('Le mot du jour !', "The word of the day!") : L('Four surprise !', "Surprise kiln!"), c.bon.includes('wod') ? L('Tu as posé le mot du jour.', "You played the word of the day.") : L('Tu as trouvé la case émaillée.', "You found the glazed square."), c.pts, 1, bon);
 }
 
 // --- badges ---
 const BADGES = [
-  { id: 'premier', n: 'Premier tour de main', d: 'Poser ton premier mot.', f: 0 },
-  { id: 'long7', n: 'Grand vase', d: 'Former un mot de 7 lettres ou plus.', f: 1 },
-  { id: 'long9', n: 'Amphore géante', d: 'Former un mot de 9 lettres ou plus.', f: 6 },
-  { id: 'p40', n: 'Belle cuisson', d: 'Marquer 40 points en un coup.', f: 2 },
-  { id: 'p60', n: 'Grand feu', d: 'Marquer 60 points en un coup.', f: 3 },
-  { id: 'p80', n: 'Four légendaire', d: 'Marquer 80 points en un coup.', f: 7 },
-  { id: 'full', n: 'Fournée complète', d: 'Poser tes 7 tuiles d\'un coup.', f: 4 },
-  { id: 'glaze', n: 'Chasseuse d\'émail', d: 'Couvrir une case du four surprise.', f: 5 },
-  { id: 'wod', n: 'Mot du jour', d: 'Poser le mot du jour sur le plateau.', f: 1 },
-  { id: 'contest', n: 'Avocate de l\'argile', d: 'Faire accepter un mot contesté.', f: 2 },
-  { id: 'win1', n: 'Première victoire', d: 'Gagner une partie.', f: 0 },
-  { id: 'win5', n: 'Main sûre', d: 'Gagner 5 parties.', f: 3 },
-  { id: 'win10', n: 'Maîtresse potière', d: 'Gagner 10 parties.', f: 7 },
-  { id: 'games10', n: 'Habituée de l\'atelier', d: 'Terminer 10 parties.', f: 5 },
-  { id: 'remontada', n: 'Retour de flamme', d: 'Gagner après avoir eu 30 points de retard.', f: 4 },
-  { id: 'chat20', n: 'Bavarde du tour', d: 'Envoyer 20 messages.', f: 6 }
+  { id: 'premier', n: L('Premier tour de main', "First throw"), d: L('Poser ton premier mot.', "Play your first word."), f: 0 },
+  { id: 'long7', n: L('Grand vase', "Tall vase"), d: L('Former un mot de 7 lettres ou plus.', "Make a word of 7 letters or more."), f: 1 },
+  { id: 'long9', n: L('Amphore géante', "Giant amphora"), d: L('Former un mot de 9 lettres ou plus.', "Make a word of 9 letters or more."), f: 6 },
+  { id: 'p40', n: L('Belle cuisson', "Fine firing"), d: L('Marquer 40 points en un coup.', "Score 40 points in one move."), f: 2 },
+  { id: 'p60', n: L('Grand feu', "High fire"), d: L('Marquer 60 points en un coup.', "Score 60 points in one move."), f: 3 },
+  { id: 'p80', n: L('Four légendaire', "Legendary kiln"), d: L('Marquer 80 points en un coup.', "Score 80 points in one move."), f: 7 },
+  { id: 'full', n: L('Fournée complète', "Full kiln"), d: L('Poser tes 7 tuiles d\'un coup.', "Play all 7 tiles at once."), f: 4 },
+  { id: 'glaze', n: L('Chasseuse d\'émail', "Glaze hunter"), d: L('Couvrir une case du four surprise.', "Cover a surprise-kiln square."), f: 5 },
+  { id: 'wod', n: L('Mot du jour', "Word of the day"), d: L('Poser le mot du jour sur le plateau.', "Play the word of the day on the board."), f: 1 },
+  { id: 'contest', n: L('Avocate de l\'argile', "Clay's advocate"), d: L('Faire accepter un mot contesté.', "Get a challenged word accepted."), f: 2 },
+  { id: 'win1', n: L('Première victoire', "First win"), d: L('Gagner une partie.', "Win a game."), f: 0 },
+  { id: 'win5', n: L('Main sûre', "Steady hand"), d: L('Gagner 5 parties.', "Win 5 games."), f: 3 },
+  { id: 'win10', n: L('Maîtresse potière', "Master potter"), d: L('Gagner 10 parties.', "Win 10 games."), f: 7 },
+  { id: 'games10', n: L('Habituée de l\'atelier', "Studio regular"), d: L('Terminer 10 parties.', "Finish 10 games."), f: 5 },
+  { id: 'remontada', n: L('Retour de flamme', "Comeback"), d: L('Gagner après avoir eu 30 points de retard.', "Win after trailing by 30 points."), f: 4 },
+  { id: 'chat20', n: L('Bavarde du tour', "Chatterbox"), d: L('Envoyer 20 messages.', "Send 20 messages."), f: 6 }
 ];
 let myBadges = null, badgeBusy = false;
 const badgeKey = k => 'badges/' + encodeURIComponent(k).replace(/%/g, '_');
@@ -1013,7 +1045,7 @@ async function checkBadges(){
     const first = !Object.keys(have).length && myBadges.loadedEmpty;
     myBadges = { got };
     const b = BADGES.find(x => x.id === fresh[0]);
-    setTimeout(() => showCele(fresh.length > 1 ? fresh.length + ' nouveaux badges !' : 'Nouveau badge !', fresh.length > 1 ? fresh.map(id => BADGES.find(x => x.id === id).n).join(' · ') : b.n + ' : ' + b.d, 0, 2, '<div class="cele-b">Retrouve-les sur ton étagère, à l\'accueil.</div>'), first ? 1500 : 900);
+    setTimeout(() => showCele(fresh.length > 1 ? fresh.length + L(' nouveaux badges !', " new badges!") : L('Nouveau badge !', "New badge!"), fresh.length > 1 ? fresh.map(id => BADGES.find(x => x.id === id).n).join(' · ') : b.n + ' : ' + b.d, 0, 2, L('<div class="cele-b">Retrouve-les sur ton étagère, à l\'accueil.</div>', "<div class=\"cele-b\">Find them on your shelf, on the home screen.</div>")), first ? 1500 : 900);
     render();
   } catch (e) {} finally { badgeBusy = false }
 }
@@ -1034,17 +1066,17 @@ function renderShelf(){
   const LIST = BADGES.filter(b => b.id !== 'wod' || got[b.id]); // mot du jour retiré : badge gardé seulement s'il est déjà gagné
   const n = LIST.filter(b => got[b.id]).length;
   el.hidden = !me;
-  const html = '<h2 style="font-size:18px">Étagère <span class="muted" style="font-weight:600">' + n + ' / ' + BADGES.length + '</span></h2><div class="shelf">' + LIST.map(b => {
+  const html = L('<h2 style="font-size:18px">Étagère <span class="muted" style="font-weight:600">', "<h2 style=\"font-size:18px\">Shelf <span class=\"muted\" style=\"font-weight:600\">") + n + ' / ' + BADGES.length + '</span></h2><div class="shelf">' + LIST.map(b => {
     const k = BADGES.indexOf(b), on = !!got[b.id], col = GLAZES[(k * 3) % GLAZES.length][0];
     return '<button class="bdg' + (on ? ' on' : '') + '" data-b="' + b.id + '" title="' + esc(b.n + ' : ' + b.d) + '"><svg viewBox="0 0 48 44" width="44" height="40" aria-hidden="true"><path d="' + SHAPES[b.f] + '" fill="' + (on ? col : 'none') + '" stroke="' + (on ? '#3b2118' : '#b9a48f') + '" stroke-opacity="' + (on ? '.25' : '1') + '" stroke-width="1.5" stroke-dasharray="' + (on ? '0' : '3 3') + '"/></svg><span>' + esc(on ? b.n : '?') + '</span></button>';
-  }).join('') + '</div><p class="muted" id="bdgInfo" style="margin:8px 0 0;min-height:20px">Touche une pièce pour voir comment l\'obtenir.</p>';
+  }).join('') + L('</div><p class="muted" id="bdgInfo" style="margin:8px 0 0;min-height:20px">Touche une pièce pour voir comment l\'obtenir.</p>', "</div><p class=\"muted\" id=\"bdgInfo\" style=\"margin:8px 0 0;min-height:20px\">Tap a piece to see how to earn it.</p>");
   if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html }
 }
 function renderGallery(){
   const el = $('gallery'); if (!el) return;
   const items = [...hist.entries()].filter(([, h]) => h.pk.includes(meK)).sort((a, b) => b[1].ended - a[1].ended).slice(0, 12);
   el.hidden = !items.length; if (!items.length) return;
-  const html = '<h2 style="font-size:18px">Galerie des pièces</h2><div class="gal">' + items.map(([id, h]) => { const i = h.pk.indexOf(meK), o = 1 - i, sd = h.seed || id; return '<div class="gv">' + vaseSVG(sd, 72) + '<b>' + esc(vaseName(sd)) + '</b><span>' + (h.winner === i ? 'Gagnée' : h.winner === -1 ? 'Égalité' : 'Perdue') + ' · ' + h.scores[i] + '–' + h.scores[o] + '<br>contre ' + esc(h.p[o]) + '</span></div>' }).join('') + '</div>';
+  const html = L('<h2 style="font-size:18px">Galerie des pièces</h2><div class="gal">', "<h2 style=\"font-size:18px\">Gallery</h2><div class=\"gal\">") + items.map(([id, h]) => { const i = h.pk.indexOf(meK), o = 1 - i, sd = h.seed || id; return '<div class="gv">' + vaseSVG(sd, 72) + '<b>' + esc(vaseName(sd)) + '</b><span>' + (h.winner === i ? L('Gagnée', "Won") : h.winner === -1 ? L('Égalité', "Draw") : L('Perdue', "Lost")) + ' · ' + h.scores[i] + '–' + h.scores[o] + L('<br>contre ', "<br>vs ") + esc(h.p[o]) + '</span></div>' }).join('') + '</div>';
   if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html }
 }
 function remontadaOf(g){
@@ -1057,7 +1089,7 @@ async function sendReact(em){
   const g = games.get(curId); if (!g || !db) return;
   const lg0 = (g.log || [])[(g.log || []).length - 1]; if (!lg0) return;
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), m = { g: curId, pk: g.pk, by: meK, n: me, t: Date.now(), txt: em, react: lg0.t };
-  try { await db.doc('msgs/' + id).set(m); notifyPlayer(g.pk[1 - idx(g)], { title: me, body: me + ' a réagi ' + em + ' à ton coup', url: './#p-' + curId, tag: 'chat-' + curId }) } catch (e) {}
+  try { await db.doc('msgs/' + id).set(m); notifyPlayer(g.pk[1 - idx(g)], { title: me, body: me + L(' a réagi ', " reacted ") + em + L(' à ton coup', " to your move"), url: './#p-' + curId, tag: 'chat-' + curId }) } catch (e) {}
 }
 
 // ---------- notifications push (appli fermée) ----------
@@ -1094,14 +1126,14 @@ async function notifyPlayer(k, msg){
 }
 function pushAfterSave(before, out, id){
   const i = idx(out), o = 1 - i, name = me;
-  if (out.status === 'over' && before.status !== 'over') return notifyPlayer(out.pk[o], { body: 'Partie terminée contre ' + name + ' : ' + out.scores[o] + ' – ' + out.scores[i], url: './#p-' + id, tag: 'turn-' + id });
+  if (out.status === 'over' && before.status !== 'over') return notifyPlayer(out.pk[o], { body: L('Partie terminée contre ', "Game over against ") + name + ' : ' + out.scores[o] + ' – ' + out.scores[i], url: './#p-' + id, tag: 'turn-' + id });
   if (out.status !== 'active') return;
-  if (out.pending && !before.pending && out.pending.by === i) return notifyPlayer(out.pk[o], { body: name + ' conteste un mot : à toi de juger', url: './#p-' + id, tag: 'turn-' + id });
-  if (!out.pending && out.turn === o && (before.turn !== o || before.pending)) return notifyPlayer(out.pk[o], { body: "C'est ton tour contre " + name, url: './#p-' + id, tag: 'turn-' + id });
+  if (out.pending && !before.pending && out.pending.by === i) return notifyPlayer(out.pk[o], { body: name + L(' conteste un mot : à toi de juger', " challenges a word: your call"), url: './#p-' + id, tag: 'turn-' + id });
+  if (!out.pending && out.turn === o && (before.turn !== o || before.pending)) return notifyPlayer(out.pk[o], { body: L("C'est ton tour contre ", "Your turn against ") + name, url: './#p-' + id, tag: 'turn-' + id });
 }
 function badge(){
   const n = [...games.values()].filter(g => { const s = state(g); return s === 'mine' || s === 'judge' }).length;
-  document.title = n ? '(' + n + ') Barbotine' : 'Barbotine';
+  document.title = n ? '(' + n + L(') Barbotine', ") Barbotine") : 'Barbotine';
   favDot(n > 0);
   if ('setAppBadge' in navigator) { try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}) } catch (e) {} }
   const b = $('badgeOn');
@@ -1116,30 +1148,31 @@ function favDot(on){
   if (favBase) draw(favBase); else { const i = new Image(); i.onload = () => { favBase = i; if (favOn) draw(i) }; i.src = 'icons/favicon-32.png' }
 }
 function renderHome(){
+  useLang(LANG);
   const all = [...games.entries()].sort((a, b) => b[1].updated - a[1].updated);
   const grp = { mine: [], wait: [], over: [] };
   for (const e of all) { const s = state(e[1]); grp[s === 'judge' || s === 'mine' ? 'mine' : s === 'over' ? 'over' : 'wait'].push(e) }
   $('nMine').textContent = grp.mine.length;
-  $('heroTxt').textContent = grp.mine.length ? (grp.mine.length > 1 ? grp.mine.length + " parties t'attendent" : "1 partie t'attend") : (all.length ? "Aucune partie ne t'attend pour l'instant" : '');
+  $('heroTxt').textContent = grp.mine.length ? (grp.mine.length > 1 ? grp.mine.length + L(" parties t'attendent", " games are waiting for you") : L("1 partie t'attend", "1 game is waiting for you")) : (all.length ? L("Aucune partie ne t'attend pour l'instant", "No game is waiting for you right now") : '');
   const row = ([id, g]) => {
     const i = idx(g), o = 1 - i, s = state(g);
-    const st = { mine: "À toi de jouer", judge: g.p[o] + ' conteste un mot : à toi de juger', wait: 'Au tour de ' + g.p[o], waitjudge: g.p[o] + ' juge ton mot contesté',
-      over: g.winner === -1 ? 'Égalité' : (g.winner === i ? 'Gagnée' : 'Perdue') }[s];
+    const st = { mine: L("À toi de jouer", "Your turn"), judge: g.p[o] + L(' conteste un mot : à toi de juger', " challenges a word: your call"), wait: L('Au tour de ', "Waiting for ") + g.p[o], waitjudge: g.p[o] + L(' juge ton mot contesté', " is judging your challenged word"),
+      over: g.winner === -1 ? L('Égalité', "Draw") : (g.winner === i ? L('Gagnée', "Won") : L('Perdue', "Lost")) }[s];
     const nu = unread(id);
-    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="av" style="background:' + avc(g.p[o]) + '">' + esc((g.p[o] || '?').charAt(0).toUpperCase()) + '</span><span class="opp">' + esc(g.p[o]) + (nu ? '<span class="dot chatdot" aria-label="' + nu + ' message(s) non lu(s)">' + nu + '</span>' : '') + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
+    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="av" style="background:' + avc(g.p[o]) + '">' + esc((g.p[o] || '?').charAt(0).toUpperCase()) + '</span><span class="opp">' + esc(g.p[o]) + (nu ? '<span class="dot chatdot" aria-label="' + nu + L(' message(s) non lu(s)">', " unread message(s)\">") + nu + '</span>' : '') + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
   };
   const sec = (t, a, m) => a.length ? '<div class="sect' + (m ? ' mine' : '') + '">' + t.toUpperCase() + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
-  setHTML($('lists'), (all.length ? '' : '<div class="sect">' + (loaded || !db ? 'Aucune partie pour l\'instant. Lance-en une !' : 'Chargement des parties…') + '</div>') +
-    sec("À toi de jouer", grp.mine, 1));
-  setHTML($('lists2'), sec('En attente', grp.wait));
-  setHTML($('lists3'), sec('Terminées', grp.over.slice(0, 20)));
+  setHTML($('lists'), (all.length ? '' : '<div class="sect">' + (loaded || !db ? L('Aucune partie pour l\'instant. Lance-en une !', "No games yet. Start one!") : L('Chargement des parties…', "Loading games…")) + '</div>') +
+    sec(L("À toi de jouer", "Your turn"), grp.mine, 1));
+  setHTML($('lists2'), sec(L('En attente', "Waiting"), grp.wait));
+  setHTML($('lists3'), sec(L('Terminées', "Finished"), grp.over.slice(0, 20)));
   renderDefi(); renderStats(); renderShelf(); renderGallery();
 }
 function parisDay(){ return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) }
 function renderWod(){
   const el = $('wod'); if (!dict) { el.hidden = true; return }
   const w = wodToday(), pts = [...w].reduce((t, c) => t + VAL[c], 0);
-  const html = '<h2 style="font-size:18px;margin:0">Mot du jour</h2><div class="tiles">' + [...w].map(c => '<span>' + c + '<sub>' + VAL[c] + '</sub></span>').join('') + '</div><p class="muted" style="margin:0">' + pts + ' points sans bonus · <b>+' + WOD_PTS + ' si tu le poses</b> · <a href="' + wikt(w) + '" target="_blank" rel="noopener">Voir la définition</a></p>';
+  const html = L('<h2 style="font-size:18px;margin:0">Mot du jour</h2><div class="tiles">', "<h2 style=\"font-size:18px;margin:0\">Word of the day</h2><div class=\"tiles\">") + [...w].map(c => '<span>' + c + '<sub>' + VAL[c] + '</sub></span>').join('') + '</div><p class="muted" style="margin:0">' + pts + L(' points sans bonus · <b>+', " points without bonus · <b>+") + WOD_PTS + L(' si tu le poses</b> · <a href="', " if you play it</b> · <a href=\"") + wikt(w) + L('" target="_blank" rel="noopener">Voir la définition</a></p>', "\" target=\"_blank\" rel=\"noopener\">See the definition</a></p>");
   setHTML(el, html); el.hidden = false;
 }
 // ---------- défi du jour : même tirage de 7 lettres pour tout le monde, le mot qui rapporte le plus gagne ----------
@@ -1158,7 +1191,7 @@ const setDefiOrder = (D, a) => store.set('barbotine.defiOrd.' + D.day, a.join(''
 function defiOf(day){
   if (defiCache && defiCache.day === day) return defiCache;
   if (!dict) return null;
-  const D = Object.entries(DIST15).filter(([c]) => c !== '?'), pool = []; for (const [c, n] of D) for (let k = 0; k < n; k++) pool.push(c);
+  const D = Object.entries(LANG === 'en' ? DIST_EN : DIST15).filter(([c]) => c !== '?'), pool = []; for (const [c, n] of D) for (let k = 0; k < n; k++) pool.push(c);
   for (let tr = 0; tr < 40; tr++) {
     const r = rng('defi|' + day + '|' + tr), bag = pool.slice(), out = [];
     for (let k = 0; k < 7; k++) out.push(bag.splice(Math.floor(r() * bag.length) % bag.length, 1)[0]);
@@ -1169,34 +1202,35 @@ function defiOf(day){
   }
   return null;
 }
-function prevDay(day){ const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10) }
+const defiDayKey = () => parisDay() + (LANG === 'en' ? '-en' : '');
+function prevDay(day){ const d = new Date(day.slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10) + day.slice(10) }
 function listenDefi(){
-  const day = parisDay(); if (!db || !me || (day === defiDay && unsubD)) return;
+  const day = defiDayKey(); if (!db || !me || (day === defiDay && unsubD)) return;
   defiDay = day; if (unsubD) unsubD();
   unsubD = db.collection('defi').where('day', '==', day).onSnapshot(sn => { defiRows = sn.docs.map(d => d.data()); render() }, () => {});
   db.collection('defi').where('day', '==', prevDay(day)).get().then(sn => { defiPrev = sn.docs.map(d => d.data()); render() }).catch(() => {});
 }
 function renderDefi(){
   const el = $('defi'); listenDefi();
-  const day = parisDay(), D = defiOf(day); if (!D) { el.hidden = true; return }
+  const day = defiDayKey(), D = defiOf(day); if (!D) { el.hidden = true; return }
   const mine = defiRows.find(r => r.k === meK), used = {};
   const tiles = defiOrder(D).map((c, k) => { const n = [...defiInput].filter(x => x === c).length; used[c] = (used[c] || 0) + 1; const off = used[c] <= n; return '<button type="button" class="dt' + (off ? ' off' : '') + '" data-l="' + c + '" data-k="' + k + '">' + c + '<sub>' + VAL[c] + '</sub></button>' }).join('');
   const rows = defiRows.slice().sort((a, b) => b.p - a.p || a.t - b.t);
-  const lead = rows.length ? '<ol class="dlist">' + rows.map((r, k) => '<li' + (r.k === meK ? ' class="me"' : '') + '><span>' + (k === 0 ? '🏆 ' : '') + esc(r.k === meK ? 'Toi' : r.n) + '</span><span>' + (mine ? wlink(r.w) + ' · ' : '') + '<b>' + r.p + ' pts</b></span></li>').join('') + '</ol>' : '<p class="muted" style="margin:6px 0 0">Personne n\'a encore joué aujourd\'hui.</p>';
+  const lead = rows.length ? '<ol class="dlist">' + rows.map((r, k) => '<li' + (r.k === meK ? ' class="me"' : '') + '><span>' + (k === 0 ? '🏆 ' : '') + esc(r.k === meK ? L('Toi', "You") : r.n) + '</span><span>' + (mine ? wlink(r.w) + ' · ' : '') + '<b>' + r.p + L(' pts</b></span></li>', " pts</b></span></li>")).join('') + '</ol>' : L('<p class="muted" style="margin:6px 0 0">Personne n\'a encore joué aujourd\'hui.</p>', "<p class=\"muted\" style=\"margin:6px 0 0\">Nobody has played today yet.</p>");
   const pr = defiPrev.slice().sort((a, b) => b.p - a.p || a.t - b.t)[0];
-  const prevT = pr ? '<p class="muted" style="margin:10px 0 0;font-size:13px">Hier : ' + esc(pr.k === meK ? 'tu as gagné' : pr.n + ' a gagné') + ' avec ' + wlink(pr.w) + ' (' + pr.p + ' pts).</p>' : '';
-  const html = '<h2 style="font-size:18px;margin:0">Défi du jour</h2><p class="muted" style="margin:2px 0 8px;font-size:13.5px">Le même tirage pour tout le monde. Trouve le mot qui rapporte le plus (+' + DEFI_FULL + ' si tu utilises les 7 lettres). ' + (mine ? 'Tu as joué ton mot du jour : rendez-vous demain pour un nouveau tirage.' : 'Fais glisser les tuiles pour chercher des combinaisons, touche-les pour écrire ton mot. <b>Un seul essai par jour.</b>') + '</p>' +
+  const prevT = pr ? L('<p class="muted" style="margin:10px 0 0;font-size:13px">Hier : ', "<p class=\"muted\" style=\"margin:10px 0 0;font-size:13px\">Yesterday: ") + esc(pr.k === meK ? L('tu as gagné', "you won") : pr.n + L(' a gagné', " won")) + L(' avec ', " with ") + wlink(pr.w) + ' (' + pr.p + L(' pts).</p>', " pts).</p>") : '';
+  const html = L('<h2 style="font-size:18px;margin:0">Défi du jour</h2><p class="muted" style="margin:2px 0 8px;font-size:13.5px">Le même tirage pour tout le monde. Trouve le mot qui rapporte le plus (+', "<h2 style=\"font-size:18px;margin:0\">Daily challenge</h2><p class=\"muted\" style=\"margin:2px 0 8px;font-size:13.5px\">The same draw for everyone. Find the highest-scoring word (+") + DEFI_FULL + L(' si tu utilises les 7 lettres). ', " if you use all 7 letters). ") + (mine ? L('Tu as joué ton mot du jour : rendez-vous demain pour un nouveau tirage.', "You've played today's word: see you tomorrow for a new draw.") : L('Fais glisser les tuiles pour chercher des combinaisons, touche-les pour écrire ton mot. <b>Un seul essai par jour.</b>', "Drag the tiles to try combinations, tap them to spell your word. <b>One try per day.</b>")) + '</p>' +
     '<div class="dtiles">' + tiles + '</div>' + (mine ? '' :
-    '<form id="defiForm" class="row" style="margin-top:8px"><input id="defiIn" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Ton mot" value="' + esc(defiInput) + '" style="flex:1 1 120px;text-transform:uppercase"><button class="main">Valider</button></form><div class="dsec"><button type="button" data-d="mix">Mélanger</button><button type="button" data-d="clear">Effacer le mot</button></div>') +
+    L('<form id="defiForm" class="row" style="margin-top:8px"><input id="defiIn" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Ton mot" value="', "<form id=\"defiForm\" class=\"row\" style=\"margin-top:8px\"><input id=\"defiIn\" maxlength=\"7\" autocomplete=\"off\" autocapitalize=\"characters\" placeholder=\"Your word\" value=\"") + esc(defiInput) + L('" style="flex:1 1 120px;text-transform:uppercase"><button class="main">Valider</button></form><div class="dsec"><button type="button" data-d="mix">Mélanger</button><button type="button" data-d="clear">Effacer le mot</button></div>', "\" style=\"flex:1 1 120px;text-transform:uppercase\"><button class=\"main\">Submit</button></form><div class=\"dsec\"><button type=\"button\" data-d=\"mix\">Shuffle</button><button type=\"button\" data-d=\"clear\">Clear word</button></div>")) +
     '<p id="defiMsg" class="muted" style="margin:6px 0 0;min-height:1.2em"></p>' +
-    (mine ? '<p style="margin:4px 0 8px">Ton mot : <b>' + wlink(mine.w) + '</b>, ' + mine.p + ' pts. Meilleur mot possible : ' + wlink(D.best.w) + ' (' + D.best.p + ' pts).</p>' : '<p class="muted" style="margin:4px 0 8px;font-size:13px">Les mots des autres s\'affichent une fois que tu as joué.</p>') + lead + prevT;
+    (mine ? L('<p style="margin:4px 0 8px">Ton mot : <b>', "<p style=\"margin:4px 0 8px\">Your word: <b>") + wlink(mine.w) + '</b>, ' + mine.p + L(' pts. Meilleur mot possible : ', " pts. Best possible word: ") + wlink(D.best.w) + ' (' + D.best.p + L(' pts).</p>', " pts).</p>") : L('<p class="muted" style="margin:4px 0 8px;font-size:13px">Les mots des autres s\'affichent une fois que tu as joué.</p>', "<p class=\"muted\" style=\"margin:4px 0 8px;font-size:13px\">Other players' words show once you've played.</p>")) + lead + prevT;
   if (el.__h !== html) { const msg = $('defiMsg') ? $('defiMsg').textContent : '', focus = document.activeElement && document.activeElement.id === 'defiIn'; el.innerHTML = html; el.__h = html; $('defiMsg').textContent = msg; if (focus) { const inp = $('defiIn'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length) } }
   el.hidden = false;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('#defi .dt'), c = e.target.closest('#defi [data-d="clear"]'), mx = e.target.closest('#defi [data-d="mix"]');
   if (c) { defiInput = ''; render(); return }
-  if (mx) { const D = defiOf(parisDay()); if (D) { setDefiOrder(D, shuffle(defiOrder(D))); render() } return }
+  if (mx) { const D = defiOf(defiDayKey()); if (D) { setDefiOrder(D, shuffle(defiOrder(D))); render() } return }
   if (t && Date.now() - dDragEnd < 350) return;
   if (!t || t.classList.contains('off') || defiInput.length >= 7 || !$('defiIn')) return;
   defiInput += t.dataset.l; toc(); render();
@@ -1223,28 +1257,28 @@ const endDDrag = e => {
   if (!d0.on) return;
   dDragEnd = Date.now();
   document.querySelectorAll('#defi .dt').forEach(b => { b.style.transform = ''; b.classList.remove('drag') });
-  const D = defiOf(parisDay()); if (!D || d0.to == null || d0.to === d0.k) return;
+  const D = defiOf(defiDayKey()); if (!D || d0.to == null || d0.to === d0.k) return;
   const a = defiOrder(D), [c] = a.splice(d0.k, 1); a.splice(d0.to, 0, c); setDefiOrder(D, a); toc(); render();
 };
 document.addEventListener('pointerup', endDDrag); document.addEventListener('pointercancel', endDDrag);
-document.addEventListener('input', e => { if (e.target.id !== 'defiIn') return; const D = defiOf(parisDay()); let v = e.target.value.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, ''); while (D && v && !fits(v, D.letters.join(''))) v = v.slice(0, -1); defiInput = v; if (e.target.value !== v) e.target.value = v; render() });
+document.addEventListener('input', e => { if (e.target.id !== 'defiIn') return; const D = defiOf(defiDayKey()); let v = e.target.value.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, ''); while (D && v && !fits(v, D.letters.join(''))) v = v.slice(0, -1); defiInput = v; if (e.target.value !== v) e.target.value = v; render() });
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'defiForm') return; e.preventDefault();
-  const day = parisDay(), D = defiOf(day), m = $('defiMsg'), w = defiInput;
+  const day = defiDayKey(), D = defiOf(day), m = $('defiMsg'), w = defiInput;
   if (!D || !db) return;
-  if (w.length < 2) { m.textContent = 'Un mot fait au moins 2 lettres.'; return }
-  if (!fits(w, D.letters.join(''))) { m.textContent = 'Utilise seulement les lettres du tirage.'; return }
-  if (!dict.has(w.toLowerCase())) { m.textContent = w + " n'est pas dans le dictionnaire."; return }
+  if (w.length < 2) { m.textContent = L('Un mot fait au moins 2 lettres.', "A word has at least 2 letters."); return }
+  if (!fits(w, D.letters.join(''))) { m.textContent = L('Utilise seulement les lettres du tirage.', "Use only the letters in the draw."); return }
+  if (!dict.has(w.toLowerCase())) { m.textContent = w + L(" n'est pas dans le dictionnaire.", " isn't in the dictionary."); return }
   const p = defiPts(w), mine = defiRows.find(r => r.k === meK);
-  if (mine) { m.textContent = 'Tu as déjà joué le défi aujourd\'hui.'; return }
-  confirmBox('Valider ' + w + ' pour ' + p + ' pts ?', 'Tu n\'as qu\'un essai par jour : ce mot sera ton mot du défi aujourd\'hui.', async () => {
+  if (mine) { m.textContent = L('Tu as déjà joué le défi aujourd\'hui.', "You've already played today's challenge."); return }
+  confirmBox(L('Valider ', "Submit ") + w + L(' pour ', " for ") + p + L(' pts ?', " pts?"), L('Tu n\'as qu\'un essai par jour : ce mot sera ton mot du défi aujourd\'hui.', "You only get one try per day: this will be your challenge word today."), async () => {
   try {
     const ex = await db.doc(defiKey(day, meK)).get(); if (ex.exists) { defiRows = [...defiRows.filter(r => r.k !== meK), ex.data()]; render(); return }
     const row = { day, k: meK, n: me, w, p, t: Date.now() };
     await db.doc(defiKey(day, meK)).set(row);
     defiRows = [...defiRows.filter(r => r.k !== meK), row]; defiInput = ''; render();
-    $('defiMsg').textContent = w + ' : ' + p + ' pts' + (p >= D.best.p ? ". C'est le meilleur mot possible, bravo !" : ' enregistrés.'); kilnSnd();
-  } catch (err) { $('defiMsg').textContent = err && err.code === 'permission-denied' ? 'La base de données refuse le défi : les règles Firebase doivent être mises à jour.' : "Le mot n'a pas pu être enregistré. Vérifie ta connexion." }
+    $('defiMsg').textContent = w + ' : ' + p + L(' pts', " pts") + (p >= D.best.p ? L(". C'est le meilleur mot possible, bravo !", ". That's the best possible word, well done!") : L(' enregistrés.', " saved.")); kilnSnd();
+  } catch (err) { $('defiMsg').textContent = err && err.code === 'permission-denied' ? L('La base de données refuse le défi : les règles Firebase doivent être mises à jour.', "The database refuses the challenge: the Firebase rules need updating.") : L("Le mot n'a pas pu être enregistré. Vérifie ta connexion.", "The word couldn't be saved. Check your connection.") }
   });
 });
 function renderStats(){
@@ -1260,10 +1294,10 @@ function renderStats(){
   }
   if (!by.size) { el.hidden = true; return }
   el.hidden = false;
-  el.innerHTML = '<h2 style="font-size:18px">Statistiques</h2>' + [...by.values()].map(r => '<div class="pair"><div class="muted">' + esc(r.name) + ' · ' + r.n + ' partie' + (r.n > 1 ? 's' : '') + ' terminée' + (r.n > 1 ? 's' : '') + '</div>' +
-    '<div class="rec"><span>' + r.w + '</span> – ' + r.l + (r.d ? ' <small class="muted">(' + r.d + ' égalité' + (r.d > 1 ? 's' : '') + ')</small>' : '') + '</div>' +
-    '<div class="muted">Record de points : toi ' + r.top[0] + ', ' + esc(r.name) + ' ' + r.top[1] + '</div>' +
-    (r.best ? '<div class="muted">Meilleur coup : ' + (r.best.me ? 'toi' : esc(r.name)) + ', ' + wlink(r.best.w) + ', ' + r.best.p + ' pts</div>' : '') + '</div>').join('');
+  el.innerHTML = L('<h2 style="font-size:18px">Statistiques</h2>', "<h2 style=\"font-size:18px\">Statistics</h2>") + [...by.values()].map(r => '<div class="pair"><div class="muted">' + esc(r.name) + ' · ' + r.n + L(' partie', " game") + (r.n > 1 ? 's' : '') + L(' terminée', " finished") + (r.n > 1 ? 's' : '') + '</div>' +
+    '<div class="rec"><span>' + r.w + '</span> – ' + r.l + (r.d ? ' <small class="muted">(' + r.d + L(' égalité', " draw") + (r.d > 1 ? 's' : '') + ')</small>' : '') + '</div>' +
+    L('<div class="muted">Record de points : toi ', "<div class=\"muted\">Best score: you ") + r.top[0] + ', ' + esc(r.name) + ' ' + r.top[1] + '</div>' +
+    (r.best ? L('<div class="muted">Meilleur coup : ', "<div class=\"muted\">Best move: ") + (r.best.me ? L('toi', "you") : esc(r.name)) + ', ' + wlink(r.best.w) + ', ' + r.best.p + L(' pts</div>', " pts</div>") : '') + '</div>').join('');
 }
 function syncRack(g){
   const r = g.racks[idx(g)] || '';
@@ -1302,7 +1336,7 @@ async function pullPrep(id){
     if (!pl) return;
     placed = pl; plSaved = { t: d.t, k: plSig(pl) }; plCount = pl.length;
     store.set('barbotine.pl.' + id, JSON.stringify({ t: d.t, pl: d.pl })); render();
-    if (pl.length) banner('Coup préparé retrouvé depuis ton autre appareil.');
+    if (pl.length) banner(L('Coup préparé retrouvé depuis ton autre appareil.', "Prepared move restored from your other device."));
   } catch (e) {}
 }
 function renderGame(g){
@@ -1318,12 +1352,12 @@ function renderGame(g){
   }
   if (s === 'over') placed = [];
   const taken = placed.filter(t => g.board[t.i] !== '.');
-  if (taken.length) { placed = placed.filter(t => g.board[t.i] === '.'); banner(g.p[o] + ' a joué sur ' + (taken.length > 1 ? 'des cases que tu préparais : tes tuiles sont revenues' : 'une case que tu préparais : ta tuile est revenue') + ' sur le chevalet.') }
+  if (taken.length) { placed = placed.filter(t => g.board[t.i] === '.'); banner(g.p[o] + L(' a joué sur ', " played on ") + (taken.length > 1 ? L('des cases que tu préparais : tes tuiles sont revenues', "squares you were preparing: your tiles went back") : L('une case que tu préparais : ta tuile est revenue', "a square you were preparing: your tile went back")) + L(' sur le chevalet.', " to your rack.")) }
   if (plCount >= 0 && placed.length > plCount) toc();
   plCount = placed.length;
   if (plSig(placed) !== plSaved.k) { plSaved = { t: Date.now(), k: plSig(placed) }; store.set(plK, JSON.stringify({ t: plSaved.t, pl: placed.map(t => ({ i: t.i, ch: t.ch, j: t.j })) })); if (s !== 'over') pushPrep(curId) }
-  setHTML($('players'), [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '"><span class="av" style="background:' + avc(g.p[k]) + '">' + esc((g.p[k] || '?').charAt(0).toUpperCase()) + '</span><div><div class="n">' + (k === i ? 'Toi' : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join(''));
-  const tt = s === 'mine' ? 'À toi de jouer' : s === 'wait' ? 'Au tour de ' + g.p[o] : s === 'judge' ? 'À toi de décider' : s === 'waitjudge' ? 'Décision de ' + g.p[o] : 'Partie terminée';
+  setHTML($('players'), [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '"><span class="av" style="background:' + avc(g.p[k]) + '">' + esc((g.p[k] || '?').charAt(0).toUpperCase()) + '</span><div><div class="n">' + (k === i ? L('Toi', "You") : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join(''));
+  const tt = s === 'mine' ? L('À toi de jouer', "Your turn") : s === 'wait' ? L('Au tour de ', "Waiting for ") + g.p[o] : s === 'judge' ? L('À toi de décider', "Your decision") : s === 'waitjudge' ? L('Décision de ', "Waiting for decision: ") + g.p[o] : L('Partie terminée', "Game over");
   $('gTitle').textContent = tt; $('gTitle').className = s === 'mine' || s === 'judge' ? 'mine' : '';
   const dk = document.querySelector('.dock'); if (dk) { dk.classList.toggle('mine', s === 'mine'); dk.classList.toggle('wait', s !== 'mine') }
   const pend = g.pending, pmap = new Map((pend ? pend.tiles : []).map(t => [t.i, t]));
@@ -1336,7 +1370,7 @@ function renderGame(g){
   if (lg0 && lg0.by !== i && lg0.k === 'play' && store.get(seenK) !== String(lg0.t)) { store.set(seenK, String(lg0.t)); flashUntil = Date.now() + 2300 }
   const flash = Date.now() < flashUntil;
   if (flash) { clearTimeout(flashT); flashT = setTimeout(render, flashUntil - Date.now() + 50) }
-  setHTML($('lastMv'), lg0 ? '<span>' + (lg0.by === i ? 'Tu as joué' : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + ' pts</b>' : '') + '</span>' + (lg0.k === 'play' && last.size ? '<button id="replay">Revoir</button>' : '') + (lg0.k === 'play' && lg0.by !== i ? '<span class="reacts">' + REACTS.map(em => '<button class="rc' + (msgs.some(m => m.g === curId && m.by === meK && m.react === lg0.t && m.txt === em) ? ' on' : '') + '" data-em="' + em + '" aria-label="Réagir ' + em + '">' + em + '</button>').join('') + '</span>' : '') + (lg0.k === 'play' && lg0.by === i ? msgs.filter(m => m.g === curId && m.react === lg0.t && m.by !== meK).map(m => '<span class="gotreact">' + esc(m.n) + ' a réagi ' + esc(m.txt) + '</span>').join('') : '') : '');
+  setHTML($('lastMv'), lg0 ? '<span>' + (lg0.by === i ? L('Tu as joué', "You played") : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + L(' pts</b>', " pts</b>") : '') + '</span>' + (lg0.k === 'play' && last.size ? L('<button id="replay">Revoir</button>', "<button id=\"replay\">Replay</button>") : '') + (lg0.k === 'play' && lg0.by !== i ? '<span class="reacts">' + REACTS.map(em => '<button class="rc' + (msgs.some(m => m.g === curId && m.by === meK && m.react === lg0.t && m.txt === em) ? ' on' : '') + '" data-em="' + em + L('" aria-label="Réagir ', "\" aria-label=\"React ") + em + '">' + em + '</button>').join('') + '</span>' : '') + (lg0.k === 'play' && lg0.by === i ? msgs.filter(m => m.g === curId && m.react === lg0.t && m.by !== meK).map(m => '<span class="gotreact">' + esc(m.n) + L(' a réagi ', " reacted ") + esc(m.txt) + '</span>').join('') : '') : '');
   const endK = placed.length ? Math.max(...placed.map(t => t.i)) : -1;
   let h = '';
   for (let k = 0; k < N * N; k++) {
@@ -1352,68 +1386,68 @@ function renderGame(g){
     else if (bo) inner = BLAB[bo];
     if (k === endK && a && a.ws) inner += '<span class="pts' + (a.ok ? '' : ' no') + '">' + (a.ok ? '' : '? ') + a.pts + '</span>';
     if (k === g.glaze && g.status === 'active' && b === '.' && !pl.has(k)) inner += '<span class="glz" aria-hidden="true">✦</span>';
-    h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (k === g.glaze && g.status === 'active' && b === '.' ? ' glazed' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? ', centre' : '') + '">' + inner + '</button>';
+    h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (k === g.glaze && g.status === 'active' && b === '.' ? ' glazed' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? L(', centre', ", centre") : '') + '">' + inner + '</button>';
   }
   const bd = $('board'); setHTML(bd, h); bd.style.setProperty('--n', N); bd.style.setProperty('--k', 13 / N);
   if (rk.length) store.set('barbotine.rk.' + curId, rk.join(''));
   const used = new Set(placed.map(t => t.r));
-  $('rack').innerHTML = rk.map((c, r) => '<button class="rt' + (used.has(r) ? ' used' : '') + (sel === r ? ' sel' : '') + (xsel.has(r) ? ' x' : '') + '" data-r="' + r + '" aria-label="Tuile ' + (c === '?' ? 'blanche' : c) + '">' + (c === '?' ? '' : c + '<sub>' + VAL[c] + '</sub>') + '</button>').join('');
+  $('rack').innerHTML = rk.map((c, r) => '<button class="rt' + (used.has(r) ? ' used' : '') + (sel === r ? ' sel' : '') + (xsel.has(r) ? ' x' : '') + '" data-r="' + r + L('" aria-label="Tuile ', "\" aria-label=\"Tile ") + (c === '?' ? 'blanche' : c) + '">' + (c === '?' ? '' : c + '<sub>' + VAL[c] + '</sub>') + '</button>').join('');
   // actions
   let acts = '';
   if (s === 'mine') {
-    if (xmode) acts = '<button data-a="xcancel">Annuler</button><button class="main" data-a="xgo"' + (xsel.size ? '' : ' disabled') + '>Échanger ' + (xsel.size || '') + '</button>';
+    if (xmode) acts = L('<button data-a="xcancel">Annuler</button><button class="main" data-a="xgo"', "<button data-a=\"xcancel\">Cancel</button><button class=\"main\" data-a=\"xgo\"") + (xsel.size ? '' : ' disabled') + L('>Échanger ', ">Swap ") + (xsel.size || '') + '</button>';
     else if (placed.length) {
-      acts = '<button data-a="recall">Reprendre</button>';
-      if (a && a.ok) acts += '<button class="main" data-a="play">Valider · ' + a.pts + ' pts</button>';
-      else if (a && a.bad && a.bad.length) acts += '<button class="main" data-a="contest">Contester</button>';
-    } else acts = '<button data-a="shuffle">Mélanger</button><button data-a="xmode"' + (g.bag.length >= 7 ? '' : ' disabled') + '>Échanger</button><button data-a="pass">Passer</button>';
-  } else if (s === 'over') acts = '<button class="main" data-a="rematch">Revanche</button>';
-  else if (s === 'wait' && placed.length) acts = '<button data-a="recall">Reprendre</button><button class="main" disabled>Valider à ton tour</button>';
-  else acts = '<button data-a="shuffle">Mélanger</button>';
+      acts = L('<button data-a="recall">Reprendre</button>', "<button data-a=\"recall\">Take back</button>");
+      if (a && a.ok) acts += L('<button class="main" data-a="play">Valider · ', "<button class=\"main\" data-a=\"play\">Play · ") + a.pts + L(' pts</button>', " pts</button>");
+      else if (a && a.bad && a.bad.length) acts += L('<button class="main" data-a="contest">Contester</button>', "<button class=\"main\" data-a=\"contest\">Challenge</button>");
+    } else acts = L('<button data-a="shuffle">Mélanger</button><button data-a="xmode"', "<button data-a=\"shuffle\">Shuffle</button><button data-a=\"xmode\"") + (g.bag.length >= 7 ? '' : ' disabled') + L('>Échanger</button><button data-a="pass">Passer</button>', ">Swap</button><button data-a=\"pass\">Pass</button>");
+  } else if (s === 'over') acts = L('<button class="main" data-a="rematch">Revanche</button>', "<button class=\"main\" data-a=\"rematch\">Rematch</button>");
+  else if (s === 'wait' && placed.length) acts = L('<button data-a="recall">Reprendre</button><button class="main" disabled>Valider à ton tour</button>', "<button data-a=\"recall\">Take back</button><button class=\"main\" disabled>Play on your turn</button>");
+  else acts = L('<button data-a="shuffle">Mélanger</button>', "<button data-a=\"shuffle\">Shuffle</button>");
   setHTML($('acts'), acts);
   // message
   if (busy) {}
   else if (s === 'mine') {
-    if (!dict) say('Chargement du dictionnaire…');
-    else if (xmode) say('Touche les tuiles à remettre dans le sac.');
-    else if (!placed.length) { const left = Math.ceil((3 * DAY - (Date.now() - (g.updated || Date.now()))) / 3600000); say(sel !== null ? 'Touche une case du plateau.' : left <= 48 ? "C'est ton tour. Attention : forfait dans " + Math.max(left, 1) + ' h si tu ne joues pas.' : "C'est ton tour : touche une tuile puis une case.", sel === null && left <= 48) }
+    if (!dict) say(L('Chargement du dictionnaire…', "Loading the dictionary…"));
+    else if (xmode) say(L('Touche les tuiles à remettre dans le sac.', "Tap the tiles to put back in the bag."));
+    else if (!placed.length) { const left = Math.ceil((3 * DAY - (Date.now() - (g.updated || Date.now()))) / 3600000); say(sel !== null ? L('Touche une case du plateau.', "Tap a square on the board.") : left <= 48 ? L("C'est ton tour. Attention : forfait dans ", "Your turn. Careful: forfeit in ") + Math.max(left, 1) + L(' h si tu ne joues pas.', " h if you don't play.") : L("C'est ton tour : touche une tuile puis une case.", "Your turn: tap a tile, then a square."), sel === null && left <= 48) }
     else if (a.err) say(a.err, true);
-    else if (!a.ok) say((a.bad.length > 1 ? 'Pas dans le dictionnaire : ' : 'Pas dans le dictionnaire : ') + a.bad.join(', ') + '. Tu peux contester.', true);
-    else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? ' · fournée complète +40' : '') + ((a.bon || []).includes('glaze') ? ' · four surprise +' + GLAZE_PTS : '') + ((a.bon || []).includes('wod') ? ' · mot du jour +' + WOD_PTS : ''));
+    else if (!a.ok) say((a.bad.length > 1 ? L('Pas dans le dictionnaire : ', "Not in the dictionary: ") : L('Pas dans le dictionnaire : ', "Not in the dictionary: ")) + a.bad.join(', ') + L('. Tu peux contester.', ". You can challenge."), true);
+    else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? L(' · fournée complète +40', " · full kiln +40") : '') + ((a.bon || []).includes('glaze') ? L(' · four surprise +', " · surprise kiln +") + GLAZE_PTS : '') + ((a.bon || []).includes('wod') ? L(' · mot du jour +', " · word of the day +") + WOD_PTS : ''));
   } else if (s === 'wait') {
-    if (!placed.length) say('Au tour de ' + g.p[o] + '. En attendant, tu peux préparer ton mot sur le plateau.');
-    else if (!dict || !a) say('Coup préparé.');
+    if (!placed.length) say(L('Au tour de ', "Waiting for ") + g.p[o] + L('. En attendant, tu peux préparer ton mot sur le plateau.', ". Meanwhile, you can prepare your word on the board."));
+    else if (!dict || !a) say(L('Coup préparé.', "Move prepared."));
     else if (a.err) say(a.err, true);
-    else say((a.ok ? 'Coup préparé : ' + a.ws.map(x => x.w + ' ' + x.p).join(' · ') : 'Pas dans le dictionnaire : ' + a.bad.join(', ')) + '. Tu pourras valider quand ce sera ton tour.', !a.ok);
+    else say((a.ok ? L('Coup préparé : ', "Prepared move: ") + a.ws.map(x => x.w + ' ' + x.p).join(' · ') : L('Pas dans le dictionnaire : ', "Not in the dictionary: ") + a.bad.join(', ')) + L('. Tu pourras valider quand ce sera ton tour.', ". You can play it on your turn."), !a.ok);
   }
-  else if (s === 'waitjudge') say(g.p[o] + ' doit accepter ou refuser ton mot contesté.');
-  else if (s === 'judge') say(g.p[o] + ' conteste un mot : décide au-dessus du plateau.');
-  else if (s === 'over') say((g.winner === -1 ? 'Égalité ! ' : g.winner === i ? 'Tu as gagné ! ' : g.p[o] + ' a gagné. ') + (g.why || ''));
+  else if (s === 'waitjudge') say(g.p[o] + L(' doit accepter ou refuser ton mot contesté.', " must accept or refuse your challenged word."));
+  else if (s === 'judge') say(g.p[o] + L(' conteste un mot : décide au-dessus du plateau.', " challenges a word: decide above the board."));
+  else if (s === 'over') say((g.winner === -1 ? L('Égalité ! ', "Draw! ") : g.winner === i ? L('Tu as gagné ! ', "You won! ") : g.p[o] + L(' a gagné. ', " won. ")) + (g.why || ''));
   // pending card
   const kl = $('kiln');
-  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + '<div><div class="muted" style="font-size:13px">Sortie du four</div><h2 style="font-size:20px;margin:2px 0 4px">' + esc(vaseName(sd)) + '</h2><p class="muted" style="margin:0">La pièce unique de cette partie, façonnée par vos mots. Elle rejoint la galerie de l\'accueil.</p></div></div>' + bilanHTML(g, i); if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
+  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + L('<div><div class="muted" style="font-size:13px">Sortie du four</div><h2 style="font-size:20px;margin:2px 0 4px">', "<div><div class=\"muted\" style=\"font-size:13px\">Fresh from the kiln</div><h2 style=\"font-size:20px;margin:2px 0 4px\">") + esc(vaseName(sd)) + L('</h2><p class="muted" style="margin:0">La pièce unique de cette partie, façonnée par vos mots. Elle rejoint la galerie de l\'accueil.</p></div></div>', "</h2><p class=\"muted\" style=\"margin:0\">This game's one-of-a-kind piece, shaped by your words. It joins the gallery on the home screen.</p></div></div>") + bilanHTML(g, i); if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
   const pc = $('pend');
   if (pend) {
     pc.hidden = false;
-    pc.innerHTML = '<h2 style="font-size:18px">Mot contesté</h2><p>' + esc(g.p[pend.by]) + ' propose <b>' + pend.bad.map(esc).join(', ') + '</b>, absent du dictionnaire, pour ' + pend.pts + ' points.</p>' +
-      (s === 'judge' ? '<div class="row"><button data-a="refuse" style="flex:1">Refuser</button><button class="main" data-a="accept" style="flex:1">Accepter</button></div>' : '<p class="muted">En attente de la décision de ' + esc(g.p[1 - pend.by]) + '.</p>');
+    pc.innerHTML = L('<h2 style="font-size:18px">Mot contesté</h2><p>', "<h2 style=\"font-size:18px\">Challenged word</h2><p>") + esc(g.p[pend.by]) + L(' propose <b>', " proposes <b>") + pend.bad.map(esc).join(', ') + L('</b>, absent du dictionnaire, pour ', "</b>, not in the dictionary, for ") + pend.pts + L(' points.</p>', " points.</p>") +
+      (s === 'judge' ? L('<div class="row"><button data-a="refuse" style="flex:1">Refuser</button><button class="main" data-a="accept" style="flex:1">Accepter</button></div>', "<div class=\"row\"><button data-a=\"refuse\" style=\"flex:1\">Refuse</button><button class=\"main\" data-a=\"accept\" style=\"flex:1\">Accept</button></div>") : L('<p class="muted">En attente de la décision de ', "<p class=\"muted\">Waiting for the decision of ") + esc(g.p[1 - pend.by]) + '.</p>');
   } else pc.hidden = true;
-  $('bagInfo').textContent = 'Sac : ' + g.bag.length + ' tuile' + (g.bag.length > 1 ? 's' : '') + ' · ' + g.p[o] + ' a ' + g.racks[o].length + ' tuiles';
+  $('bagInfo').textContent = L('Sac : ', "Bag: ") + g.bag.length + L(' tuile', " tile") + (g.bag.length > 1 ? 's' : '') + ' · ' + g.p[o] + ' a ' + g.racks[o].length + L(' tuiles', " tiles");
   const lg = (g.log || []).slice().reverse().slice(0, 60);
   setHTML($('log'), lg.length ? lg.map(e => {
-    const who = e.by === i ? 'Toi' : g.p[e.by];
-    const bmT = e.k === 'play' && e.bm && (e.by === i || s === 'over') ? (e.p >= e.bm.p ? '<small class="bm top">meilleur coup possible ✓</small>' : '<small class="bm">meilleur possible : ' + wlink(e.bm.w) + ' · ' + e.bm.p + ' pts' + (e.bm.t ? ' <button class="bmv" data-gt="' + e.t + '">' + (ghost && ghost.id === curId && ghost.t === e.t ? 'Retirer' : 'Voir sur le plateau') + '</button>' : '') + '</small>') : '';
+    const who = e.by === i ? L('Toi', "You") : g.p[e.by];
+    const bmT = e.k === 'play' && e.bm && (e.by === i || s === 'over') ? (e.p >= e.bm.p ? L('<small class="bm top">meilleur coup possible ✓</small>', "<small class=\"bm top\">best possible move ✓</small>") : L('<small class="bm">meilleur possible : ', "<small class=\"bm\">best possible: ") + wlink(e.bm.w) + ' · ' + e.bm.p + L(' pts', " pts") + (e.bm.t ? ' <button class="bmv" data-gt="' + e.t + '">' + (ghost && ghost.id === curId && ghost.t === e.t ? L('Retirer', "Hide") : L('Voir sur le plateau', "Show on board")) + '</button>' : '') + '</small>') : '';
     return '<li><span>' + esc(who) + ' · ' + evText(e, g, i, true) + bmT + '</span><b>' + (e.k === 'play' ? e.p : '') + '</b></li>';
-  }).join('') : '<li class="muted">Aucun coup pour l\'instant.</li>');
+  }).join('') : L('<li class="muted">Aucun coup pour l\'instant.</li>', "<li class=\"muted\">No moves yet.</li>"));
   // historique des mots, avec lien vers la définition
   const wl = []; for (const e of g.log || []) if (e.k === 'play') for (const w of e.w || []) wl.push([w, e.by]);
-  $('wordsN').textContent = 'Tous les mots de la partie (' + wl.length + ')';
-  setHTML($('words'), wl.length ? wl.slice().reverse().map(([w, by]) => '<li class="' + (by === i ? 'me' : 'them') + '"><a href="' + wikt(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a></li>').join('') : '<li class="muted">Aucun mot pour l\'instant.</li>');
+  $('wordsN').textContent = L('Tous les mots de la partie (', "All words in this game (") + wl.length + ')';
+  setHTML($('words'), wl.length ? wl.slice().reverse().map(([w, by]) => '<li class="' + (by === i ? 'me' : 'them') + '"><a href="' + wikt(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a></li>').join('') : L('<li class="muted">Aucun mot pour l\'instant.</li>', "<li class=\"muted\">No words yet.</li>"));
   $('quit').hidden = s === 'over';
   // chat
   const cm = msgs.filter(m => m.g === curId).sort((x, y) => x.t - y.t).slice(-100);
   const ch = $('chat'), atEnd = ch.scrollHeight - ch.scrollTop - ch.clientHeight < 40;
-  const html = cm.length ? cm.map(m => m.react ? '<li class="sys">' + (m.by === meK ? 'Tu as réagi ' : esc(m.n) + ' a réagi ') + esc(m.txt) + ' · ' + ago(m.t) + '</li>' : '<li class="' + (m.by === meK ? 'me' : '') + '">' + esc(m.txt) + '<small>' + (m.by === meK ? '' : esc(m.n) + ' · ') + ago(m.t) + '</small></li>').join('') : '<li class="muted" style="background:none;padding:0">Aucun message. Dis bonjour !</li>';
+  const html = cm.length ? cm.map(m => m.react ? '<li class="sys">' + (m.by === meK ? L('Tu as réagi ', "You reacted ") : esc(m.n) + L(' a réagi ', " reacted ")) + esc(m.txt) + ' · ' + ago(m.t) + '</li>' : '<li class="' + (m.by === meK ? 'me' : '') + '">' + esc(m.txt) + '<small>' + (m.by === meK ? '' : esc(m.n) + ' · ') + ago(m.t) + '</small></li>').join('') : L('<li class="muted" style="background:none;padding:0">Aucun message. Dis bonjour !</li>', "<li class=\"muted\" style=\"background:none;padding:0\">No messages. Say hello!</li>");
   if (ch.__h !== html) { ch.innerHTML = html; ch.__h = html; if (atEnd || !ch.dataset.g || ch.dataset.g !== curId) ch.scrollTop = ch.scrollHeight; ch.dataset.g = curId }
   const nu = unread(curId); $('chatDot').hidden = !nu; $('chatDot').textContent = nu;
 }
@@ -1421,7 +1455,7 @@ function renderGame(g){
 // ---------- interactions ----------
 // Connexion : pseudo + code à 4 chiffres (le code est stocké haché dans pseudos/).
 let loginNew = true;
-function loginMode(n){ loginNew = n; $('modeNew').classList.toggle('on', n); $('modeBack').classList.toggle('on', !n); $('loginGo').textContent = n ? 'Créer mon pseudo' : 'Me reconnecter'; $('pinHint').textContent = n ? 'Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.' : 'Ton code à 4 chiffres. Si tu n\'en as jamais choisi, celui que tu tapes devient ton code.'; $('loginErr').hidden = true }
+function loginMode(n){ loginNew = n; $('modeNew').classList.toggle('on', n); $('modeBack').classList.toggle('on', !n); $('loginGo').textContent = n ? L('Créer mon pseudo', "Create my username") : L('Me reconnecter', "Sign back in"); $('pinHint').textContent = n ? L('Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.', "Pick an easy-to-remember code: you'll need it on a new device.") : L('Ton code à 4 chiffres. Si tu n\'en as jamais choisi, celui que tu tapes devient ton code.', "Your 4-digit code. If you never chose one, the one you type becomes your code."); $('loginErr').hidden = true }
 $('modeNew').addEventListener('click', () => loginMode(true));
 $('modeBack').addEventListener('click', () => loginMode(false));
 async function pinHash(k, pin){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('barbotine|' + k + '|' + pin)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') }
@@ -1432,27 +1466,31 @@ $('loginForm').addEventListener('submit', async e => {
   const fail = t => { er.textContent = t; er.hidden = false };
   er.hidden = true;
   if (!v) return;
-  if (!/^[0-9]{4}$/.test(pin)) return fail('Le code doit contenir 4 chiffres.');
-  if (!db) return fail('Connexion à la base de données en cours, réessaie dans un instant.');
+  if (!/^[0-9]{4}$/.test(pin)) return fail(L('Le code doit contenir 4 chiffres.', "The code must have 4 digits."));
+  if (!db) return fail(L('Connexion à la base de données en cours, réessaie dans un instant.', "Connecting to the database, try again in a moment."));
   const k = key(v); go.disabled = true;
   try {
     const ref = pseudoRef(k), snap = await ref.get(), h = await pinHash(k, pin);
     if (loginNew) {
-      if (snap.exists) return fail('Ce pseudo existe déjà, choisis un autre pseudo.');
+      if (snap.exists) return fail(L('Ce pseudo existe déjà, choisis un autre pseudo.', "This username already exists, choose another one."));
       await ref.set({ name: v, pin: h });
     } else {
-      if (!snap.exists) return fail('Ce pseudo n\'existe pas. Vérifie l\'orthographe ou crée ton pseudo.');
+      if (!snap.exists) return fail(L('Ce pseudo n\'existe pas. Vérifie l\'orthographe ou crée ton pseudo.', "This username doesn't exist. Check the spelling or create your username."));
       const d = snap.data();
-      if (d.pin && d.pin !== h) return fail('Code incorrect.');
+      if (d.pin && d.pin !== h) return fail(L('Code incorrect.', "Wrong code."));
       if (!d.pin) { try { await ref.set({ name: d.name || v, pin: h }) } catch (e2) {} } // règles pas encore à jour : on laisse entrer comme avant
     }
     me = snap.exists && snap.data().name ? snap.data().name : v; meK = k; store.set('barbotine.pseudo', me); $('pin').value = '';
     games = new Map(); loaded = false; listen(); pushSubscribe(); render();
-  } catch (err) { fail(err && err.code === 'permission-denied' ? 'La base de données refuse la connexion : les règles Firebase doivent être mises à jour.' : 'La connexion a échoué. Vérifie ta connexion internet et réessaie.') }
+  } catch (err) { fail(err && err.code === 'permission-denied' ? L('La base de données refuse la connexion : les règles Firebase doivent être mises à jour.', "The database refuses the sign-in: the Firebase rules need updating.") : L('La connexion a échoué. Vérifie ta connexion internet et réessaie.', "Sign-in failed. Check your internet connection and try again.")) }
   finally { go.disabled = false }
 });
 $('who').addEventListener('click', () => { $('pseudo').value = me; loginMode(false); me = ''; meK = ''; if (unsub) unsub(); games = new Map(); location.hash = ''; render() });
 $('back').addEventListener('click', () => { location.hash = '' });
+$('flag').textContent = LANG === 'en' ? '🇬🇧' : '🇫🇷';
+$('flag').title = LANG === 'en' ? 'English · passer en français' : 'Français · switch to English';
+$('flag').setAttribute('aria-label', $('flag').title);
+$('flag').addEventListener('click', () => { store.set('barbotine.lang', LANG === 'en' ? 'fr' : 'en'); location.reload() });
 $('logo').addEventListener('click', () => { if (location.hash) location.hash = ''; else window.scrollTo({ top: 0, behavior: 'smooth' }) });
 $('logo').addEventListener('keydown', e => { if (e.key === 'Enter') $('logo').click() });
 $('lists').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
@@ -1461,14 +1499,14 @@ $('lists3').addEventListener('click', e => { const b = e.target.closest('[data-i
 $('newForm').addEventListener('submit', async e => {
   e.preventDefault(); const v = $('opp').value.trim().replace(/\s+/g, ' ');
   if (!v || !db) return;
-  if (key(v) === meK) { $('newErr').textContent = "Choisis le pseudo de ton adversaire, pas le tien."; return }
+  if (key(v) === meK) { $('newErr').textContent = L("Choisis le pseudo de ton adversaire, pas le tien.", "Enter your opponent's username, not yours."); return }
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  let bag = newBag(SIZE); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
+  let bag = newBag(SIZE, LANG); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
   const now = Date.now();
-  const g = { p: [me, v], pk: [meK, key(v)], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: 'active', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
+  const g = { lang: LANG, p: [me, v], pk: [meK, key(v)], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: 'active', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
   g.glaze = pickGlaze(g.board);
-  try { await db.doc('games/' + id).set(g); games.set(id, g); notifyPlayer(g.pk[1], { body: me + " t'a lancé une partie" + (g.turn === 1 ? ' : à toi de jouer !' : '.'), url: './#p-' + id, tag: 'turn-' + id }); $('opp').value = ''; $('newErr').textContent = ''; location.hash = 'p-' + id }
-  catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? "La base de données a refusé la création de la partie : les règles Firebase doivent être mises à jour." : 'La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.' }
+  try { await db.doc('games/' + id).set(g); games.set(id, g); notifyPlayer(g.pk[1], { body: me + L(" t'a lancé une partie", " started a game with you") + (g.turn === 1 ? L(' : à toi de jouer !', ": your turn!") : '.'), url: './#p-' + id, tag: 'turn-' + id }); $('opp').value = ''; $('newErr').textContent = ''; location.hash = 'p-' + id }
+  catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? L("La base de données a refusé la création de la partie : les règles Firebase doivent être mises à jour.", "The database refused to create the game: the Firebase rules need updating.") : L('La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.', "The game couldn't be created. Check your connection and try again.") }
 });
 let jPend = null;
 $('board').addEventListener('click', e => {
@@ -1507,20 +1545,20 @@ $('pend').addEventListener('click', e => act(e.target.closest('[data-a]')));
 const appUrl = () => location.origin + location.pathname;
 async function shareLink(title, text, url){
   try { if (navigator.share) { await navigator.share({ title, text, url }); return } } catch (e) { if (e && e.name === 'AbortError') return }
-  try { await navigator.clipboard.writeText(url); banner('Lien copié : ' + url, 5000) } catch (e) { prompt('Copie ce lien :', url) }
+  try { await navigator.clipboard.writeText(url); banner(L('Lien copié : ', "Link copied: ") + url, 5000) } catch (e) { prompt(L('Copie ce lien :', "Copy this link:"), url) }
 }
-$('shareApp').addEventListener('click', () => shareLink('Barbotine', 'Barbotine, un jeu de lettres à deux autour de la poterie. Viens jouer avec moi !', appUrl()));
-$('shareGame').addEventListener('click', () => { const g = games.get(curId); if (!g) return; const o = 1 - idx(g); shareLink('Barbotine : notre partie', 'Notre partie de Barbotine (' + g.scores[idx(g)] + ' – ' + g.scores[o] + '). Connecte-toi avec ton pseudo ' + g.p[o] + ' pour la retrouver.', appUrl() + '#p-' + curId) });
+$('shareApp').addEventListener('click', () => shareLink('Barbotine', L('Barbotine, un jeu de lettres à deux autour de la poterie. Viens jouer avec moi !', "Barbotine, a pottery-themed word game for two. Come play with me!"), appUrl()));
+$('shareGame').addEventListener('click', () => { const g = games.get(curId); if (!g) return; const o = 1 - idx(g); shareLink(L('Barbotine : notre partie', "Barbotine: our game"), L('Notre partie de Barbotine (', "Our Barbotine game (") + g.scores[idx(g)] + ' – ' + g.scores[o] + L('). Connecte-toi avec ton pseudo ', "). Sign in with your username ") + g.p[o] + L(' pour la retrouver.', " to find it."), appUrl() + '#p-' + curId) });
 $('log').addEventListener('click', e => {
   const b = e.target.closest('[data-gt]'); const g = games.get(curId); if (!b || !g) return;
   const t = +b.dataset.gt; if (ghost && ghost.id === curId && ghost.t === t) return hideGhost();
   const en = (g.log || []).find(x => x.t === t && x.bm && x.bm.t); if (!en) return;
   const free = en.bm.t.filter(x => g.board[x.i] === '.');
-  if (free.length < en.bm.t.length) banner(free.length ? 'Certaines cases de ce coup ont été prises depuis : seules les cases encore libres sont montrées.' : 'Les cases de ce coup ont toutes été prises depuis.', 4500);
+  if (free.length < en.bm.t.length) banner(free.length ? L('Certaines cases de ce coup ont été prises depuis : seules les cases encore libres sont montrées.', "Some squares of this move have since been taken: only the free ones are shown.") : L('Les cases de ce coup ont toutes été prises depuis.', "All squares of this move have since been taken."), 4500);
   if (!free.length) return;
   showGhost(curId, free, 8000); ghost.t = t; render();
 });
-$('kiln').addEventListener('click', e => { const b = e.target.closest('[data-a="share"]'); const g = games.get(curId); if (!b || !g) return; b.disabled = true; shareBilan(g, idx(g)).catch(() => banner("Le bilan n'a pas pu être partagé.")).finally(() => b.disabled = false) });
+$('kiln').addEventListener('click', e => { const b = e.target.closest('[data-a="share"]'); const g = games.get(curId); if (!b || !g) return; b.disabled = true; shareBilan(g, idx(g)).catch(() => banner(L("Le bilan n'a pas pu être partagé.", "The summary couldn't be shared."))).finally(() => b.disabled = false) });
 function act(b){
   if (!b || busy) return;
   const g = games.get(curId); if (!g) return;
@@ -1535,7 +1573,7 @@ function act(b){
     const tiles = placed.map(t => ({ i: t.i, ch: t.ch, j: t.j })), left = leftAfter(), base = g;
     let bm = null;
     const go0 = () => save(id, cur => {
-      if (!sameState(base, cur) || cur.turn !== i || cur.status !== 'active' || cur.pending) { say('La partie a changé entre-temps, vérifie le plateau.', true); return null }
+      if (!sameState(base, cur) || cur.turn !== i || cur.status !== 'active' || cur.pending) { say(L('La partie a changé entre-temps, vérifie le plateau.', "The game changed in the meantime, check the board."), true); return null }
       const an2 = analyze(cur, placed);
       placed = []; sel = null;
       if (a === 'play') {
@@ -1548,8 +1586,8 @@ function act(b){
       const o = structuredClone(cur); o.pending = { by: i, tiles, left, bad: an2.bad, pts: an2.pts }; o.updated = Date.now(); return o;
     });
     // Le meilleur coup possible est calculé avant d'enregistrer, avec le chevalet d'avant le coup.
-    const go = () => { if (a !== 'play' || !dict) return go0(); say('Le four chauffe…'); setTimeout(() => { try { bm = bestMove(base, rk.join(''), 2500) } catch (e) { bm = null } go0() }, 30) };
-    if (a === 'contest') confirmBox('Contester ' + an.bad.join(', ') + ' ?', g.p[1 - i] + ' devra accepter ou refuser ce mot. S\'il est accepté, il vaudra ' + an.pts + ' points et restera valable pour toute la partie.', go);
+    const go = () => { if (a !== 'play' || !dict) return go0(); say(L('Le four chauffe…', "The kiln is heating up…")); setTimeout(() => { try { bm = bestMove(base, rk.join(''), 2500) } catch (e) { bm = null } go0() }, 30) };
+    if (a === 'contest') confirmBox(L('Contester ', "Challenge ") + an.bad.join(', ') + ' ?', g.p[1 - i] + L(' devra accepter ou refuser ce mot. S\'il est accepté, il vaudra ', " will have to accept or refuse this word. If accepted, it will score ") + an.pts + L(' points et restera valable pour toute la partie.', " points and stay valid for the whole game."), go);
     else go();
     return;
   }
@@ -1564,7 +1602,7 @@ function act(b){
     });
     return;
   }
-  if (a === 'pass') { confirmBox('Passer ton tour ?', 'Après 6 tours sans points d\'affilée, la partie s\'arrête.', () => save(id, cur => { if (cur.turn !== i || cur.pending || cur.status !== 'active') return null; const o = structuredClone(cur); o.turn = 1 - i; log(o, { by: i, k: 'pass' }); zeroTurn(o); return o })); return }
+  if (a === 'pass') { confirmBox(L('Passer ton tour ?', "Pass your turn?"), L('Après 6 tours sans points d\'affilée, la partie s\'arrête.', "After 6 scoreless turns in a row, the game ends."), () => save(id, cur => { if (cur.turn !== i || cur.pending || cur.status !== 'active') return null; const o = structuredClone(cur); o.turn = 1 - i; log(o, { by: i, k: 'pass' }); zeroTurn(o); return o })); return }
   if (a === 'xgo') {
     const give = [...xsel].map(r => rk[r]).join(''), keep = rk.filter((_, r) => !xsel.has(r)).join(''), base = g;
     save(id, cur => {
@@ -1576,7 +1614,7 @@ function act(b){
     });
     return;
   }
-  if (a === 'quit') { confirmBox('Abandonner cette partie ?', g.p[1 - i] + ' sera déclarée gagnante.', () => save(id, cur => { if (cur.status !== 'active') return null; const o = structuredClone(cur); log(o, { by: i, k: 'quit' }); finish(o, 'Abandon de ' + o.p[i] + '.'); o.winner = 1 - i; return o })); return }
+  if (a === 'quit') { confirmBox(L('Abandonner cette partie ?', "Resign this game?"), g.p[1 - i] + L(' sera déclarée gagnante.', " will be declared the winner."), () => save(id, cur => { if (cur.status !== 'active') return null; const o = structuredClone(cur); log(o, { by: i, k: 'quit' }); finish(o, L('Abandon de ', "Resignation by ") + o.p[i] + '.'); o.winner = 1 - i; return o })); return }
   if (a === 'rematch') { $('opp').value = g.p[1 - i]; location.hash = ''; setTimeout(() => $('newForm').requestSubmit(), 0); return }
 }
 
@@ -1672,10 +1710,10 @@ document.addEventListener('click', e => { if (Date.now() - dragEnd < 400) { e.st
 // ---------- chat / revoir ----------
 let chatVisible = false;
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { chatVisible = es[0].isIntersecting; if (chatVisible && curId) markRead(curId) }, { threshold: .3 }).observe($('chatCard'));
-$('vHome').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const x = BADGES.find(y => y.id === b.dataset.b), got = myBadges && myBadges.got && myBadges.got[x.id]; $('bdgInfo').textContent = x.n + ' : ' + x.d + (got ? ' Obtenu le ' + new Date(got).toLocaleDateString('fr-FR') + '.' : '') });
+$('vHome').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const x = BADGES.find(y => y.id === b.dataset.b), got = myBadges && myBadges.got && myBadges.got[x.id]; $('bdgInfo').textContent = x.n + ' : ' + x.d + (got ? L(' Obtenu le ', " Earned on ") + new Date(got).toLocaleDateString(LOC) + '.' : '') });
 $('cele').addEventListener('click', () => $('cele').hidden = true);
 sndUI();
-$('sndBtn').addEventListener('click', () => { sndOn = !sndOn; store.set('barbotine.snd', sndOn ? '1' : '0'); sndUI(); if (sndOn) setTimeout(toc, 30); banner(sndOn ? "Sons d'atelier activés." : "Sons d'atelier coupés.") });
+$('sndBtn').addEventListener('click', () => { sndOn = !sndOn; store.set('barbotine.snd', sndOn ? '1' : '0'); sndUI(); if (sndOn) setTimeout(toc, 30); banner(sndOn ? L("Sons d'atelier activés.", "Studio sounds on.") : L("Sons d'atelier coupés.", "Studio sounds off.")) });
 $('chatBtn').addEventListener('click', () => { $('chatCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('chatIn').focus({ preventScroll: true }), 350) });
 $('chatForm').addEventListener('submit', async e => {
   e.preventDefault(); const txt = $('chatIn').value.trim(), g = games.get(curId);
@@ -1683,7 +1721,7 @@ $('chatForm').addEventListener('submit', async e => {
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), m = { g: curId, pk: g.pk, by: meK, n: me, t: Date.now(), txt: txt.slice(0, 500) };
   $('chatIn').value = ''; $('chatErr').textContent = '';
   try { await db.doc('msgs/' + id).set(m); notifyPlayer(g.pk[1 - idx(g)], { title: me, body: m.txt, url: './#p-' + curId, tag: 'chat-' + curId }) }
-  catch (err) { $('chatIn').value = txt; $('chatErr').textContent = err && err.code === 'permission-denied' ? "Message refusé par la base : les règles Firebase doivent être mises à jour." : "Message non envoyé. Vérifie ta connexion." }
+  catch (err) { $('chatIn').value = txt; $('chatErr').textContent = err && err.code === 'permission-denied' ? L("Message refusé par la base : les règles Firebase doivent être mises à jour.", "Message refused by the database: the Firebase rules need updating.") : L("Message non envoyé. Vérifie ta connexion.", "Message not sent. Check your connection.") }
 });
 $('lastMv').addEventListener('click', e => { if (e.target.closest('#replay')) { flashUntil = Date.now() + 2300; render() } const rc = e.target.closest('[data-em]'); if (rc) { rc.classList.add('on'); sendReact(rc.dataset.em) } });
 
@@ -1709,11 +1747,11 @@ function showInstall(){
   if (standalone || !(isIOS || isAndroid)) return;
   if (Date.now() - +(store.get('barbotine.instLater') || 0) < 3 * DAY) return;
   const st = $('instSteps');
-  if (isIOS && /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)) st.innerHTML = '<li>Ouvre cette page dans <b>Safari</b> (l\'installation ne marche que depuis Safari sur iPhone).</li><li>Touche ' + SHARE + ' <b>Partager</b>, puis <b>Sur l\'écran d\'accueil</b>.</li>';
-  else if (isIOS) st.innerHTML = '<li>Touche ' + SHARE + ' <b>Partager</b> en bas de Safari.</li><li>Choisis <b>Sur l\'écran d\'accueil</b>, puis <b>Ajouter</b>.</li><li>Ouvre Barbotine depuis la nouvelle icône.</li>';
-  else st.innerHTML = installEv ? '' : '<li>Touche le menu <b>⋮</b> de Chrome en haut à droite.</li><li>Choisis <b>Installer l\'application</b> (ou <b>Ajouter à l\'écran d\'accueil</b>).</li>';
+  if (isIOS && /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)) st.innerHTML = L('<li>Ouvre cette page dans <b>Safari</b> (l\'installation ne marche que depuis Safari sur iPhone).</li><li>Touche ', "<li>Open this page in <b>Safari</b> (installing only works from Safari on iPhone).</li><li>Tap ") + SHARE + L(' <b>Partager</b>, puis <b>Sur l\'écran d\'accueil</b>.</li>', " <b>Share</b>, then <b>Add to Home Screen</b>.</li>");
+  else if (isIOS) st.innerHTML = L('<li>Touche ', "<li>Tap ") + SHARE + L(' <b>Partager</b> en bas de Safari.</li><li>Choisis <b>Sur l\'écran d\'accueil</b>, puis <b>Ajouter</b>.</li><li>Ouvre Barbotine depuis la nouvelle icône.</li>', " <b>Share</b> at the bottom of Safari.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Barbotine from the new icon.</li>");
+  else st.innerHTML = installEv ? '' : L('<li>Touche le menu <b>⋮</b> de Chrome en haut à droite.</li><li>Choisis <b>Installer l\'application</b> (ou <b>Ajouter à l\'écran d\'accueil</b>).</li>', "<li>Tap Chrome's <b>⋮</b> menu at the top right.</li><li>Choose <b>Install app</b> (or <b>Add to Home screen</b>).</li>");
   st.hidden = !st.innerHTML;
-  $('instGo').hidden = !(isAndroid && installEv); $('instLater').textContent = $('instGo').hidden ? 'Compris' : 'Plus tard';
+  $('instGo').hidden = !(isAndroid && installEv); $('instLater').textContent = $('instGo').hidden ? 'Compris' : L('Plus tard', "Later");
   $('inst').hidden = false;
 }
 $('instLater').addEventListener('click', () => { store.set('barbotine.instLater', String(Date.now())); $('inst').hidden = true });
@@ -1727,7 +1765,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) badg
 route();
 (async () => {
   try { if (window.BARBOTINE_FIREBASE && window.makeDb) db = await makeDb(window.BARBOTINE_FIREBASE) }
-  catch (e) { db = null; dbErr = 'La base de données ne répond pas (' + (e && e.code || 'erreur') + '). Recharge la page.' }
+  catch (e) { db = null; dbErr = L('La base de données ne répond pas (', "The database isn't responding (") + (e && e.code || 'erreur') + L('). Recharge la page.', "). Reload the page.") }
   if (db && me) { register(); listen(); pushSubscribe() }
   render();
 })();
