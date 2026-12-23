@@ -1,9 +1,10 @@
-// Thèmes de Barbotine : poterie (d'origine), chat, université. Chaque joueuse choisit le sien ; le jeu est identique.
+// Thèmes de Barbotine : université (par défaut), poterie (d'origine), chat. Chaque joueuse choisit le sien ; le jeu est identique.
 // Chargé dans <head> : pose data-theme avant l'affichage. Sans ce fichier, le jeu reste en poterie.
 (() => {
 const get = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
 const EN = get('barbotine.lang') === 'en', L = (fr, en) => EN ? en : fr;
-const saved = get('barbotine.theme'), TH = saved === 'chat' || saved === 'univ' ? saved : 'poterie';
+// Sans choix explicite (ou remis à zéro, themeT = 0), c'est l'université.
+const saved = get('barbotine.theme'), TH = saved === 'chat' || (saved === 'poterie' && get('barbotine.themeT') !== '0') ? saved : 'univ';
 document.documentElement.dataset.theme = TH;
 const META = { chat: ['#eceaea', 'M+PLUS+Rounded+1c:wght@500;700;800;900'], univ: ['#1b2c4f', 'Libre+Baskerville:wght@400;700&family=Libre+Franklin:wght@400;500;600;700;800'] }[TH];
 if (META) {
@@ -175,9 +176,9 @@ if (cur) {
 window.BT = {
   id: TH, x: cur,
   list: [
+    { id: 'univ', n: L('Université', 'University'), d: L('Un livre par partie', 'A book every game') },
     { id: 'poterie', n: L('Poterie', 'Pottery'), d: L('Un vase par partie', 'A vase every game') },
-    { id: 'chat', n: L('Chat kawaii', 'Kawaii cat'), d: L('Un chaton par partie', 'A kitten every game') },
-    { id: 'univ', n: L('Université', 'University'), d: L('Un livre par partie', 'A book every game') }
+    { id: 'chat', n: L('Chat kawaii', 'Kawaii cat'), d: L('Un chaton par partie', 'A kitten every game') }
   ],
   art: { chat: w => cat(w, 0, { acc: bow() + bell() }), univ: w => tomeSVG({ t: 0, e: 0, c: 1, w: 84, h: 118, f: 1, rb: true }, w) },
   txt: (k, pot) => cur && cur.s[k] !== undefined ? cur.s[k] : pot,
