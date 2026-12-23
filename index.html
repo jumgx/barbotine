@@ -23,10 +23,10 @@
 --slab:light-dark(#fbf3e8,#2a1e19);--cell:light-dark(#f4e8d8,#3a2b24);
 --L2:light-dark(#d5ecd9,#2f4a43);--L3:light-dark(#9cc6e0,#23474b);--M2:light-dark(#f2cf6f,#5a4220);--M3:light-dark(#e2786a,#4a403b);
 --L2t:light-dark(#2e6b3e,#a9d6c9);--L3t:light-dark(#123f63,#9fd3d8);--M2t:light-dark(#6a4700,#f0c879);--M3t:light-dark(#5a120a,#e6dcd6);
---tileink:#3b2118}
+--tileink:#3b2118;--f:Figtree}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,-apple-system,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--f),-apple-system,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600;background:var(--chip);color:var(--ink);transition:background-color .2s,transform .15s,box-shadow .2s,opacity .2s;touch-action:manipulation}
@@ -42,14 +42,14 @@ button.main:not(:disabled):hover{background:color-mix(in srgb,var(--acc) 85%,#00
 button:active:not(:disabled){transform:scale(.97)}
 input{font-size:16px;min-height:48px;padding:0 16px;border-radius:14px;border:0;background:var(--chip);width:100%}
 header{display:flex;align-items:center;gap:10px;padding:14px 20px 0;max-width:1240px;margin:0 auto}
-header h1{margin:0;font:700 17px/1 Figtree,sans-serif;flex:1;display:flex;align-items:center;gap:8px;color:var(--acc)}
+header h1{margin:0;font:700 17px/1 var(--f),sans-serif;flex:1;display:flex;align-items:center;gap:8px;color:var(--acc)}
 #who{min-height:36px;padding:0 14px;font-size:15px;color:var(--acc)}
 main{max-width:1240px;margin:0 auto;padding:12px 16px 28px}
 header[hidden]{display:none}
 .view[hidden]{display:none}
 .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 1px 3px #3b211814}
-h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
-.big{margin:0;font:800 34px/1.1 Figtree,sans-serif;letter-spacing:-.02em}
+h2{font:800 22px/1.15 var(--f),sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+.big{margin:0;font:800 34px/1.1 var(--f),sans-serif;letter-spacing:-.02em}
 .sub{margin:4px 0 0;color:var(--soft);font-size:15px}
 .muted{color:var(--soft);font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -81,7 +81,7 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #navR{justify-self:end;display:flex;align-items:center;gap:2px}
 #sndBtn{background:none;color:var(--soft);padding:0 6px;min-height:36px;display:flex;align-items:center;opacity:.75}
 #sndBtn.on{color:var(--acc);opacity:1}
-#gTitle{margin:0;font:700 15px/1.2 Figtree,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--soft)}
+#gTitle{margin:0;font:700 15px/1.2 var(--f),sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--soft)}
 #gTitle.mine{background:var(--vert);color:#fff;box-shadow:0 2px 10px #3f8a5a55;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 2px 18px #3f8a5a99}}
 @media(prefers-reduced-motion:reduce){#gTitle.mine{animation:none}}
@@ -95,7 +95,7 @@ h2{font:800 22px/1.15 Figtree,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 .pl.on{background:var(--card);box-shadow:0 1px 3px #3b21181f}
 .pl .av{grid-row:auto;width:30px;height:30px;font-size:14px;flex:none}
 .pl .n{font-weight:600;font-size:12px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pl .s{font:800 22px/1.05 Figtree,sans-serif}
+.pl .s{font:800 22px/1.05 var(--f),sans-serif}
 #gWrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px) and (orientation:portrait){
 #gWrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:24px}
@@ -115,15 +115,15 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #chat{max-height:calc(100vh - 420px);min-height:200px}
 }
 #vGame{user-select:none;-webkit-user-select:none}
-#bagInfo{padding:10px 16px;font:700 15px/1.3 Figtree,sans-serif;color:var(--ink)}
+#bagInfo{padding:10px 16px;font:700 15px/1.3 var(--f),sans-serif;color:var(--ink)}
 #board{border:2px solid #a9805f;--n:13;--k:1;container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;padding:7px;border-radius:22px;background:var(--slab);box-shadow:inset 0 0 0 1px #7f3a2514;max-width:600px;width:100%;margin:0 auto}
-.c{aspect-ratio:1;background:var(--cell);border-radius:22%;display:grid;place-items:center;position:relative;padding:0;min-height:0;cursor:pointer;line-height:1;font:800 calc(2.5cqw * var(--k))/1 Figtree,sans-serif;letter-spacing:.02em}
+.c{aspect-ratio:1;background:var(--cell);border-radius:22%;display:grid;place-items:center;position:relative;padding:0;min-height:0;cursor:pointer;line-height:1;font:800 calc(2.5cqw * var(--k))/1 var(--f),sans-serif;letter-spacing:.02em}
 .c.L2{background:var(--L2);color:var(--L2t)}.c.L3{background:var(--L3);color:var(--L3t)}.c.M2,.c.ctr{background:var(--M2);color:var(--M2t)}.c.M3{background:var(--M3);color:var(--M3t)}
 .c.drop{box-shadow:inset 0 0 0 2px var(--acc)}
 .c.mv{touch-action:none}
 .t,.rt{background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4)}
-.t{position:absolute;inset:0;border-radius:22%;box-shadow:0 0 0 1px #7f3a2566,0 2px 3px #3b211866,inset 0 -1.5px 0 #7f3a2526;display:grid;place-items:center;color:var(--tileink);font:800 calc(5.8cqw * var(--k))/1 Figtree,sans-serif;z-index:1}
-.t sub{position:absolute;right:9%;bottom:5%;font:700 calc(2.1cqw * var(--k)) Figtree,sans-serif;opacity:.6}
+.t{position:absolute;inset:0;border-radius:22%;box-shadow:0 0 0 1px #7f3a2566,0 2px 3px #3b211866,inset 0 -1.5px 0 #7f3a2526;display:grid;place-items:center;color:var(--tileink);font:800 calc(5.8cqw * var(--k))/1 var(--f),sans-serif;z-index:1}
+.t sub{position:absolute;right:9%;bottom:5%;font:700 calc(2.1cqw * var(--k)) var(--f),sans-serif;opacity:.6}
 .t.j{color:#2d7f86}
 .t.new{color:#b35437;background:linear-gradient(180deg,#fff,#fbeee6);box-shadow:0 0 0 1.5px #b35437,0 2px 4px #b354374d}
 .t.bad{color:#b3261e;box-shadow:0 0 0 1.5px #b3261e}
@@ -133,8 +133,8 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 .t.pend{box-shadow:0 0 0 1.5px #c88a2a}
 .dock{margin-top:14px;padding:14px;border-radius:24px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 3px #3b211814;max-width:600px;margin-inline:auto}
 #rack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:440px;margin:0 auto;min-height:48px}
-.rt{aspect-ratio:1;position:relative;border-radius:24%;box-shadow:0 2px 6px #3b211829,inset 0 -2px 0 #7f3a251a;color:var(--tileink);font:700 clamp(22px,6.4vw,30px)/1 Figtree,sans-serif;padding:0;display:grid;place-items:center;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.rt sub{position:absolute;right:10%;bottom:6%;font:600 clamp(10px,2.5vw,12px) Figtree,sans-serif;opacity:.55}
+.rt{aspect-ratio:1;position:relative;border-radius:24%;box-shadow:0 2px 6px #3b211829,inset 0 -2px 0 #7f3a251a;color:var(--tileink);font:700 clamp(22px,6.4vw,30px)/1 var(--f),sans-serif;padding:0;display:grid;place-items:center;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rt sub{position:absolute;right:10%;bottom:6%;font:600 clamp(10px,2.5vw,12px) var(--f),sans-serif;opacity:.55}
 .rt.sel{transform:translateY(-6px);box-shadow:0 0 0 2.5px var(--acc),0 6px 12px #3b211833}
 .rt.x{box-shadow:0 0 0 2.5px #3a2e29;transform:translateY(-6px)}
 .rt.used{visibility:hidden}
@@ -157,11 +157,23 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 .ov[hidden]{display:none}
 .ov .card{max-width:420px;width:100%}
 #jl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-#jl button{padding:0;border-radius:12px;font:700 20px Figtree,sans-serif}
+#jl button{padding:0;border-radius:12px;font:700 20px var(--f),sans-serif}
 #banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));pointer-events:none;transform:translateX(-50%);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink);padding:12px 18px;border-radius:18px;font-weight:700;z-index:10;box-shadow:0 8px 28px #3b211833;max-width:92vw}
 #banner[hidden]{display:none}
 #installBtn{margin:10px 8px 0 0;min-height:36px;font-size:14px;background:var(--acc);color:#fff}
 #iosHint{margin:10px 0 0}
+#thBtn{background:none;color:var(--acc);min-height:36px;padding:0 6px;display:flex;align-items:center}
+.shareL.th::before{-webkit-mask:radial-gradient(circle at 50% 50%,#000 34%,#0000 36% 54%,#000 56%) center/contain no-repeat;mask:radial-gradient(circle at 50% 50%,#000 34%,#0000 36% 54%,#000 56%) center/contain no-repeat;border-radius:50%}
+#thOv .card{max-height:calc(100dvh - 32px);overflow:auto}
+#thList{display:grid;gap:10px}
+.tho{display:grid;grid-template-columns:62px minmax(0,1fr) 24px;gap:4px 12px;align-items:center;text-align:left;border-radius:16px;padding:10px 12px;font-weight:400;white-space:normal;background:var(--tb);color:var(--ti);box-shadow:inset 0 0 0 1px #0002}
+.tho[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--vert)}
+@media(hover:hover){.tho:not(:disabled):hover{background:var(--tb);box-shadow:inset 0 0 0 3px var(--ta)}}
+.tho .ar{grid-row:span 2;display:grid;place-items:center}
+.tho .nm{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tho .nm i{display:inline-grid;place-items:center;width:22px;height:22px;font:800 13px/1 system-ui,sans-serif;color:var(--ti)}
+.tho .ds{font-size:13.5px;line-height:1.35;grid-column:2;color:var(--ti);opacity:.82}
+.tho .ck{grid-column:3;grid-row:1/3;font-weight:800;color:var(--vert);font-size:20px}
 #updBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:8px 8px 8px 16px;border-radius:999px;box-shadow:0 8px 24px #0004;font-size:14px;font-weight:600;white-space:nowrap}
 #updBar[hidden]{display:none}
 #updBar button{min-height:34px;font-size:14px;background:#fff;color:var(--ink)}
@@ -172,10 +184,10 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #lastMv button{min-height:26px;padding:0 10px;font-size:12px}
 .t.flash{z-index:2;animation:flash .7s ease-in-out 3}
 @keyframes flash{50%{transform:scale(1.22);box-shadow:0 0 0 3px #c88a2a,0 6px 14px #c88a2a99}}
-.pts{position:absolute;top:-42%;right:-46%;z-index:3;pointer-events:none;background:var(--vert);color:#fff;border-radius:999px;padding:.2em .45em;font:800 calc(3.1cqw * var(--k))/1 Figtree,sans-serif;box-shadow:0 2px 6px #0003;white-space:nowrap}
+.pts{position:absolute;top:-42%;right:-46%;z-index:3;pointer-events:none;background:var(--vert);color:#fff;border-radius:999px;padding:.2em .45em;font:800 calc(3.1cqw * var(--k))/1 var(--f),sans-serif;box-shadow:0 2px 6px #0003;white-space:nowrap}
 .pts.no{background:#b3261e}
 #chatBtn{justify-self:end;position:relative;background:none;color:var(--acc);padding:0 6px;min-height:36px;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600}
-.dot{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5322d;color:#fff;font:700 11px/18px Figtree,sans-serif;text-align:center}
+.dot{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5322d;color:#fff;font:700 11px/18px var(--f),sans-serif;text-align:center}
 .dot[hidden]{display:none}
 #chat{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;max-height:320px;overflow-y:auto}
 #chat li{max-width:80%;padding:8px 12px;border-radius:16px;background:var(--chip);font-size:15px;line-height:1.3;justify-self:start;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
@@ -197,7 +209,7 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #wordsBox{margin:12px 0 4px}
 #wordsBox summary{cursor:pointer;font-weight:700;color:var(--acc)}
 #words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-#words li a,.wk{display:inline-block;padding:3px 9px;border-radius:8px;font:700 14px/1.4 Figtree,sans-serif;text-decoration:none;color:var(--ink);background:#f3e7d7}
+#words li a,.wk{display:inline-block;padding:3px 9px;border-radius:8px;font:700 14px/1.4 var(--f),sans-serif;text-decoration:none;color:var(--ink);background:#f3e7d7}
 #words li.them a,.wk.them{background:#fde9b8}
 #words li.me a,.wk.me{background:#e3efe4}
 .wk{font-size:12px;padding:1px 7px}
@@ -208,10 +220,10 @@ table.bilan tbody th{color:var(--soft);font-weight:500}
 table.bilan td{font-weight:700}
 #log a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 50%,transparent);text-underline-offset:3px}
 #wod .tiles{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
-#wod .tiles span{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;position:relative;font:700 19px/1 Figtree,sans-serif;color:var(--tileink);box-shadow:0 1px 3px #3b211829;background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4)}
+#wod .tiles span{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;position:relative;font:700 19px/1 var(--f),sans-serif;color:var(--tileink);box-shadow:0 1px 3px #3b211829;background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4)}
 #wod .tiles sub{position:absolute;right:3px;bottom:2px;font-size:9px;opacity:.6}
 #defi .dtiles{display:flex;flex-wrap:wrap;gap:6px}
-#defi .dt{width:40px;height:40px;min-height:0;padding:0;border-radius:8px;display:grid;place-items:center;position:relative;font:700 21px/1 Figtree,sans-serif;color:var(--tileink);box-shadow:0 1px 3px #3b211829;background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4);border:0}
+#defi .dt{width:40px;height:40px;min-height:0;padding:0;border-radius:8px;display:grid;place-items:center;position:relative;font:700 21px/1 var(--f),sans-serif;color:var(--tileink);box-shadow:0 1px 3px #3b211829;background:radial-gradient(circle at 30% 35%,#7f3a2547 0 .6px,transparent 1px) 0 0/7px 9px,linear-gradient(180deg,#fff,#f7efe4);border:0}
 #defi .dt sub{position:absolute;right:3px;bottom:2px;font-size:9px;opacity:.6}
 #defi .dt.off{opacity:.28}
 #defi .dt{touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
@@ -224,7 +236,7 @@ table.bilan td{font-weight:700}
 #defi a{color:var(--acc);font-weight:600}
 #wod a,#stats a{color:var(--acc);font-weight:600}
 #stats .pair{padding:10px 0;border-top:1px solid var(--line)}#stats .pair:first-of-type{border-top:0}
-#stats .rec{font:800 22px/1.1 Figtree,sans-serif}
+#stats .rec{font:800 22px/1.1 var(--f),sans-serif}
 #stats .rec span{color:var(--vert)}
 .chatdot{margin-left:6px;vertical-align:middle}
 #cele{position:fixed;inset:0;z-index:15;display:grid;place-items:center;pointer-events:auto;background:radial-gradient(circle,#fffaf2cc,#fffaf200 70%)}
@@ -232,8 +244,8 @@ table.bilan td{font-weight:700}
 .cele-card{background:var(--card);border-radius:28px;padding:22px 26px;text-align:center;box-shadow:0 20px 50px #3b211840;max-width:min(88vw,360px);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 #cele.lv3 .cele-card,#cele.lv4 .cele-card{box-shadow:0 0 0 3px #d9a441,0 20px 60px #d9a44166}
 .wheel svg{animation:spin 1.2s linear infinite;transform-origin:50% 75%}
-.cele-t{font:800 24px/1.15 Figtree,sans-serif;margin-top:6px;color:var(--ink)}
-.cele-p{font:800 34px/1.1 Figtree,sans-serif;color:var(--vert);margin:4px 0}
+.cele-t{font:800 24px/1.15 var(--f),sans-serif;margin-top:6px;color:var(--ink)}
+.cele-p{font:800 34px/1.1 var(--f),sans-serif;color:var(--vert);margin:4px 0}
 .cele-s{color:var(--soft);font-size:15px}
 .cele-b{margin-top:8px;font-weight:700;color:var(--acc);font-size:14px}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -299,15 +311,18 @@ body.ing #back{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="themes.css">
+<script src="themes.js"></script>
 </head>
 <body>
 <header>
   <h1 id="logo" role="link" tabindex="0" title="Accueil" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="23" rx="12" ry="3" fill="#e9d6c3"/><path d="M9 4h10c0 3-2.5 4-2.5 7 0 3.5 5.5 4.5 5.5 11H6c0-6.5 5.5-7.5 5.5-11 0-3-2.5-4-2.5-7z" fill="#b35437"/><path d="M8 16h12" stroke="#86b9ad" stroke-width="2.4"/></svg>Barbotine</h1>
-  <div id="hdrR"><button id="who" hidden></button><button id="flag" type="button"></button></div>
+  <div id="hdrR"><button id="thBtn" type="button" aria-label="Mon thème" title="Mon thème"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2.200-1 1.800-2.200-.5-1.600.4-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><circle cx="7.500" cy="12" r="1.500"/><circle cx="10" cy="7.800" r="1.500"/><circle cx="14.800" cy="8" r="1.500"/></g></svg></button><button id="who" hidden></button><button id="flag" type="button"></button></div>
 </header>
 <main>
   <section id="vLogin" class="view">
     <div id="login" class="card">
+      <div id="loginArt" hidden></div>
       <h2>Bienvenue à l'atelier</h2>
       <p>Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.</p>
       <div class="seg" role="tablist"><button type="button" id="modeNew" class="on" role="tab">Créer mon pseudo</button><button type="button" id="modeBack" role="tab">J'ai déjà un pseudo</button></div>
@@ -324,7 +339,7 @@ body.ing #back{font-size:14px}
   <section id="vHome" class="view" hidden>
     <div id="homeGrid">
       <div>
-        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><button id="shareApp" class="shareL" type="button">Partager l'appli</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
+        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><button id="shareApp" class="shareL" type="button">Partager l'appli</button><button id="thLink" class="shareL th" type="button">Mon thème</button><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
         <p id="netnote" hidden></p>
         <div class="card" id="newCard" style="margin:14px 0 4px">
           <h2>Nouvelle partie</h2>
@@ -422,6 +437,14 @@ body.ing #back{font-size:14px}
     <div class="row"><button id="instLater" style="flex:1">Plus tard</button><button id="instGo" class="main" style="flex:1">Installer</button></div>
   </div>
 </div>
+<div id="thOv" class="ov" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="thT">
+    <h2 id="thT" style="margin-bottom:6px">Mon thème</h2>
+    <p class="muted" style="margin:0 0 14px">Il ne change que ton écran : ton adversaire garde le sien, même dans vos parties en cours.</p>
+    <div id="thList" role="radiogroup" aria-labelledby="thT"></div>
+    <button id="thClose" style="margin-top:14px;width:100%">Fermer</button>
+  </div>
+</div>
 <div id="cele" hidden role="status"></div>
 <div id="updBar" hidden>Nouvelle version disponible <button id="updGo">Recharger</button></div>
 <script src="config.js"></script>
@@ -433,12 +456,15 @@ const LANG = (() => { try { return localStorage.getItem('barbotine.lang') === 'e
 const L = (fr, en) => LANG === 'en' ? en : fr;
 const LOC = LANG === 'en' ? 'en-GB' : 'fr-FR';
 document.documentElement.lang = LANG;
-// Textes fixes de la page, traduits au chargement si l'interface est en anglais.
-const STATIC_EN = {"Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Code à 4 chiffres": "4-digit code", "Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.": "Pick an easy-to-remember code: you'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and 4-digit code let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
-if (LANG === 'en') {
+// Thème de l'appareil (themes.js) ; TX(clé, texte poterie) renvoie le texte du thème actif.
+const TM = window.BT || { id: 'poterie', x: null, list: [], art: {}, txt: (k, p) => p }, TX = TM.txt, TH = TM.x;
+// Textes fixes de la page, adaptés au thème puis traduits au chargement si l'interface est en anglais.
+const STATIC_EN = {"Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Code à 4 chiffres": "4-digit code", "Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.": "Pick an easy-to-remember code: you'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Mon thème": "My theme", "Fermer": "Close", "Il ne change que ton écran : ton adversaire garde le sien, même dans vos parties en cours.": "It only changes your screen: your opponent keeps theirs, even in your current games.", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and 4-digit code let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
+if (LANG === 'en' || TH) {
+  const STATIC_TX = { ...(LANG === 'en' ? STATIC_EN : {}), ...(TH ? TH.stat : {}) };
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n; (n = tw.nextNode());) { const t = n.nodeValue.trim(); if (t && STATIC_EN[t] && !n.parentNode.closest('script')) n.nodeValue = n.nodeValue.replace(t, STATIC_EN[t]) }
-  for (const a of ['placeholder', 'aria-label', 'title']) document.querySelectorAll('[' + a + ']').forEach(el => { const v = el.getAttribute(a); if (STATIC_EN[v]) el.setAttribute(a, STATIC_EN[v]) });
+  for (let n; (n = tw.nextNode());) { const t = n.nodeValue.trim(); if (t && STATIC_TX[t] && !n.parentNode.closest('script')) n.nodeValue = n.nodeValue.replace(t, STATIC_TX[t]) }
+  for (const a of ['placeholder', 'aria-label', 'title']) document.querySelectorAll('[' + a + ']').forEach(el => { const v = el.getAttribute(a); if (STATIC_TX[v]) el.setAttribute(a, STATIC_TX[v]) });
   document.title = 'Barbotine';
 }
 {
@@ -452,7 +478,7 @@ let VAL = VAL_FR, gLang = 'fr';
 const DICTS = {}, dictLoading = {};
 let dict = null, dictArr = [];
 const BLAB = LANG === 'en' ? {L2:'DL',L3:'TL',M2:'DW',M3:'TW'} : {L2:'LD',L3:'LT',M2:'MD',M3:'MT'};
-const BNAME = {L2:L('Céladon, lettre double', "Celadon, double letter"),L3:L('Turquoise, lettre triple', "Turquoise, triple letter"),M2:L('Miel, mot double', "Honey, double word"),M3:L('Grès noir, mot triple', "Black stoneware, triple word")};
+const BNAME = TH ? {L2:L('Lettre double', 'Double letter'),L3:L('Lettre triple', 'Triple letter'),M2:L('Mot double', 'Double word'),M3:L('Mot triple', 'Triple word')} : {L2:L('Céladon, lettre double', "Celadon, double letter"),L3:L('Turquoise, lettre triple', "Turquoise, triple letter"),M2:L('Miel, mot double', "Honey, double word"),M3:L('Grès noir, mot triple', "Black stoneware, triple word")};
 const DIST15 = {E:15,A:8,I:7,S:7,N:6,R:6,T:6,U:6,O:6,L:5,D:3,C:3,M:3,P:2,G:2,B:2,V:2,F:2,H:2,J:1,Q:1,X:1,Y:1,Z:1,K:1,W:1,'?':2};
 const SIZE = 15; // taille des nouvelles parties
 // Dispositions originales des bonus : un quart du plateau, reflété sur les diagonales et les axes.
@@ -484,7 +510,7 @@ const wikt = w => 'https://fr.wiktionary.org/w/index.php?search=' + encodeURICom
 const wlink = w => '<a href="' + wikt(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a>';
 function evText(e, g, i, link){
   const W = ws => (ws || []).map(link ? wlink : esc).join(', ');
-  return { play: W(e.w) + (e.full ? L(' (fournée complète)', " (full kiln)") : '') + (e.ok ? L(' · contesté, accepté', " · challenged, accepted") : ''), pass: L('passe', "passes"), swap: L('échange ', "swaps ") + e.n + L(' tuile', " tile") + (e.n > 1 ? 's' : ''), refused: L('mot contesté refusé : ', "challenged word refused: ") + W(e.w), quit: L('abandonne', "resigns"), forfeit: L('forfait (72 h sans jouer)', "forfeit (72 h without playing)") }[e.k] || '';
+  return { play: W(e.w) + (e.full ? TX('fullLog', L(' (fournée complète)', " (full kiln)")) : '') + (e.ok ? L(' · contesté, accepté', " · challenged, accepted") : ''), pass: L('passe', "passes"), swap: L('échange ', "swaps ") + e.n + L(' tuile', " tile") + (e.n > 1 ? 's' : ''), refused: L('mot contesté refusé : ', "challenged word refused: ") + W(e.w), quit: L('abandonne', "resigns"), forfeit: L('forfait (72 h sans jouer)', "forfeit (72 h without playing)") }[e.k] || '';
 }
 const readK = id => 'barbotine.read.' + id;
 const unread = id => { const r = +(store.get(readK(id)) || 0); return msgs.filter(m => m.g === id && m.by !== meK && m.t > r).length };
@@ -575,6 +601,7 @@ function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.flo
 function newBag(n, l){ const D = l === 'en' ? DIST_EN : n === 15 ? DIST15 : DIST13, a = []; for (const k in D) for (let i = 0; i < D[k]; i++) a.push(k); return shuffle(a).join('') }
 const idx = g => g.pk.indexOf(meK);
 const avc = n => ['#6fa597','#c88a2a','#2d7f86','#b35437','#7f3a25'][[...String(n || '')].reduce((t, c) => t + c.charCodeAt(0), 0) % 5];
+const avH = n => { const l = esc((n || '?').charAt(0).toUpperCase()); return TH ? '<span class="av th">' + TM.av(l, n) + '</span>' : '<span class="av" style="background:' + avc(n) + '">' + l + '</span>' };
 const rackVal = s => [...s].reduce((t, c) => t + VAL[c], 0);
 function ago(t){ const m = Math.round((Date.now() - t) / 60000); if (m < 1) return L("à l'instant", 'just now'); const v = m < 60 ? m + ' min' : Math.round(m / 60) < 24 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + L(' j', ' d'); return L('il y a ' + v, v + ' ago') }
 function state(g){
@@ -597,7 +624,7 @@ function analyze(g, pl){
   let dir = null;
   if (pl.length > 1) { if (rows.size === 1) dir = 1; else if (cols.size === 1) dir = N; else return { err: L('Les lettres doivent être sur une même ligne ou une même colonne.', "Letters must be in a single row or column.") } }
   const empty = b.every(x => x === '.');
-  if (empty && !pl.some(t => t.i === CTR)) return { err: L('Le premier mot doit passer par le tour, au centre.', "The first word must cover the wheel in the centre.") };
+  if (empty && !pl.some(t => t.i === CTR)) return { err: TX('centre', L('Le premier mot doit passer par le tour, au centre.', "The first word must cover the wheel in the centre.")) };
   if (dir) { const is = pl.map(t => t.i).sort((x, y) => x - y); for (let k = is[0]; k <= is[is.length - 1]; k += dir) if (nb[k] === '.') return { err: L('Il y a un trou dans ton mot.', "There is a gap in your word.") } }
   const fresh = new Set(pl.map(t => t.i));
   const span = (i, d) => {
@@ -701,7 +728,7 @@ function listen(){
   unsubH = db.collection('hist').where('pk', 'array-contains', meK).onSnapshot(snap => { hist = new Map(snap.docs.map(d => [d.id, d.data()])); if (!snap.metadata.fromCache) histLoaded = true; housekeeping(); checkBadges(); render() }, () => {});
   myBadges = null;
   const bK = meK;
-  db.doc(badgeKey(bK)).get().then(snap => { if (bK !== meK) return; myBadges = snap.exists ? snap.data() : { got: {}, loadedEmpty: true }; checkBadges(); render() })
+  db.doc(badgeKey(bK)).get().then(snap => { if (bK !== meK) return; myBadges = snap.exists ? snap.data() : { got: {}, loadedEmpty: true }; syncTheme(); checkBadges(); render() })
     .catch(() => { if (bK === meK) { myBadges = { got: {}, ro: true }; render() } });
   let firstM = true;
   unsubM = db.collection('msgs').where('pk', 'array-contains', meK).onSnapshot(snap => {
@@ -831,7 +858,8 @@ function kilnSnd(){
   src.start(t); src.stop(t + len);
   [[523.25, .55], [783.99, .68]].forEach(([fr, dl]) => { const o = actx.createOscillator(), gg = actx.createGain(); o.type = 'sine'; o.frequency.value = fr; o.connect(gg); gg.connect(actx.destination); gg.gain.setValueAtTime(0, t + dl); gg.gain.linearRampToValueAtTime(.12, t + dl + .02); gg.gain.exponentialRampToValueAtTime(.001, t + dl + .7); o.start(t + dl); o.stop(t + dl + .75) });
 }
-function sndUI(){ const b = $('sndBtn'); if (!b) return; b.classList.toggle('on', sndOn); b.setAttribute('aria-pressed', sndOn); b.title = sndOn ? L('Sons d\'atelier : activés', "Studio sounds: on") : L('Sons d\'atelier : coupés', "Studio sounds: off"); b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' + (sndOn ? '<path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.7 3 2.7 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>' }
+const SNDN = TX('snd', L("Sons d'atelier", 'Studio sounds'));
+function sndUI(){ const b = $('sndBtn'); if (!b) return; b.classList.toggle('on', sndOn); b.setAttribute('aria-pressed', sndOn); b.title = sndOn ? SNDN + L(' : activés', ': on') : SNDN + L(' : coupés', ': off'); b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' + (sndOn ? '<path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.7 3 2.7 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>' }
 async function alertTurn(id, text){
   if (!document.hidden) { chime(); if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]) } catch (e) {} return }
   if (pushOn) return; // la notification arrive déjà par le serveur
@@ -855,7 +883,9 @@ function pickGlaze(board){
 function rng(seed){ let h = 1779033703 ^ seed.length; for (const ch of seed) { h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19 } let a = h >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 const GLAZES = [['#86b9ad',L('céladon', "celadon")],['#5fa3ab',L('turquoise', "turquoise")],['#d9a441',L('miel', "honey")],['#b35437',L('terre cuite', "terracotta")],['#4a3b35',L('grès noir', "black stoneware")],['#efe6d8',L('porcelaine', "porcelain")],['#7d93b8',L('bleu cobalt', "cobalt blue")],['#a86f8c',L('prune', "plum")]];
 const FORMS = [L('Amphore', "Amphora"),L('Jarre', "Jar"),L('Bol', "Bowl"),L('Gourde', "Flask"),L('Vase boule', "Globe vase"),L('Carafe', "Carafe"),L('Pichet', "Pitcher"),L('Urne', "Urn")];
-function vaseSVG(seed, w = 110){
+// Objet unique de la partie : vase, chaton ou livre selon le thème.
+const vaseSVG = (seed, w = 110) => TH ? TH.obj(rng(seed), w) : potSVG(seed, w);
+function potSVG(seed, w){
   const r = rng(seed), H = 140, cx = 60;
   const foot = 14 + r() * 12, belly = 28 + r() * 18, bellyY = 70 + r() * 35, neck = 9 + r() * 12, neckY = 30 + r() * 18, lip = neck + 3 + r() * 9, top = 12;
   const p = s => [cx + s, cx - s];
@@ -871,11 +901,11 @@ function vaseSVG(seed, w = 110){
   return `<svg width="${w}" height="${Math.round(w * 150 / 120)}" viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="${id}"><path d="${path}"/></clipPath><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>` +
     `<ellipse cx="60" cy="${H + 3}" rx="${foot + 14}" ry="4" fill="#3b2118" opacity=".12"/><g clip-path="url(#${id})"><rect width="120" height="150" fill="${body}"/>${bh}<path d="${drip}" fill="${glaze}"/>${dots}<rect width="120" height="150" fill="url(#${id}s)"/></g><ellipse cx="60" cy="${top}" rx="${lip}" ry="3" fill="#3b2118" opacity=".25"/></svg>`;
 }
-function vaseName(seed){ const r = rng(seed); const f = FORMS[Math.floor(r() * 100) % FORMS.length]; r(); r(); r(); r(); r(); r(); const gi = Math.floor(r() * GLAZES.length); return L(f + ' ' + GLAZES[gi][1], GLAZES[gi][1].charAt(0).toUpperCase() + GLAZES[gi][1].slice(1) + ' ' + f.toLowerCase()) }
+function vaseName(seed){ if (TH) return TH.objName(rng(seed)); const r = rng(seed); const f = FORMS[Math.floor(r() * 100) % FORMS.length]; r(); r(); r(); r(); r(); r(); const gi = Math.floor(r() * GLAZES.length); return L(f + ' ' + GLAZES[gi][1], GLAZES[gi][1].charAt(0).toUpperCase() + GLAZES[gi][1].slice(1) + ' ' + f.toLowerCase()) }
 const gameSeed = g => (g.log || []).filter(e => e.k === 'play').map(e => (e.w || []).join('')).join('-') + '|' + g.scores.join('-') + '|' + (g.created || '');
 
 // --- fêtes ---
-const CELE = [
+const CELE = TH ? TH.cele : [
   { min: 20, t: [L('Belle pièce !', "Lovely piece!"), L('Joli tournage !', "Nice throwing!"), L('Ça prend forme !', "It's taking shape!"), L('Bien centré !', "Well centred!")], s: [L("L'argile t'obéit.", "The clay obeys you."), L('Les mains sont sûres aujourd\'hui.', "Steady hands today."), L('Une forme qui promet.', "A promising shape.")] },
   { min: 40, t: [L('Sortie de four parfaite !', "Perfect firing!"), L('Émail impeccable !', "Flawless glaze!"), L('Une pièce de vitrine !', "A showcase piece!")], s: [L('Pas une bulle, pas une fêlure.', "Not a bubble, not a crack."), L('Le four a rendu le meilleur.', "The kiln gave its best."), L("Tout l'atelier s'arrête pour regarder.", "The whole studio stops to look.")] },
   { min: 60, t: [L("Chef-d'œuvre de l'atelier !", "Studio masterpiece!"), L("Digne d'un musée !", "Museum-worthy!"), L('Le four en tremble encore !', "The kiln is still shaking!")], s: [L("On en parlera longtemps à l'atelier.", "The studio will talk about it for ages."), L('Une pièce unique, signée de ta main.', "A one-of-a-kind piece, signed by your hand."), L('Le tour tourne encore de plaisir.', "The wheel is still spinning with joy.")] }
@@ -890,20 +920,21 @@ function confetti(n){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const c = document.createElement('canvas'); c.className = 'confetti'; document.body.appendChild(c);
   const dpr = devicePixelRatio || 1, W = innerWidth, H = innerHeight; c.width = W * dpr; c.height = H * dpr; const x = c.getContext('2d'); x.scale(dpr, dpr);
-  const cols = ['#86b9ad', '#5fa3ab', '#d9a441', '#b35437', '#efe6d8', '#7d93b8', '#a86f8c'];
+  const cols = TH ? TH.conf.cols : ['#86b9ad', '#5fa3ab', '#d9a441', '#b35437', '#efe6d8', '#7d93b8', '#a86f8c'];
   const P = Array.from({ length: n }, () => ({ x: W / 2 + (Math.random() - .5) * 80, y: H * .42, vx: (Math.random() - .5) * 11, vy: -6 - Math.random() * 9, r: Math.random() * 6.3, vr: (Math.random() - .5) * .3, s: 5 + Math.random() * 7, c: pick(cols), k: Math.floor(Math.random() * 3) }));
   const t0 = performance.now();
   (function f(t){
     const el = t - t0; x.clearRect(0, 0, W, H);
-    for (const p of P) { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = Math.max(0, 1 - el / 2600); x.fillStyle = p.c; x.beginPath(); if (p.k === 0) { x.moveTo(-p.s / 2, -p.s / 3); x.lineTo(p.s / 2, -p.s / 2); x.lineTo(p.s / 3, p.s / 2); x.lineTo(-p.s / 2, p.s / 3) } else if (p.k === 1) x.ellipse(0, 0, p.s / 2, p.s / 3, 0, 0, 7); else { x.moveTo(0, -p.s / 2); x.lineTo(p.s / 2, p.s / 2); x.lineTo(-p.s / 2, p.s / 3) } x.fill(); x.restore() }
+    for (const p of P) { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = Math.max(0, 1 - el / 2600); x.fillStyle = p.c; if (TH) { TH.conf.draw(x, p); x.restore(); continue } x.beginPath(); if (p.k === 0) { x.moveTo(-p.s / 2, -p.s / 3); x.lineTo(p.s / 2, -p.s / 2); x.lineTo(p.s / 3, p.s / 2); x.lineTo(-p.s / 2, p.s / 3) } else if (p.k === 1) x.ellipse(0, 0, p.s / 2, p.s / 3, 0, 0, 7); else { x.moveTo(0, -p.s / 2); x.lineTo(p.s / 2, p.s / 2); x.lineTo(-p.s / 2, p.s / 3) } x.fill(); x.restore() }
     if (el < 2700) requestAnimationFrame(f); else c.remove();
   })(t0);
 }
 let celeT = 0;
 function showCele(title, sub, pts, level, extra){
   const el = $('cele');
-  el.innerHTML = '<div class="cele-card"><div class="wheel" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><ellipse cx="32" cy="50" rx="27" ry="7" fill="#b35437"/><ellipse cx="32" cy="47" rx="27" ry="7" fill="#d4785a"/><path d="M22 46c0-9 3-13 3-20s-3-8-3-12h20c0 4-3 5-3 12s3 11 3 20z" fill="' + pick(['#86b9ad', '#d9a441', '#5fa3ab', '#efe6d8']) + '" stroke="#3b2118" stroke-opacity=".2"/></svg></div>' +
-    '<div class="cele-t">' + esc(title) + '</div>' + (pts ? '<div class="cele-p">+' + pts + L(' pts</div>', " pts</div>") : '') + '<div class="cele-s">' + esc(sub) + '</div>' + (extra || '') + '</div>';
+  const full = level === 4;
+  el.innerHTML = (TH ? '<div class="cele-card' + (full ? ' full' : '') + '"><div class="art" aria-hidden="true">' + TH.cele1(level, full) + '</div>' : '<div class="cele-card"><div class="wheel" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><ellipse cx="32" cy="50" rx="27" ry="7" fill="#b35437"/><ellipse cx="32" cy="47" rx="27" ry="7" fill="#d4785a"/><path d="M22 46c0-9 3-13 3-20s-3-8-3-12h20c0 4-3 5-3 12s3 11 3 20z" fill="' + pick(['#86b9ad', '#d9a441', '#5fa3ab', '#efe6d8']) + '" stroke="#3b2118" stroke-opacity=".2"/></svg></div>') +
+    '<div class="cele-t">' + esc(title) + '</div>' + (pts ? '<div class="cele-p">+' + pts + L(' pts</div>', " pts</div>") : '') + '<div class="cele-s">' + esc(sub) + '</div>' + (extra || '') + (full && TM.id === 'univ' ? '<div class="dipl"><div><span>' + L('Décerné à', 'Awarded to') + '</span><b>' + esc(me) + '</b></div>' + TM.seal + '</div>' : '') + '</div>';
   el.hidden = false; el.classList.remove('lv1', 'lv2', 'lv3', 'lv4'); el.classList.add('lv' + level);
   confetti(30 + level * 35); fanfare(level);
   if (navigator.vibrate) try { navigator.vibrate(level > 2 ? [80, 40, 80, 40, 160] : [60, 40, 90]) } catch (e) {}
@@ -938,7 +969,7 @@ function bilanOf(g){
 }
 function bilanRows(g, i){
   const B = bilanOf(g), o = 1 - i, ks = [i, o];
-  const bonus = b => { const x = []; if (b.full) x.push(b.full + L(' fournée', " full kiln") + (b.full > 1 ? 's' : '')); if (b.glaze) x.push(b.glaze + ' four' + (b.glaze > 1 ? 's' : '') + ' surprise'); if (b.wod) x.push(b.wod + L(' mot', " word") + (b.wod > 1 ? 's' : '') + L(' du jour', " of the day")); return x.join(', ') || L('aucun', "none") };
+  const bonus = b => { const x = []; const q = (n, a) => n + a[n > 1 ? 1 : 0]; if (b.full) x.push(q(b.full, TH ? TH.bon.full : L([' fournée', ' fournées'], [' full kiln', ' full kilns']))); if (b.glaze) x.push(q(b.glaze, TH ? TH.bon.sur : L([' four surprise', ' fours surprise'], [' surprise kiln', ' surprise kilns']))); if (b.wod) x.push(b.wod + L(' mot', " word") + (b.wod > 1 ? 's' : '') + L(' du jour', " of the day")); return x.join(', ') || L('aucun', "none") };
   return [
     [L('Score', "Score"), ks.map(k => String(g.scores[k]))],
     [L('Mots posés', "Words played"), ks.map(k => String(B[k].n))],
@@ -954,46 +985,47 @@ function bilanHTML(g, i){
   return L('<table class="bilan"><thead><tr><th></th><th>Toi</th><th>', "<table class=\"bilan\"><thead><tr><th></th><th>You</th><th>") + esc(g.p[o]) + '</th></tr></thead><tbody>' + bilanRows(g, i).map(([l, v]) => '<tr><th>' + l + '</th><td>' + esc(v[0]) + '</td><td>' + esc(v[1]) + '</td></tr>').join('') + L('</tbody></table><button data-a="share" class="main" style="width:100%;margin-top:10px">Partager le bilan</button>', "</tbody></table><button data-a=\"share\" class=\"main\" style=\"width:100%;margin-top:10px\">Share the summary</button>");
 }
 async function shareBilan(g, i){
+  const C = TH ? TH.img : { bg: '#fffaf2', acc: '#b35437', soft: '#8a6f62', ink: '#3b2118', line: '#ecdccb' }, F1 = TH ? TH.font : 'Figtree';
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g), o = 1 - i;
-  x.fillStyle = '#fffaf2'; x.fillRect(0, 0, W, H);
-  x.fillStyle = '#b35437'; x.fillRect(0, 0, W, 14);
-  const F = (w, z) => w + ' ' + z + 'px Figtree, sans-serif';
-  x.fillStyle = '#b35437'; x.font = F(800, 46); x.textAlign = 'left'; x.fillText('Barbotine', 70, 100);
-  x.fillStyle = '#8a6f62'; x.font = F(500, 30); x.fillText(L('Bilan de partie · ', "Game summary · ") + new Date(g.updated || Date.now()).toLocaleDateString(LOC), 70, 148);
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+  x.fillStyle = C.acc; x.fillRect(0, 0, W, 14);
+  const F = (w, z) => w + ' ' + z + 'px ' + F1 + ', sans-serif';
+  x.fillStyle = C.acc; x.font = F(800, 46); x.textAlign = 'left'; x.fillText('Barbotine', 70, 100);
+  x.fillStyle = C.soft; x.font = F(500, 30); x.fillText(L('Bilan de partie · ', "Game summary · ") + new Date(g.updated || Date.now()).toLocaleDateString(LOC), 70, 148);
   try {
     const img = new Image(); const svg = vaseSVG(sd, 260).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
     x.drawImage(img, W - 70 - 260, 40, 260, 260 * img.height / img.width || 260);
   } catch (e) {}
-  x.fillStyle = '#3b2118'; x.font = F(700, 34); x.fillText(vaseName(sd), 70, 214);
+  x.fillStyle = C.ink; x.font = F(700, 34); x.fillText(vaseName(sd), 70, 214);
   const res = g.winner === -1 ? L('Égalité', "Draw") : g.p[g.winner] + ' gagne';
   x.font = F(800, 64); x.fillText(res, 70, 300);
   x.font = F(800, 92); x.fillText(g.scores[i] + ' – ' + g.scores[o], 70, 410);
-  x.font = F(600, 30); x.fillStyle = '#8a6f62'; x.fillText(g.p[i] + '  ·  ' + g.p[o], 70, 456);
+  x.font = F(600, 30); x.fillStyle = C.soft; x.fillText(g.p[i] + '  ·  ' + g.p[o], 70, 456);
   const rows = bilanRows(g, i).slice(1);
   let y = 560; const c1 = 70, c2 = 440, c3 = 760;
-  x.font = F(700, 30); x.fillStyle = '#b35437'; x.fillText(g.p[i], c2, y - 40); x.fillText(g.p[o], c3, y - 40);
+  x.font = F(700, 30); x.fillStyle = C.acc; x.fillText(g.p[i], c2, y - 40); x.fillText(g.p[o], c3, y - 40);
   for (const [l, v] of rows) {
-    x.strokeStyle = '#ecdccb'; x.lineWidth = 2; x.beginPath(); x.moveTo(70, y - 26); x.lineTo(W - 70, y - 26); x.stroke();
-    x.fillStyle = '#8a6f62'; x.font = F(500, 28); x.fillText(l, c1, y + 14);
-    x.fillStyle = '#3b2118';
-    const put = (t, px, mw) => { let z = 28; x.font = F(700, z); while (x.measureText(t).width > mw && z > 18) { z--; x.font = F(700, z) } let s2 = t; while (x.measureText(s2).width > mw && s2.length > 3) s2 = s2.slice(0, -2) + '…'; x.fillText(s2, px, y + 14) };
+    x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(70, y - 26); x.lineTo(W - 70, y - 26); x.stroke();
+    x.fillStyle = C.soft; x.font = F(500, 28); x.fillText(l, c1, y + 14);
+    x.fillStyle = C.ink;
+    const put = (t, px, mw) => { let z = 28; x.font = F(700, z); while (x.measureText(t).width > mw && z > 14) { z--; x.font = F(700, z) } let s2 = t; while (x.measureText(s2).width > mw && s2.length > 3) s2 = s2.slice(0, -2) + '…'; x.fillText(s2, px, y + 14) };
     put(v[0], c2, c3 - c2 - 16); put(v[1], c3, W - 70 - c3);
     y += 96;
   }
-  x.fillStyle = '#b8a597'; x.font = F(500, 24); x.fillText(L('Un jeu de lettres à deux, façonné à l\'atelier.', "A word game for two, shaped in the studio."), 70, H - 60);
+  x.fillStyle = TH ? C.soft : '#b8a597'; x.font = F(500, 24); x.fillText(TX('foot', L('Un jeu de lettres à deux, façonné à l\'atelier.', "A word game for two, shaped in the studio.")), 70, H - 60);
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   const file = new File([blob], 'barbotine-bilan.png', { type: 'image/png' });
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: L('Barbotine : bilan de partie', "Barbotine: game summary") }); return } } catch (e) { if (e && e.name === 'AbortError') return }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'barbotine-bilan.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 function celebrate(c){
-  const bon = (c.bon || []).map(b => b === 'glaze' ? L('<div class="cele-b">✦ Four surprise : +', "<div class=\"cele-b\">✦ Surprise kiln: +") + GLAZE_PTS + '</div>' : b === 'wod' ? L('<div class="cele-b">★ Mot du jour posé : +', "<div class=\"cele-b\">★ Word of the day: +") + WOD_PTS + '</div>' : '').join('');
-  if (c.full) return showCele(L('Fournée complète !', "Full kiln!"), L('Les 7 tuiles d\'un coup : le four est plein à craquer.', "All 7 tiles at once: the kiln is packed full."), c.pts, 4, bon);
+  const bon = (c.bon || []).map(b => b === 'glaze' ? '<div class="cele-b">✦ ' + TX('surprise', L('Four surprise', 'Surprise kiln')) + L(' : +', ': +') + GLAZE_PTS + '</div>' : b === 'wod' ? L('<div class="cele-b">★ Mot du jour posé : +', "<div class=\"cele-b\">★ Word of the day: +") + WOD_PTS + '</div>' : '').join('');
+  if (c.full) return showCele(TX('fullT', L('Fournée complète !', "Full kiln!")), TX('fullS', L('Les 7 tuiles d\'un coup : le four est plein à craquer.', "All 7 tiles at once: the kiln is packed full.")), c.pts, 4, bon);
   let lv = 0; CELE.forEach((x, k) => { if (c.pts >= x.min) lv = k + 1 });
   if (lv) { const x = CELE[lv - 1]; return showCele(pick(x.t), pick(x.s), c.pts, lv, bon) }
-  if (bon) showCele(c.bon.includes('wod') ? L('Le mot du jour !', "The word of the day!") : L('Four surprise !', "Surprise kiln!"), c.bon.includes('wod') ? L('Tu as posé le mot du jour.', "You played the word of the day.") : L('Tu as trouvé la case émaillée.', "You found the glazed square."), c.pts, 1, bon);
+  if (bon) showCele(c.bon.includes('wod') ? L('Le mot du jour !', "The word of the day!") : TX('surpriseT', L('Four surprise !', "Surprise kiln!")), c.bon.includes('wod') ? L('Tu as posé le mot du jour.', "You played the word of the day.") : TX('surpriseS', L('Tu as trouvé la case émaillée.', "You found the glazed square.")), c.pts, 1, bon);
 }
 
 // --- badges ---
@@ -1015,6 +1047,7 @@ const BADGES = [
   { id: 'remontada', n: L('Retour de flamme', "Comeback"), d: L('Gagner après avoir eu 30 points de retard.', "Win after trailing by 30 points."), f: 4 },
   { id: 'chat20', n: L('Bavarde du tour', "Chatterbox"), d: L('Envoyer 20 messages.', "Send 20 messages."), f: 6 }
 ];
+if (TH) for (const b of BADGES) { b.n = TH.badges[b.id] || b.n; if (b.id === 'glaze') b.d = TH.glazeD }
 let myBadges = null, badgeBusy = false;
 const badgeKey = k => 'badges/' + encodeURIComponent(k).replace(/%/g, '_');
 function earnedBadges(){
@@ -1041,11 +1074,12 @@ async function checkBadges(){
   badgeBusy = true;
   try {
     const got = { ...have }; fresh.forEach(b => got[b] = Date.now());
-    await db.doc(badgeKey(meK)).set({ name: me, got });
+    const th = myBadges.theme ? { theme: myBadges.theme, themeT: myBadges.themeT } : {};
+    await db.doc(badgeKey(meK)).set({ name: me, got, ...th });
     const first = !Object.keys(have).length && myBadges.loadedEmpty;
-    myBadges = { got };
+    myBadges = { got, ...th };
     const b = BADGES.find(x => x.id === fresh[0]);
-    setTimeout(() => showCele(fresh.length > 1 ? fresh.length + L(' nouveaux badges !', " new badges!") : L('Nouveau badge !', "New badge!"), fresh.length > 1 ? fresh.map(id => BADGES.find(x => x.id === id).n).join(' · ') : b.n + ' : ' + b.d, 0, 2, L('<div class="cele-b">Retrouve-les sur ton étagère, à l\'accueil.</div>', "<div class=\"cele-b\">Find them on your shelf, on the home screen.</div>")), first ? 1500 : 900);
+    setTimeout(() => showCele(fresh.length > 1 ? fresh.length + L(' nouveaux badges !', " new badges!") : L('Nouveau badge !', "New badge!"), fresh.length > 1 ? fresh.map(id => BADGES.find(x => x.id === id).n).join(' · ') : b.n + ' : ' + b.d, 0, 2, '<div class="cele-b">' + TX('shelfNew', L('Retrouve-les sur ton étagère, à l\'accueil.', 'Find them on your shelf, on the home screen.')) + '</div>'), first ? 1500 : 900);
     render();
   } catch (e) {} finally { badgeBusy = false }
 }
@@ -1066,25 +1100,62 @@ function renderShelf(){
   const LIST = BADGES.filter(b => b.id !== 'wod' || got[b.id]); // mot du jour retiré : badge gardé seulement s'il est déjà gagné
   const n = LIST.filter(b => got[b.id]).length;
   el.hidden = !me;
-  const html = L('<h2 style="font-size:18px">Étagère <span class="muted" style="font-weight:600">', "<h2 style=\"font-size:18px\">Shelf <span class=\"muted\" style=\"font-weight:600\">") + n + ' / ' + BADGES.length + '</span></h2><div class="shelf">' + LIST.map(b => {
+  const html = '<h2 style="font-size:18px">' + TX('shelf', L('Étagère', 'Shelf')) + ' <span class="muted" style="font-weight:600">' + n + ' / ' + BADGES.length + '</span></h2><div class="shelf">' + LIST.map(b => {
     const k = BADGES.indexOf(b), on = !!got[b.id], col = GLAZES[(k * 3) % GLAZES.length][0];
-    return '<button class="bdg' + (on ? ' on' : '') + '" data-b="' + b.id + '" title="' + esc(b.n + ' : ' + b.d) + '"><svg viewBox="0 0 48 44" width="44" height="40" aria-hidden="true"><path d="' + SHAPES[b.f] + '" fill="' + (on ? col : 'none') + '" stroke="' + (on ? '#3b2118' : '#b9a48f') + '" stroke-opacity="' + (on ? '.25' : '1') + '" stroke-width="1.5" stroke-dasharray="' + (on ? '0' : '3 3') + '"/></svg><span>' + esc(on ? b.n : '?') + '</span></button>';
-  }).join('') + L('</div><p class="muted" id="bdgInfo" style="margin:8px 0 0;min-height:20px">Touche une pièce pour voir comment l\'obtenir.</p>', "</div><p class=\"muted\" id=\"bdgInfo\" style=\"margin:8px 0 0;min-height:20px\">Tap a piece to see how to earn it.</p>");
+    return '<button class="bdg' + (on ? ' on' : '') + '" data-b="' + b.id + '" title="' + esc(b.n + ' : ' + b.d) + '">' + (TH ? '<span class="ba">' + TH.badge(k, on) + '</span>' : '<svg viewBox="0 0 48 44" width="44" height="40" aria-hidden="true"><path d="' + SHAPES[b.f] + '" fill="' + (on ? col : 'none') + '" stroke="' + (on ? '#3b2118' : '#b9a48f') + '" stroke-opacity="' + (on ? '.25' : '1') + '" stroke-width="1.5" stroke-dasharray="' + (on ? '0' : '3 3') + '"/></svg>') + '<span>' + esc(on ? b.n : '?') + '</span></button>';
+  }).join('') + '</div><p class="muted" id="bdgInfo" style="margin:8px 0 0;min-height:20px">' + TX('shelfTip', L('Touche une pièce pour voir comment l\'obtenir.', 'Tap a piece to see how to earn it.')) + '</p>';
   if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html }
 }
 function renderGallery(){
   const el = $('gallery'); if (!el) return;
   const items = [...hist.entries()].filter(([, h]) => h.pk.includes(meK)).sort((a, b) => b[1].ended - a[1].ended).slice(0, 12);
   el.hidden = !items.length; if (!items.length) return;
-  const html = L('<h2 style="font-size:18px">Galerie des pièces</h2><div class="gal">', "<h2 style=\"font-size:18px\">Gallery</h2><div class=\"gal\">") + items.map(([id, h]) => { const i = h.pk.indexOf(meK), o = 1 - i, sd = h.seed || id; return '<div class="gv">' + vaseSVG(sd, 72) + '<b>' + esc(vaseName(sd)) + '</b><span>' + (h.winner === i ? L('Gagnée', "Won") : h.winner === -1 ? L('Égalité', "Draw") : L('Perdue', "Lost")) + ' · ' + h.scores[i] + '–' + h.scores[o] + L('<br>contre ', "<br>vs ") + esc(h.p[o]) + '</span></div>' }).join('') + '</div>';
+  const html = '<h2 style="font-size:18px">' + TX('gallery', L('Galerie des pièces', 'Gallery')) + '</h2><div class="gal">' + items.map(([id, h]) => { const i = h.pk.indexOf(meK), o = 1 - i, sd = h.seed || id; return '<div class="gv">' + vaseSVG(sd, 72) + '<b>' + esc(vaseName(sd)) + '</b><span>' + (h.winner === i ? L('Gagnée', "Won") : h.winner === -1 ? L('Égalité', "Draw") : L('Perdue', "Lost")) + ' · ' + h.scores[i] + '–' + h.scores[o] + L('<br>contre ', "<br>vs ") + esc(h.p[o]) + '</span></div>' }).join('') + '</div>';
   if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html }
+}
+// ---------- thème personnel ----------
+// Gardé sur l'appareil, et avec les badges du pseudo pour suivre la joueuse sur ses autres appareils.
+const themeLocal = () => ({ id: TM.id, t: +(store.get('barbotine.themeT') || 0), k: store.get('barbotine.themeK') || '' });
+function keepTheme(id, t, k){ store.set('barbotine.theme', id); store.set('barbotine.themeT', String(t)); store.set('barbotine.themeK', k) }
+async function pushTheme(id, t){
+  if (!db || !meK || !myBadges || myBadges.ro) return;
+  try { const ref = db.doc(badgeKey(meK)), sn = await ref.get(), d = sn.exists ? sn.data() : { name: me, got: {} }; await ref.set({ ...d, theme: id, themeT: t }); Object.assign(myBadges, { theme: id, themeT: t }) } catch (e) {}
+}
+function syncTheme(){
+  if (!window.BT) return;
+  const l = themeLocal(), r = myBadges && myBadges.theme ? { id: myBadges.theme, t: +myBadges.themeT || 0 } : null, other = l.k && l.k !== meK;
+  if (r && (other || r.t > l.t)) { keepTheme(r.id, r.t, meK); if (r.id !== TM.id) location.reload(); return }
+  if (other) { keepTheme('poterie', 0, meK); if (TM.id !== 'poterie') location.reload(); return }
+  if (l.t && (!r || l.t > r.t)) { store.set('barbotine.themeK', meK); pushTheme(l.id, l.t) }
+}
+const TLOOK = { poterie: ['#fffaf2', '#3b2118', '#b35437', 'background:linear-gradient(#fff,#f7efe4);border-radius:22%;box-shadow:0 0 0 1px #7f3a2566,0 1px 2px #3b211866'], chat: ['#eceaea', '#35313d', '#4d4759', 'background:linear-gradient(#fff,#f6f4f1);border-radius:32%;box-shadow:0 0 0 1px #8d8791,inset 0 -2px 0 #dcd8d6'], univ: ['#fdfcf8', '#17223c', '#1b2c4f', 'background:linear-gradient(#fffef8,#f1e9d0);border-radius:9%;box-shadow:0 0 0 1px #81724a,inset 0 -2px 0 #cfc096;font-family:Georgia,serif'] };
+function openTheme(){
+  $('thList').innerHTML = TM.list.map(t => { const [b, i, a, ti] = TLOOK[t.id], on = t.id === TM.id; return '<button type="button" class="tho" role="radio" aria-checked="' + on + '" data-th="' + t.id + '" style="--tb:' + b + ';--ti:' + i + ';--ta:' + a + '"><span class="ar" aria-hidden="true">' + (t.id === 'poterie' ? potSVG('barbotine', 54) : TM.art[t.id]()) + '</span><span class="nm">' + t.n + '<span aria-hidden="true" style="display:inline-flex;gap:3px">' + [...L('MOT', 'ABC')].map(c => '<i style="' + ti + '">' + c + '</i>').join('') + '</span></span><span class="ck" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="ds">' + t.d + '</span></button>' }).join('');
+  $('thOv').hidden = false; const c = $('thList').querySelector('[aria-checked=true]'); if (c) c.focus({ preventScroll: true });
+}
+$('thBtn').hidden = $('thLink').hidden = !window.BT;
+$('thBtn').addEventListener('click', openTheme); $('thLink').addEventListener('click', openTheme);
+$('thClose').addEventListener('click', () => $('thOv').hidden = true);
+$('thOv').addEventListener('click', e => { if (e.target.id === 'thOv') $('thOv').hidden = true });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('thOv').hidden = true });
+$('thList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-th]'); if (!b) return; const id = b.dataset.th;
+  if (id === TM.id) { $('thOv').hidden = true; return }
+  const t = Date.now(); keepTheme(id, t, meK); $('thList').querySelectorAll('button').forEach(x => { x.disabled = true; x.setAttribute('aria-checked', x === b) });
+  await Promise.race([pushTheme(id, t), new Promise(r => setTimeout(r, 1200))]); location.reload();
+});
+if (TH) {
+  $('logo').querySelector('svg').outerHTML = TH.logo;
+  $('loginArt').innerHTML = TH.login; $('loginArt').hidden = false;
+  document.querySelector('.hero').insertAdjacentHTML('beforeend', TH.hero);
+  if (TH.peek) $('gTop').insertAdjacentHTML('beforeend', '<div class="peek" aria-hidden="true">' + TH.peek + '</div>');
 }
 function remontadaOf(g){
   const s = [0, 0], r = [false, false];
   for (const e of g.log || []) { if (e.k === 'play') s[e.by] += e.p; for (const q of [0, 1]) if (s[1 - q] - s[q] >= 30) r[q] = true }
   return [r[0] && g.winner === 0, r[1] && g.winner === 1];
 }
-const REACTS = ['👏', '😮', '😂', '❤️'];
+const REACTS = TH ? TH.reacts : ['👏', '😮', '😂', '❤️'];
 async function sendReact(em){
   const g = games.get(curId); if (!g || !db) return;
   const lg0 = (g.log || [])[(g.log || []).length - 1]; if (!lg0) return;
@@ -1159,7 +1230,7 @@ function renderHome(){
     const st = { mine: L("À toi de jouer", "Your turn"), judge: g.p[o] + L(' conteste un mot : à toi de juger', " challenges a word: your call"), wait: L('Au tour de ', "Waiting for ") + g.p[o], waitjudge: g.p[o] + L(' juge ton mot contesté', " is judging your challenged word"),
       over: g.winner === -1 ? L('Égalité', "Draw") : (g.winner === i ? L('Gagnée', "Won") : L('Perdue', "Lost")) }[s];
     const nu = unread(id);
-    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '"><span class="av" style="background:' + avc(g.p[o]) + '">' + esc((g.p[o] || '?').charAt(0).toUpperCase()) + '</span><span class="opp">' + esc(g.p[o]) + (nu ? '<span class="dot chatdot" aria-label="' + nu + L(' message(s) non lu(s)">', " unread message(s)\">") + nu + '</span>' : '') + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
+    return '<li><button class="game' + (s === 'mine' || s === 'judge' ? ' mine' : '') + '" data-id="' + esc(id) + '">' + avH(g.p[o]) + '<span class="opp">' + esc(g.p[o]) + (nu ? '<span class="dot chatdot" aria-label="' + nu + L(' message(s) non lu(s)">', " unread message(s)\">") + nu + '</span>' : '') + '</span><span class="sc">' + g.scores[i] + ' – ' + g.scores[o] + '</span><span class="st st1">' + esc(st) + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
   };
   const sec = (t, a, m) => a.length ? '<div class="sect' + (m ? ' mine' : '') + '">' + t.toUpperCase() + '</div><ul class="list">' + a.map(row).join('') + '</ul>' : '';
   setHTML($('lists'), (all.length ? '' : '<div class="sect">' + (loaded || !db ? L('Aucune partie pour l\'instant. Lance-en une !', "No games yet. Start one!") : L('Chargement des parties…', "Loading games…")) + '</div>') +
@@ -1356,7 +1427,7 @@ function renderGame(g){
   if (plCount >= 0 && placed.length > plCount) toc();
   plCount = placed.length;
   if (plSig(placed) !== plSaved.k) { plSaved = { t: Date.now(), k: plSig(placed) }; store.set(plK, JSON.stringify({ t: plSaved.t, pl: placed.map(t => ({ i: t.i, ch: t.ch, j: t.j })) })); if (s !== 'over') pushPrep(curId) }
-  setHTML($('players'), [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '"><span class="av" style="background:' + avc(g.p[k]) + '">' + esc((g.p[k] || '?').charAt(0).toUpperCase()) + '</span><div><div class="n">' + (k === i ? L('Toi', "You") : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join(''));
+  setHTML($('players'), [i, o].map(k => '<div class="pl' + (g.status !== 'over' && g.turn === k ? ' on' : '') + (k === i ? ' me' : '') + '">' + avH(g.p[k]) + '<div><div class="n">' + (k === i ? L('Toi', "You") : esc(g.p[k])) + '</div><div class="s">' + g.scores[k] + '</div></div></div>').join(''));
   const tt = s === 'mine' ? L('À toi de jouer', "Your turn") : s === 'wait' ? L('Au tour de ', "Waiting for ") + g.p[o] : s === 'judge' ? L('À toi de décider', "Your decision") : s === 'waitjudge' ? L('Décision de ', "Waiting for decision: ") + g.p[o] : L('Partie terminée', "Game over");
   $('gTitle').textContent = tt; $('gTitle').className = s === 'mine' || s === 'judge' ? 'mine' : '';
   const dk = document.querySelector('.dock'); if (dk) { dk.classList.toggle('mine', s === 'mine'); dk.classList.toggle('wait', s !== 'mine') }
@@ -1382,10 +1453,10 @@ function renderGame(g){
     else if (ghost && ghost.id === curId && ghost.tiles.has(k)) { const t = ghost.tiles.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' bmg' }
     else if (pmap.has(k)) { const t = pmap.get(k); ch = t.j ? t.ch.toLowerCase() : t.ch; cls = ' pend' }
     if (ch) { const j = ch === ch.toLowerCase(); inner = '<span class="t' + cls + (j ? ' j' : '') + '">' + ch.toUpperCase() + (j ? '' : '<sub>' + VAL[ch] + '</sub>') + '</span>' }
-    else if (k === CTR) inner = '<svg width="62%" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>';
+    else if (k === CTR) inner = TH ? TH.ctr : '<svg width="62%" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>';
     else if (bo) inner = BLAB[bo];
     if (k === endK && a && a.ws) inner += '<span class="pts' + (a.ok ? '' : ' no') + '">' + (a.ok ? '' : '? ') + a.pts + '</span>';
-    if (k === g.glaze && g.status === 'active' && b === '.' && !pl.has(k)) inner += '<span class="glz" aria-hidden="true">✦</span>';
+    if (k === g.glaze && g.status === 'active' && b === '.' && !pl.has(k)) inner += '<span class="glz" aria-hidden="true">' + (TH ? TH.sur : '✦') + '</span>';
     h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (k === g.glaze && g.status === 'active' && b === '.' ? ' glazed' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? L(', centre', ", centre") : '') + '">' + inner + '</button>';
   }
   const bd = $('board'); setHTML(bd, h); bd.style.setProperty('--n', N); bd.style.setProperty('--k', 13 / N);
@@ -1413,7 +1484,7 @@ function renderGame(g){
     else if (!placed.length) { const left = Math.ceil((3 * DAY - (Date.now() - (g.updated || Date.now()))) / 3600000); say(sel !== null ? L('Touche une case du plateau.', "Tap a square on the board.") : left <= 48 ? L("C'est ton tour. Attention : forfait dans ", "Your turn. Careful: forfeit in ") + Math.max(left, 1) + L(' h si tu ne joues pas.', " h if you don't play.") : L("C'est ton tour : touche une tuile puis une case.", "Your turn: tap a tile, then a square."), sel === null && left <= 48) }
     else if (a.err) say(a.err, true);
     else if (!a.ok) say((a.bad.length > 1 ? L('Pas dans le dictionnaire : ', "Not in the dictionary: ") : L('Pas dans le dictionnaire : ', "Not in the dictionary: ")) + a.bad.join(', ') + L('. Tu peux contester.', ". You can challenge."), true);
-    else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? L(' · fournée complète +40', " · full kiln +40") : '') + ((a.bon || []).includes('glaze') ? L(' · four surprise +', " · surprise kiln +") + GLAZE_PTS : '') + ((a.bon || []).includes('wod') ? L(' · mot du jour +', " · word of the day +") + WOD_PTS : ''));
+    else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? TX('fullMsg', L(' · fournée complète +40', " · full kiln +40")) : '') + ((a.bon || []).includes('glaze') ? L(' · four surprise +', " · surprise kiln +") + GLAZE_PTS : '') + ((a.bon || []).includes('wod') ? L(' · mot du jour +', " · word of the day +") + WOD_PTS : ''));
   } else if (s === 'wait') {
     if (!placed.length) say(L('Au tour de ', "Waiting for ") + g.p[o] + L('. En attendant, tu peux préparer ton mot sur le plateau.', ". Meanwhile, you can prepare your word on the board."));
     else if (!dict || !a) say(L('Coup préparé.', "Move prepared."));
@@ -1425,7 +1496,7 @@ function renderGame(g){
   else if (s === 'over') say((g.winner === -1 ? L('Égalité ! ', "Draw! ") : g.winner === i ? L('Tu as gagné ! ', "You won! ") : g.p[o] + L(' a gagné. ', " won. ")) + (g.why || ''));
   // pending card
   const kl = $('kiln');
-  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + L('<div><div class="muted" style="font-size:13px">Sortie du four</div><h2 style="font-size:20px;margin:2px 0 4px">', "<div><div class=\"muted\" style=\"font-size:13px\">Fresh from the kiln</div><h2 style=\"font-size:20px;margin:2px 0 4px\">") + esc(vaseName(sd)) + L('</h2><p class="muted" style="margin:0">La pièce unique de cette partie, façonnée par vos mots. Elle rejoint la galerie de l\'accueil.</p></div></div>', "</h2><p class=\"muted\" style=\"margin:0\">This game's one-of-a-kind piece, shaped by your words. It joins the gallery on the home screen.</p></div></div>") + bilanHTML(g, i); if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
+  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + '<div><div class="muted" style="font-size:13px">' + TX('outK', L('Sortie du four', 'Fresh from the kiln')) + '</div><h2 style="font-size:20px;margin:2px 0 4px">' + esc(vaseName(sd)) + '</h2><p class="muted" style="margin:0">' + TX('outP', L('La pièce unique de cette partie, façonnée par vos mots. Elle rejoint la galerie de l\'accueil.', "This game's one-of-a-kind piece, shaped by your words. It joins the gallery on the home screen.")) + '</p></div></div>' + bilanHTML(g, i); if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
   const pc = $('pend');
   if (pend) {
     pc.hidden = false;
@@ -1547,7 +1618,7 @@ async function shareLink(title, text, url){
   try { if (navigator.share) { await navigator.share({ title, text, url }); return } } catch (e) { if (e && e.name === 'AbortError') return }
   try { await navigator.clipboard.writeText(url); banner(L('Lien copié : ', "Link copied: ") + url, 5000) } catch (e) { prompt(L('Copie ce lien :', "Copy this link:"), url) }
 }
-$('shareApp').addEventListener('click', () => shareLink('Barbotine', L('Barbotine, un jeu de lettres à deux autour de la poterie. Viens jouer avec moi !', "Barbotine, a pottery-themed word game for two. Come play with me!"), appUrl()));
+$('shareApp').addEventListener('click', () => shareLink('Barbotine', TX('share', L('Barbotine, un jeu de lettres à deux autour de la poterie. Viens jouer avec moi !', "Barbotine, a pottery-themed word game for two. Come play with me!")), appUrl()));
 $('shareGame').addEventListener('click', () => { const g = games.get(curId); if (!g) return; const o = 1 - idx(g); shareLink(L('Barbotine : notre partie', "Barbotine: our game"), L('Notre partie de Barbotine (', "Our Barbotine game (") + g.scores[idx(g)] + ' – ' + g.scores[o] + L('). Connecte-toi avec ton pseudo ', "). Sign in with your username ") + g.p[o] + L(' pour la retrouver.', " to find it."), appUrl() + '#p-' + curId) });
 $('log').addEventListener('click', e => {
   const b = e.target.closest('[data-gt]'); const g = games.get(curId); if (!b || !g) return;
@@ -1586,7 +1657,7 @@ function act(b){
       const o = structuredClone(cur); o.pending = { by: i, tiles, left, bad: an2.bad, pts: an2.pts }; o.updated = Date.now(); return o;
     });
     // Le meilleur coup possible est calculé avant d'enregistrer, avec le chevalet d'avant le coup.
-    const go = () => { if (a !== 'play' || !dict) return go0(); say(L('Le four chauffe…', "The kiln is heating up…")); setTimeout(() => { try { bm = bestMove(base, rk.join(''), 2500) } catch (e) { bm = null } go0() }, 30) };
+    const go = () => { if (a !== 'play' || !dict) return go0(); say(TX('think', L('Le four chauffe…', "The kiln is heating up…"))); setTimeout(() => { try { bm = bestMove(base, rk.join(''), 2500) } catch (e) { bm = null } go0() }, 30) };
     if (a === 'contest') confirmBox(L('Contester ', "Challenge ") + an.bad.join(', ') + ' ?', g.p[1 - i] + L(' devra accepter ou refuser ce mot. S\'il est accepté, il vaudra ', " will have to accept or refuse this word. If accepted, it will score ") + an.pts + L(' points et restera valable pour toute la partie.', " points and stay valid for the whole game."), go);
     else go();
     return;
@@ -1713,7 +1784,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => { chatVisib
 $('vHome').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const x = BADGES.find(y => y.id === b.dataset.b), got = myBadges && myBadges.got && myBadges.got[x.id]; $('bdgInfo').textContent = x.n + ' : ' + x.d + (got ? L(' Obtenu le ', " Earned on ") + new Date(got).toLocaleDateString(LOC) + '.' : '') });
 $('cele').addEventListener('click', () => $('cele').hidden = true);
 sndUI();
-$('sndBtn').addEventListener('click', () => { sndOn = !sndOn; store.set('barbotine.snd', sndOn ? '1' : '0'); sndUI(); if (sndOn) setTimeout(toc, 30); banner(sndOn ? L("Sons d'atelier activés.", "Studio sounds on.") : L("Sons d'atelier coupés.", "Studio sounds off.")) });
+$('sndBtn').addEventListener('click', () => { sndOn = !sndOn; store.set('barbotine.snd', sndOn ? '1' : '0'); sndUI(); if (sndOn) setTimeout(toc, 30); banner(sndOn ? SNDN + L(' activés.', ' on.') : SNDN + L(' coupés.', ' off.')) });
 $('chatBtn').addEventListener('click', () => { $('chatCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('chatIn').focus({ preventScroll: true }), 350) });
 $('chatForm').addEventListener('submit', async e => {
   e.preventDefault(); const txt = $('chatIn').value.trim(), g = games.get(curId);
