@@ -82,7 +82,20 @@ h2{font:800 22px/1.15 var(--f),sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 .game.mine .st1{color:var(--vert);font-weight:600}
 .sect{margin:22px 4px 8px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--soft)}
 .sect.mine{color:var(--vert)}
-#newForm{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto}
+#invNew{width:100%}
+#knownBox{margin-bottom:16px}#knownBox[hidden]{display:none}#knownT{margin:0 0 8px}
+#known{display:flex;flex-wrap:wrap;gap:8px}
+#known button{display:flex;align-items:center;gap:8px;max-width:100%;padding:0 14px 0 6px}
+#known button.more{padding:0 14px}
+#known .av{width:32px;height:32px;font-size:14px;flex:none}
+#known .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#login #invNote{background:var(--chip);color:var(--ink);font-weight:600;border-radius:12px;padding:12px 14px}
+#invUrl{font-size:14px;text-overflow:ellipsis}
+#invBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 16px}
+#invBtns .btn{display:grid;place-items:center;min-height:44px;border-radius:999px;background:var(--chip);color:var(--ink);font-weight:600;text-decoration:none}
+[data-theme=univ] #invBtns .btn{border-radius:4px}
+#invBtns [hidden]{display:none}
+#invDel{display:block;margin:6px auto 0;background:none;color:var(--soft);font-size:14px}
 #rules summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}
 #rules li{margin:6px 0;color:var(--soft)}#rules b{color:var(--ink)}
 #gTop{display:grid;gap:10px;margin-bottom:12px}
@@ -338,6 +351,7 @@ body.ing #back{font-size:14px}
   <section id="vLogin" class="view">
     <div id="login" class="card">
       <div id="loginArt" hidden></div>
+      <p id="invNote" role="status" hidden></p>
       <h2>Bienvenue à l'atelier</h2>
       <p id="loginIntro">Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton mot de passe te permettent de retrouver tes parties sur chaque appareil.</p>
       <div id="gBox" hidden>
@@ -366,11 +380,11 @@ body.ing #back{font-size:14px}
         <p id="netnote" hidden></p>
         <div class="card" id="newCard" style="margin:14px 0 4px">
           <h2>Nouvelle partie</h2>
-          <form id="newForm">
-            <input id="opp" list="known" maxlength="20" placeholder="Pseudo de l'adversaire" required>
-            <datalist id="known"></datalist>
-            <button class="main">Lancer</button>
-          </form>
+          <div id="knownBox" hidden>
+            <p class="muted" id="knownT">Avec quelqu'un avec qui tu as déjà joué</p>
+            <div id="known" role="group" aria-labelledby="knownT"></div>
+          </div>
+          <button class="main" id="invNew" type="button">Inviter quelqu'un par lien</button>
           <p class="muted" id="newErr" style="margin:8px 0 0"></p>
         </div>
         <div id="lists"></div>
@@ -468,6 +482,16 @@ body.ing #back{font-size:14px}
     <button id="thClose" style="margin-top:14px;width:100%">Fermer</button>
   </div>
 </div>
+<div id="invOv" class="ov" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="invT">
+    <h2 id="invT">Ta partie est prête</h2>
+    <p class="muted" style="margin:0 0 14px">Envoie ce lien à la personne de ton choix. Dès qu'elle l'ouvre et choisit son pseudo, la partie commence. Le lien marche pour une seule personne.</p>
+    <input id="invUrl" readonly aria-label="Lien d'invitation">
+    <div id="invBtns"><a id="invSms" class="btn">SMS</a><a id="invWa" class="btn" target="_blank" rel="noopener">WhatsApp</a><button id="invCopy" type="button">Copier le lien</button><button id="invMore" type="button">Autre appli</button></div>
+    <button id="invClose" class="main" type="button" style="width:100%">Fermer</button>
+    <button id="invDel" type="button">Annuler cette invitation</button>
+  </div>
+</div>
 <div id="cele" hidden role="status"></div>
 <div id="updBar" hidden>Nouvelle version disponible <button id="updGo">Recharger</button></div>
 <script src="config.js"></script>
@@ -482,7 +506,7 @@ document.documentElement.lang = LANG;
 // Thème de l'appareil (themes.js) ; TX(clé, texte poterie) renvoie le texte du thème actif.
 const TM = window.BT || { id: 'poterie', x: null, list: [], art: {}, txt: (k, p) => p }, TX = TM.txt, TH = TM.x;
 // Textes fixes de la page, adaptés au thème puis traduits au chargement si l'interface est en anglais.
-const STATIC_EN = {"Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Continuer avec Google": "Continue with Google", "ou": "or", "Mot de passe": "Password", "Voir": "Show", "Nouveau mot de passe": "New password", "Changer mon mot de passe": "Change my password", "Annuler la connexion Google": "Cancel Google sign-in", "6 caractères minimum, chiffres et lettres autorisés. Il te sera demandé sur un nouvel appareil.": "At least 6 characters, digits and letters allowed. You'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Mon thème": "My theme", "Fermer": "Close", "Il ne change que ton écran : ton adversaire garde le sien, même dans tes parties en cours.": "It only changes your screen: your opponent keeps theirs, even in your current games.", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton mot de passe te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and password let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
+const STATIC_EN = {"Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Avec quelqu'un avec qui tu as déjà joué": "With someone you've already played", "Inviter quelqu'un par lien": "Invite someone with a link", "Ta partie est prête": "Your game is ready", "Envoie ce lien à la personne de ton choix. Dès qu'elle l'ouvre et choisit son pseudo, la partie commence. Le lien marche pour une seule personne.": "Send this link to whoever you like. As soon as they open it and pick a username, the game begins. The link works for one person only.", "Lien d'invitation": "Invitation link", "Copier le lien": "Copy link", "Autre appli": "Other app", "Annuler cette invitation": "Cancel this invitation", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Continuer avec Google": "Continue with Google", "ou": "or", "Mot de passe": "Password", "Voir": "Show", "Nouveau mot de passe": "New password", "Changer mon mot de passe": "Change my password", "Annuler la connexion Google": "Cancel Google sign-in", "6 caractères minimum, chiffres et lettres autorisés. Il te sera demandé sur un nouvel appareil.": "At least 6 characters, digits and letters allowed. You'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Mon thème": "My theme", "Fermer": "Close", "Il ne change que ton écran : ton adversaire garde le sien, même dans tes parties en cours.": "It only changes your screen: your opponent keeps theirs, even in your current games.", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton mot de passe te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and password let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
 if (LANG === 'en' || TH) {
   const STATIC_TX = { ...(LANG === 'en' ? STATIC_EN : {}), ...(TH ? TH.stat : {}) };
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -526,6 +550,8 @@ const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return 
 let db = null, me = store.get('barbotine.pseudo') || '', meK = key(me);
 let games = new Map(), unsub = null, curId = null, rk = [], placed = [], sel = null, xmode = false, xsel = new Set(), busy = false;
 let celeNext = null;
+const OPEN_K = 'invitation-par-lien-en-attente', INV_K = 'barbotine.invite';
+let byInvite = false;
 let dbErr = '', lastTurnSeen = new Map(), loaded = false;
 let hist = new Map(), histLoaded = false, msgs = [], unsubH = null, unsubM = null, cleaned = false, flashUntil = 0, flashT = 0, wodList = null;
 const DAY = 864e5, MONTH = 30 * DAY;
@@ -630,6 +656,7 @@ function ago(t){ const m = Math.round((Date.now() - t) / 60000); if (m < 1) retu
 function state(g){
   const i = idx(g);
   if (g.status === 'over') return 'over';
+  if (g.status === 'open' || g.status === 'void') return 'open'; // invitation en attente, ou en cours d'annulation
   if (g.pending) return g.pending.by === i ? 'waitjudge' : 'judge';
   return g.turn === i ? 'mine' : 'wait';
 }
@@ -737,6 +764,7 @@ function listen(){
     games = new Map(snap.docs.map(d => [d.id, d.data()]));
     for (const [id, g] of games) {
       const s = state(g), was = prev.get(id);
+      if (was && was.status === 'open' && s !== 'open') { joined(id, g, s); continue }
       if (was && (s === 'mine' || s === 'judge') && state(was) !== s) {
         const t = s === 'judge' ? g.p[1 - idx(g)] + L(' conteste un mot : à toi de juger', " challenges a word: your call") : L("C'est ton tour contre ", "Your turn against ") + g.p[1 - idx(g)];
         if (id !== curId) banner(t);
@@ -760,7 +788,7 @@ function listen(){
     if (!firstM) for (const m of msgs) if (!before.has(m.id) && m.by !== meK && !(m.g === curId && chatVisible)) banner(m.n + ' : ' + (m.txt.length > 60 ? m.txt.slice(0, 60) + '…' : m.txt));
     firstM = false; if (curId && chatVisible) markRead(curId); render();
   }, () => {});
-  db.collection('pseudos').get().then(s => { $('known').innerHTML = s.docs.map(d => d.data().name).filter(n => key(n || '') !== meK).map(n => '<option value="' + esc(n) + '">').join('') }).catch(() => {});
+  openInvite();
 }
 function histOf(g){
   const best = [null, null];
@@ -822,11 +850,12 @@ async function register(){
 
 // ---------- routing ----------
 function route(){
-  const h = location.hash.slice(1);
+  let h = location.hash.slice(1);
+  if (/^i-[a-z0-9]+$/.test(h)) { byInvite = true; store.set(INV_K, h.slice(2)); history.replaceState(null, '', location.pathname); h = ''; if (me) openInvite() }
   curId = h.startsWith('p-') ? h.slice(2) : null;
   placed = []; sel = null; xmode = false; xsel.clear(); rk = []; say(''); plLoadedFor = null;
   render();
-  if (h === 'new' && me) { history.replaceState(null, '', location.pathname); setTimeout(() => { $('opp').scrollIntoView({ block: 'center' }); $('opp').focus() }, 100) }
+  if (h === 'new' && me) { history.replaceState(null, '', location.pathname); setTimeout(() => { $('newCard').scrollIntoView({ block: 'center' }); ($('known').querySelector('button') || $('invNew')).focus() }, 100) }
 }
 window.addEventListener('hashchange', route);
 
@@ -835,10 +864,11 @@ function render(){
   const login = !me;
   $('vLogin').hidden = !login; $('who').hidden = login;
   $('who').textContent = me ? me + L(' · changer', " · change") : '';
-  const g = curId && games.get(curId);
+  let g = curId && games.get(curId);
+  if (g && state(g) === 'open') g = null; // personne n'a encore rejoint : rien à jouer
   $('vHome').hidden = login || !!g;
   $('vGame').hidden = login || !g;
-  if (login) return;
+  if (login) { inviteNote(); return }
   if (!db) { $('netnote').hidden = false; $('netnote').textContent = dbErr || (window.BARBOTINE_FIREBASE ? L('Connexion à la base de données…', "Connecting to the database…") : L("Le jeu n'est pas encore relié à sa base de données.", "The game isn't connected to its database yet.")) }
   document.body.classList.toggle('ing', !!g);
   if (g) renderGame(g); else renderHome();
@@ -1252,6 +1282,7 @@ function renderHome(){
   $('nMine').textContent = grp.mine.length;
   $('heroTxt').textContent = grp.mine.length ? (grp.mine.length > 1 ? grp.mine.length + L(" parties t'attendent", " games are waiting for you") : L("1 partie t'attend", "1 game is waiting for you")) : (all.length ? L("Aucune partie ne t'attend pour l'instant", "No game is waiting for you right now") : '');
   const row = ([id, g]) => {
+    if (state(g) === 'open') return '<li><button class="game" data-id="' + esc(id) + '">' + avH('?') + '<span class="opp">' + L('Invitation par lien', "Link invitation") + '</span><span class="sc"></span><span class="st st1">' + L('Personne ne l\'a encore ouverte · renvoyer le lien', "Nobody has joined yet · resend the link") + '</span><span class="st" style="text-align:right">' + ago(g.updated) + '</span></button></li>';
     const i = idx(g), o = 1 - i, s = state(g);
     const st = { mine: L("À toi de jouer", "Your turn"), judge: g.p[o] + L(' conteste un mot : à toi de juger', " challenges a word: your call"), wait: L('Au tour de ', "Waiting for ") + g.p[o], waitjudge: g.p[o] + L(' juge ton mot contesté', " is judging your challenged word"),
       over: g.winner === -1 ? L('Égalité', "Draw") : (g.winner === i ? L('Gagnée', "Won") : L('Perdue', "Lost")) }[s];
@@ -1263,7 +1294,7 @@ function renderHome(){
     sec(L("À toi de jouer", "Your turn"), grp.mine, 1));
   setHTML($('lists2'), sec(L('En attente', "Waiting"), grp.wait));
   setHTML($('lists3'), sec(L('Terminées', "Finished"), grp.over.slice(0, 20)));
-  renderDefi(); renderStats(); renderShelf(); renderGallery();
+  renderKnown(); renderDefi(); renderStats(); renderShelf(); renderGallery();
 }
 function parisDay(){ return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()) }
 function renderWod(){
@@ -1650,21 +1681,120 @@ $('flag').setAttribute('aria-label', $('flag').title);
 $('flag').addEventListener('click', () => { store.set('barbotine.lang', LANG === 'en' ? 'fr' : 'en'); location.reload() });
 $('logo').addEventListener('click', () => { if (location.hash) location.hash = ''; else window.scrollTo({ top: 0, behavior: 'smooth' }) });
 $('logo').addEventListener('keydown', e => { if (e.key === 'Enter') $('logo').click() });
-$('lists').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
-$('lists2').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
-$('lists3').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) location.hash = 'p-' + b.dataset.id });
-$('newForm').addEventListener('submit', async e => {
-  e.preventDefault(); const v = $('opp').value.trim().replace(/\s+/g, ' ');
-  if (!v || !db) return;
-  if (key(v) === meK) { $('newErr').textContent = L("Choisis le pseudo de ton adversaire, pas le tien.", "Enter your opponent's username, not yours."); return }
-  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const openRow = e => { const b = e.target.closest('[data-id]'); if (!b) return; const g = games.get(b.dataset.id); if (g && g.status === 'open') showInvite(b.dataset.id); else location.hash = 'p-' + b.dataset.id };
+$('lists').addEventListener('click', openRow);
+$('lists2').addEventListener('click', openRow);
+$('lists3').addEventListener('click', openRow);
+// ---------- nouvelle partie : adversaire déjà rencontré, ou lien d'invitation ----------
+// Partie ouverte : status 'open' et pk[1] = OPEN_K (plus long que 20 caractères, donc jamais un vrai pseudo).
+let creating = false;
+async function createGame(name){
+  if (!db || !me || creating) return null;
+  creating = true; $('newErr').textContent = '';
+  const id = Date.now().toString(36) + [...crypto.getRandomValues(new Uint8Array(12))].map(x => (x % 36).toString(36)).join('');
   let bag = newBag(SIZE, LANG); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
   const now = Date.now();
-  const g = { lang: LANG, p: [me, v], pk: [meK, key(v)], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: 'active', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
+  const g = { lang: LANG, p: [me, name || '?'], pk: [meK, name ? key(name) : OPEN_K], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: name ? 'active' : 'open', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
   g.glaze = pickGlaze(g.board);
-  try { await db.doc('games/' + id).set(g); games.set(id, g); notifyPlayer(g.pk[1], { body: me + L(" t'a lancé une partie", " started a game with you") + (g.turn === 1 ? L(' : à toi de jouer !', ": your turn!") : '.'), url: './#p-' + id, tag: 'turn-' + id }); $('opp').value = ''; $('newErr').textContent = ''; location.hash = 'p-' + id }
-  catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? L("La base de données a refusé la création de la partie : les règles Firebase doivent être mises à jour.", "The database refused to create the game: the Firebase rules need updating.") : L('La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.', "The game couldn't be created. Check your connection and try again.") }
+  try { await db.doc('games/' + id).set(g); games.set(id, g); return id }
+  catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? L("La base de données a refusé la création de la partie : les règles Firebase doivent être mises à jour.", "The database refused to create the game: the Firebase rules need updating.") : L('La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.', "The game couldn't be created. Check your connection and try again."); return null }
+  finally { creating = false }
+}
+async function startGame(name){
+  const id = await createGame(name); if (!id) return;
+  const g = games.get(id);
+  notifyPlayer(g.pk[1], { body: me + L(" t'a lancé une partie", " started a game with you") + (g.turn === 1 ? L(' : à toi de jouer !', ": your turn!") : '.'), url: './#p-' + id, tag: 'turn-' + id });
+  location.hash = 'p-' + id;
+}
+// Personnes déjà rencontrées (statistiques permanentes + parties en cours), la plus récente d'abord.
+let knownAll = false;
+function renderKnown(){
+  const by = new Map();
+  for (const [t, x] of [...[...hist.values()].map(h => [h.ended || 0, h]), ...[...games.values()].filter(g => state(g) !== 'open').map(g => [g.updated || 0, g])]) {
+    const i = x.pk.indexOf(meK), k = x.pk[1 - i]; if (i < 0 || k === meK) continue;
+    if (!by.has(k) || by.get(k).t < t) by.set(k, { t, n: x.p[1 - i] });
+  }
+  const l = [...by.values()].sort((a, b) => b.t - a.t), few = knownAll || l.length <= 7 ? l : l.slice(0, 6);
+  $('knownBox').hidden = !l.length;
+  setHTML($('known'), few.map(o => '<button type="button" data-opp="' + esc(o.n) + '">' + avH(o.n) + '<span class="nm">' + esc(o.n) + '</span></button>').join('') + (few.length < l.length ? '<button type="button" class="more" data-more>' + L('Voir tout (', "See all (") + l.length + ')</button>' : ''));
+}
+$('known').addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { knownAll = true; renderKnown(); return }
+  const b = e.target.closest('[data-opp]'); if (!b) return; const n = b.dataset.opp;
+  confirmBox(L('Nouvelle partie avec ', "New game with ") + n + ' ?', L('La partie commence tout de suite.', "The game starts right away."), () => startGame(n));
 });
+$('invNew').addEventListener('click', async () => { const id = await createGame(null); if (id) { render(); showInvite(id) } });
+let invId = null;
+const invUrl = id => appUrl() + '#i-' + id;
+const invText = () => L('Viens jouer avec moi à Barbotine ! Ouvre ce lien, choisis ton pseudo et notre partie commence : ', "Come play Barbotine with me! Open this link, pick your username and our game begins: ");
+function showInvite(id){
+  invId = id; const u = invUrl(id), t = encodeURIComponent(invText() + u);
+  $('invUrl').value = u; $('invSms').href = 'sms:?&body=' + t; $('invWa').href = 'https://wa.me/?text=' + t;
+  $('invSms').hidden = !matchMedia('(pointer:coarse)').matches; $('invMore').hidden = !navigator.share;
+  $('invOv').hidden = false; $('invClose').focus({ preventScroll: true });
+}
+const hideInvite = () => { $('invOv').hidden = true; invId = null };
+$('invClose').addEventListener('click', hideInvite);
+$('invOv').addEventListener('click', e => { if (e.target.id === 'invOv') hideInvite() });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideInvite() });
+$('invUrl').addEventListener('focus', e => e.target.select());
+$('invCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('invUrl').value); $('invCopy').textContent = L('Lien copié', "Link copied"); setTimeout(() => $('invCopy').textContent = L('Copier le lien', "Copy link"), 2000) } catch (e) { $('invUrl').focus() }
+});
+$('invMore').addEventListener('click', () => { navigator.share({ title: 'Barbotine', text: invText().replace(/ : $|: $/, ''), url: $('invUrl').value }).catch(() => {}) });
+$('invDel').addEventListener('click', async () => {
+  const id = invId; if (!id) return;
+  try {
+    const ref = db.doc('games/' + id), s = await ref.get();
+    if (s.exists && s.data().status !== 'open') { hideInvite(); return }
+    // Les règles n'autorisent à supprimer qu'une partie ancienne : on la date d'abord de 1970.
+    if (s.exists) { await ref.set({ ...s.data(), status: 'void', updated: 0 }); await ref.delete() }
+    games.delete(id); hideInvite(); render(); banner(L('Invitation annulée : le lien ne marche plus.', "Invitation cancelled: the link no longer works."));
+  } catch (e) { banner(L("L'invitation n'a pas pu être annulée. Vérifie ta connexion et réessaie.", "The invitation couldn't be cancelled. Check your connection and try again.")) }
+});
+// Côté invitant : quelqu'un vient de rejoindre.
+function joined(id, g, s){
+  const t = g.p[1 - idx(g)] + L(' a rejoint ta partie', " joined your game") + (s === 'mine' ? L(' : à toi de jouer !', ": your turn!") : '.');
+  banner(t, 5000); alertTurn(id, t);
+  if (invId === id) { hideInvite(); location.hash = 'p-' + id }
+}
+// Côté invité : le lien est gardé sur l'appareil le temps de se connecter ou de créer son pseudo.
+let invBusy = false;
+async function openInvite(){
+  const id = store.get(INV_K); if (!id || !db || !me || invBusy) return;
+  invBusy = true;
+  const end = t => { store.set(INV_K, ''); if (t) banner(t, 7000) };
+  const used = () => end(L('Cette invitation a déjà été utilisée par quelqu\'un d\'autre. Demande un nouveau lien.', "Someone else already used this invitation. Ask for a new link."));
+  try {
+    const ref = db.doc('games/' + id), snap = await ref.get(), g = snap.exists && snap.data();
+    if (!g || g.status === 'void') return end(L('Cette invitation n\'existe plus. Demande un nouveau lien.', "This invitation no longer exists. Ask for a new link."));
+    if (g.pk.includes(meK)) { end(); games.set(id, g); render(); if (g.status === 'open') showInvite(id); else location.hash = 'p-' + id; return }
+    if (g.status !== 'open') return used();
+    const o = { ...g, p: [g.p[0], me], pk: [g.pk[0], meK], status: 'active', updated: Date.now() };
+    await ref.set(o);
+    // Deux personnes ont pu ouvrir le lien au même instant : la dernière écriture gagne, on relit pour le savoir.
+    await new Promise(r => setTimeout(r, 700));
+    const now = (await ref.get()).data(); if (!now || !now.pk.includes(meK)) return used();
+    end(); games.set(id, now); location.hash = 'p-' + id;
+    banner(L('Tu joues avec ', "You're playing with ") + g.p[0] + (now.turn === 1 ? L(' : à toi de commencer !', ": you start!") : L('. C\'est à son tour de commencer.', ". They go first.")), 5000);
+    notifyPlayer(g.pk[0], { body: me + L(' a rejoint ta partie', " joined your game") + (now.turn === 0 ? L(' : à toi de jouer !', ": your turn!") : '.'), url: './#p-' + id, tag: 'turn-' + id });
+  } catch (e) { banner(L("L'invitation n'a pas pu s'ouvrir. Vérifie ta connexion et recharge la page.", "The invitation couldn't be opened. Check your connection and reload the page."), 7000) }
+  finally { invBusy = false }
+}
+let noteFor = null;
+async function inviteNote(){
+  const id = store.get(INV_K), n = $('invNote'); n.hidden = !id; if (!id) { noteFor = null; return }
+  if (noteFor === id) return;
+  const txt = w => (w || L('Quelqu\'un', "Someone")) + L(' t\'invite à jouer. Crée ton pseudo, ou reconnecte-toi, et la partie s\'ouvre.', " invites you to play. Create your username, or sign back in, and the game opens.");
+  n.textContent = txt(); if (!db) return;
+  noteFor = id;
+  try {
+    const s = await db.doc('games/' + id).get(), g = s.exists && s.data(); if (noteFor !== id) return;
+    if (g && g.status === 'open') n.textContent = txt(g.p[0]);
+    else if (g && g.status !== 'void') n.textContent = L('Cette invitation a déjà servi. Si c\'est toi qui l\'as utilisée, reconnecte-toi. Sinon, demande un nouveau lien.', "This invitation has already been used. If it was you, sign back in. Otherwise, ask for a new link.");
+    else n.textContent = L('Cette invitation n\'existe plus. Demande un nouveau lien.', "This invitation no longer exists. Ask for a new link.");
+  } catch (e) { noteFor = null }
+}
 let jPend = null;
 $('board').addEventListener('click', e => {
   const c = e.target.closest('[data-k]'); if (!c) return;
@@ -1772,7 +1902,7 @@ function act(b){
     return;
   }
   if (a === 'quit') { confirmBox(L('Abandonner cette partie ?', "Resign this game?"), g.p[1 - i] + L(' sera déclarée gagnante.', " will be declared the winner."), () => save(id, cur => { if (cur.status !== 'active') return null; const o = structuredClone(cur); log(o, { by: i, k: 'quit' }); finish(o, L('Abandon de ', "Resignation by ") + o.p[i] + '.'); o.winner = 1 - i; return o })); return }
-  if (a === 'rematch') { $('opp').value = g.p[1 - i]; location.hash = ''; setTimeout(() => $('newForm').requestSubmit(), 0); return }
+  if (a === 'rematch') { location.hash = ''; startGame(g.p[1 - i]); return }
 }
 
 
@@ -1902,6 +2032,7 @@ if (!standalone && isIOS && !/CriOS|FxiOS/.test(navigator.userAgent)) $('iosHint
 const SHARE = '<svg width="16" height="18" viewBox="0 0 16 20" style="vertical-align:-3px" aria-hidden="true"><path d="M8 1v11M4 5l4-4 4 4M3 9H1v10h14V9h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function showInstall(){
   if (standalone || !(isIOS || isAndroid)) return;
+  if (byInvite || store.get(INV_K)) return; // rejoindre la partie d'abord ; la fenêtre reviendra à la prochaine visite
   if (Date.now() - +(store.get('barbotine.instLater') || 0) < 3 * DAY) return;
   const st = $('instSteps');
   if (isIOS && /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)) st.innerHTML = L('<li>Ouvre cette page dans <b>Safari</b> (l\'installation ne marche que depuis Safari sur iPhone).</li><li>Touche ', "<li>Open this page in <b>Safari</b> (installing only works from Safari on iPhone).</li><li>Tap ") + SHARE + L(' <b>Partager</b>, puis <b>Sur l\'écran d\'accueil</b>.</li>', " <b>Share</b>, then <b>Add to Home Screen</b>.</li>");
