@@ -58,16 +58,38 @@ service cloud.firestore {
         && request.resource.data.p is number && request.resource.data.p >= 0 && request.resource.data.p <= 200;
       allow delete: if request.auth != null && old(resource.data.t);
     }
-    // Pseudos, avec code à 4 chiffres haché (pin). Le code s'ajoute une seule fois
-    // aux anciens pseudos qui n'en avaient pas ; ensuite il ne peut plus être changé.
+    // Pseudos. pin = haché du mot de passe (s = sel ; absent pour les anciens codes à 4 chiffres),
+    // google = identifiant Firebase du compte Google relié.
     match /pseudos/{pseudoId} {
+      function isMine(d) {
+        return d.get('google', '') == request.auth.uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      // Preuve qu'on connaît le mot de passe actuel. Le haché doit changer, pour qu'une preuve ne serve qu'une fois.
+      function proves(d, n) {
+        return 'pin' in d && n.get('old', null) is string && n.pin != d.pin
+          && hashing.sha256(n.old).toHexString().lower() == d.pin;
+      }
+      function goodPin(n) {
+        return n.pin is string && n.pin.size() == 64 && (!('s' in n) || (n.s is string && n.s.size() == 32));
+      }
       allow read: if request.auth != null;
-      allow create: if request.auth != null && request.resource.data.name is string
-        && request.resource.data.name.size() <= 20
-        && (!('pin' in request.resource.data) || request.resource.data.pin is string);
-      allow update: if request.auth != null && !('pin' in resource.data)
-        && request.resource.data.pin is string && request.resource.data.pin.size() == 64
-        && request.resource.data.name == resource.data.name;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name', 'pin', 's', 'google'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && (!('pin' in request.resource.data) || goodPin(request.resource.data))
+        && (!('google' in request.resource.data) || isMine(request.resource.data));
+      // Premier mot de passe d'un ancien pseudo, changement de mot de passe ou liaison à Google.
+      allow update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name', 'pin', 's', 'google', 'old'])
+        && request.resource.data.name == resource.data.name && goodPin(request.resource.data)
+        && (request.resource.data.get('google', '') == resource.data.get('google', '')
+          || (!('google' in resource.data) && isMine(request.resource.data)))
+        && ((!('pin' in resource.data) && !('google' in resource.data))
+          || isMine(resource.data) || proves(resource.data, request.resource.data));
+      // Effacement de la preuve juste après.
+      allow update: if request.auth != null && !('old' in request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['old']);
     }
   }
 }
