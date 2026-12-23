@@ -1,12 +1,12 @@
-// Thèmes de Barbotine : université (par défaut), poterie (d'origine), chat. Chaque joueuse choisit le sien ; le jeu est identique.
+// Thèmes de Barbotine : université (par défaut), poterie (d'origine), chat, foot, basket. Chaque joueuse choisit le sien ; le jeu est identique.
 // Chargé dans <head> : pose data-theme avant l'affichage. Sans ce fichier, le jeu reste en poterie.
 (() => {
 const get = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
 const EN = get('barbotine.lang') === 'en', L = (fr, en) => EN ? en : fr;
 // Sans choix explicite (ou remis à zéro, themeT = 0), c'est l'université.
-const saved = get('barbotine.theme'), TH = saved === 'chat' || (saved === 'poterie' && get('barbotine.themeT') !== '0') ? saved : 'univ';
+const saved = get('barbotine.theme'), TH = ['chat', 'foot', 'basket'].includes(saved) || (saved === 'poterie' && get('barbotine.themeT') !== '0') ? saved : 'univ';
 document.documentElement.dataset.theme = TH;
-const META = { chat: ['#eceaea', 'M+PLUS+Rounded+1c:wght@500;700;800;900'], univ: ['#1b2c4f', 'Libre+Baskerville:wght@400;700&family=Libre+Franklin:wght@400;500;600;700;800'] }[TH];
+const META = { foot: ['#2c7443', 'Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700;800'], basket: ['#1f1b25', 'Graduate&family=Rubik:wght@400;500;600;700;800'], chat: ['#eceaea', 'M+PLUS+Rounded+1c:wght@500;700;800;900'], univ: ['#1b2c4f', 'Libre+Baskerville:wght@400;700&family=Libre+Franklin:wght@400;500;600;700;800'] }[TH];
 if (META) {
   document.querySelector('meta[name=theme-color]').content = META[0];
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + META[1] + '&display=swap'; document.head.appendChild(l);
@@ -36,7 +36,7 @@ function cat(w, k = 0, { eyes = 'open', acc = '', tail = true, head = false } = 
   const T = 'M90 104q22 2 20-16-1-12-10-10', tc = pat === 'siam' ? patc : fur;
   const body = head ? '' : (tail ? `<g fill="none" stroke-linecap="round"><path d="${T}" stroke="${edge}" stroke-width="13"/><path d="${T}" stroke="${tc}" stroke-width="8.4"/></g>` : '') +
     `<path d="M27 113C20 84 38 66 60 66s40 18 33 47q-1 3-5 3H32q-4 0-5-3z" fill="${fur}" stroke="${edge}" stroke-width="2.6"/><ellipse cx="60" cy="102" rx="17" ry="13" fill="${belly}"/><path d="M42 116v-7q6-6 12 0v7M66 116v-7q6-6 12 0v7" fill="${fur}" stroke="${edge}" stroke-width="2.4" stroke-linejoin="round"/>`;
-  return `<svg width="${w}" height="${Math.round(w * (head ? 82 / 92 : 120 / 112))}" viewBox="${head ? '14 0 92 82' : '8 0 112 120'}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${HEAD}"/></clipPath></defs>${body}<g clip-path="url(#${id})"><path d="M0 0h120v90H0z" fill="${fur}"/>${P}</g><path d="M28 13l11 8-11 9zM92 13l-11 8 11 9z" fill="#f6c9b4"/><path d="${HEAD}" fill="none" stroke="${edge}" stroke-width="2.8" stroke-linejoin="round"/>${E}<g fill="#f7b79c" opacity=".8"><ellipse cx="33" cy="60" rx="6" ry="3.8"/><ellipse cx="87" cy="60" rx="6" ry="3.8"/></g><path d="M57.6 55.5h4.800l-2.4 2.6z" fill="#b9674a"/><path d="M53 59q3.500 4.5 7 0 3.5 4.5 7 0" fill="none" stroke="${edge}" stroke-width="2.2" stroke-linecap="round"/>${acc}</svg>`;
+  return `<svg width="${w}" height="${Math.round(w * (head ? 82 / 92 : 120 / 112))}" viewBox="${head ? '14 0 92 82' : '8 0 112 120'}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${HEAD}"/></clipPath></defs>${body}<g clip-path="url(#${id})"><path d="M0 0h120v90H0z" fill="${fur}"/>${P}</g><path d="M28 13l11 8-11 9zM92 13l-11 8 11 9z" fill="#f6c9b4"/><path d="${HEAD}" fill="none" stroke="${edge}" stroke-width="2.8" stroke-linejoin="round"/>${E}<g fill="#f7b79c" opacity=".8"><ellipse cx="33" cy="60" rx="6" ry="3.8"/><ellipse cx="87" cy="60" rx="6" ry="3.8"/></g><path d="M57.6 55.5h4.8l-2.4 2.6z" fill="#b9674a"/><path d="M53 59q3.5 4.5 7 0 3.5 4.5 7 0" fill="none" stroke="${edge}" stroke-width="2.2" stroke-linecap="round"/>${acc}</svg>`;
 }
 const bow = (c = '#d9782d', d = '#a8540f') => `<g transform="translate(88 14) rotate(18)"><path d="M0 0L-13-8v16zM0 0L13-8v16z" fill="${c}"/><circle r="4" fill="${d}"/></g>`;
 const bell = (c = '#d9782d') => `<path d="M38 76q22 9 44 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="84" r="5.5" fill="#ffd166" stroke="#a86f00" stroke-width="1.6"/>`;
@@ -51,7 +51,7 @@ function kitten(r){
 
 // ---------- dessins : livres ----------
 const SP = [['#8c2438', '#e2c77d'], ['#1b2c4f', '#e2c77d'], ['#2f5a46', '#eadfb8'], ['#b98a2e', '#3a2a06'], ['#5d6f92', '#f4efdf'], ['#eee5cc', '#8c2438'], ['#6b4a35', '#eadfb8']];
-const STAR = 'M20 3l4.600 11.7L37 15.5l-9.7 7.8 3.3 12.2L20 28.6 9.4 35.5l3.300-12.2L3 15.5l12.400-.8z';
+const STAR = 'M20 3l4.6 11.7L37 15.5l-9.7 7.8 3.3 12.2L20 28.6 9.4 35.5l3.3-12.2L3 15.5l12.4-.8z';
 const QM = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${STAR}" fill="#c9a24b" stroke="#6d5315" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 function crest(w){ return `<svg width="${w}" height="${Math.round(w * 1.15)}" viewBox="0 0 80 92" aria-hidden="true"><path d="M6 6h68v40q0 28-34 42Q6 74 6 46z" fill="#1b2c4f" stroke="#c9a24b" stroke-width="4"/><path d="M6 6h68v18H6z" fill="#8c2438"/><path d="M6 24h68" stroke="#c9a24b" stroke-width="3"/><path d="M40 40q-10-7-24-4v24q14-3 24 4 10-7 24-4V36q-14-3-24 4z" fill="#fbfaf5"/><path d="M40 40v24M21 43q8-1 14 2M21 50q8-1 14 2M59 43q-8-1-14 2M59 50q-8-1-14 2" stroke="#1b2c4f" stroke-width="2" fill="none"/><path d="M20 15h8M36 15h8M52 15h8" stroke="#c9a24b" stroke-width="4" stroke-linecap="round"/></svg>` }
 function spine(x, h, w, hp, ci, st){
@@ -76,9 +76,9 @@ const EMB = [
   [L('des étoiles', 'of stars'), g => `<path d="${STAR}" fill="${g}"/>`],
   [L('de la lune', 'of the moon'), g => `<path d="M27 5a16 16 0 1 0 8 22A14 14 0 0 1 27 5z" fill="${g}"/>`],
   [L('des feuilles', 'of leaves'), g => `<path d="M20 3q15 12 0 30Q5 15 20 3z" fill="${g}"/><path d="M20 14v24" stroke="${g}" stroke-width="2.5" stroke-linecap="round"/>`],
-  [L('du soleil', 'of the sun'), g => `<circle cx="20" cy="20" r="8" fill="${g}"/><path d="M20 2v6M20 32v6M2 20h6M32 20h6M7 7l4.500 4.5M28.500 28.5L33 33M33 7l-4.5 4.5M11.500 28.5L7 33" stroke="${g}" stroke-width="2.8" stroke-linecap="round"/>`],
+  [L('du soleil', 'of the sun'), g => `<circle cx="20" cy="20" r="8" fill="${g}"/><path d="M20 2v6M20 32v6M2 20h6M32 20h6M7 7l4.5 4.5M28.5 28.5L33 33M33 7l-4.5 4.5M11.5 28.5L7 33" stroke="${g}" stroke-width="2.8" stroke-linecap="round"/>`],
   [L('des clés', 'of keys'), g => `<g fill="none" stroke="${g}" stroke-width="3.5" stroke-linecap="round"><circle cx="20" cy="10" r="6.5"/><path d="M20 17v20M20 30h7M20 36h5"/></g>`],
-  [L('des vagues', 'of waves'), g => `<path d="M3 13q8.500-9 17 0t17 0M3 22q8.500-9 17 0t17 0M3 31q8.500-9 17 0t17 0" fill="none" stroke="${g}" stroke-width="3" stroke-linecap="round"/>`]
+  [L('des vagues', 'of waves'), g => `<path d="M3 13q8.5-9 17 0t17 0M3 22q8.5-9 17 0t17 0M3 31q8.5-9 17 0t17 0" fill="none" stroke="${g}" stroke-width="3" stroke-linecap="round"/>`]
 ];
 function tome(r){ return { t: Math.floor(r() * KIND.length), e: Math.floor(r() * EMB.length), c: Math.floor(r() * SP.length), w: 74 + r() * 20, h: 108 + r() * 24, f: Math.floor(r() * 3), rb: r() < .5 } }
 function tomeSVG(b, w){
@@ -90,14 +90,94 @@ function tomeSVG(b, w){
   return `<svg width="${w}" height="${Math.round(w * 150 / 120)}" viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="62" cy="144" rx="${W / 2 + 10}" ry="4" fill="#17223c" opacity=".14"/>${b.rb ? `<path d="M${x + W - 18} ${y + H - 4}v13l4-4 4 4v-13z" fill="#8c2438"/>` : ''}<path d="M${x + 4} ${y + 4}h${W + 1}v${H - 7}h${-W - 1}z" fill="#f6efd9" stroke="#b7a77a" stroke-width="1"/><rect x="${x}" y="${y}" width="${W}" height="${H - 5}" rx="2.5" fill="${c}"/><path d="M${x} ${y}h11v${H - 5}h-11z" fill="#000" opacity=".2"/>${fr}<g transform="translate(${cx - 17} ${y + H * .26}) scale(.85)">${EMB[b.e][1](g)}</g><path d="M${cx - 15} ${y + H * .68}h30M${cx - 9} ${y + H * .74}h18" stroke="${g}" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 }
 
+// ---------- dessins : foot et basket ----------
+const poly = (cx, cy, r, a0) => Array.from({ length: 5 }, (_, i) => { const a = (a0 + i * 72) * Math.PI / 180; return (cx + r * Math.sin(a)).toFixed(1) + ' ' + (cy - r * Math.cos(a)).toFixed(1) }).join('L');
+const ball = w => { const id = 'fb' + w; let o = ''; for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180, q = r => (50 + r * Math.sin(a)).toFixed(1) + ' ' + (50 - r * Math.cos(a)).toFixed(1); o += `<path d="M${q(16)}L${q(33)}"/><path d="M${poly(50 + 45 * Math.sin(a), 50 - 45 * Math.cos(a), 15, i * 72 + 180)}Z" fill="#1c2b22"/>` } return `<svg width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="45"/></clipPath></defs><circle cx="50" cy="50" r="45" fill="#fff"/><g clip-path="url(#${id})" stroke="#1c2b22" stroke-width="3"><path d="M${poly(50, 50, 16, 0)}Z" fill="#1c2b22"/>${o}</g><circle cx="50" cy="50" r="45" fill="none" stroke="#1c2b22" stroke-width="4"/></svg>` };
+const hoopBall = w => `<svg width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#e87a30"/><path d="M50 5v90M5 50h90M18 18q24 32 0 64M82 18q-24 32 0 64" fill="none" stroke="#1f1b25" stroke-width="4"/><circle cx="50" cy="50" r="45" fill="none" stroke="#1f1b25" stroke-width="4"/></svg>`;
+const INKS = [['#c8323a', L('rouge', 'red')], ['#1f5fae', L('bleu', 'blue')], ['#23804a', L('vert', 'green')], ['#f0b429', L('jaune', 'yellow')], ['#6b3fa0', L('violet', 'purple')], ['#e2682a', L('orange', 'orange')], ['#1d2b3a', L('noir', 'black')], ['#f7f7f2', L('blanc', 'white')], ['#6cb8e6', L('ciel', 'sky blue')]];
+const light = c => ['#f0b429', '#f7f7f2', '#6cb8e6'].includes(c);
+const PATS = [[L('uni', 'plain'), () => ''], [L('rayé', 'striped'), c => `<path d="M38 0h10v120H38zM56 0h9v120h-9zM73 0h10v120H73z" fill="${c}"/>`], [L('cerclé', 'hooped'), c => `<path d="M0 40h120v13H0zM0 66h120v13H0zM0 92h120v13H0z" fill="${c}"/>`], [L('mi-parti', 'halved'), c => `<path d="M60 0h60v120H60z" fill="${c}"/>`], [L('à écharpe', 'sashed'), c => `<path d="M18 22L38 8l66 84-16 24z" fill="${c}"/>`]];
+const SHIRT = 'M40 10L14 24 3 54l21 8 5-10v60h62V52l5 10 21-8-11-30-26-14Q60 26 40 10z', TANK = 'M36 8h11q13 28 26 0h11q0 32 14 40v64H22V48Q36 40 36 8z';
+function kit(w, d, a, b, pat, num){ const id = 'mt' + w + a + b + pat + (d === TANK ? 't' : ''), A = INKS[a][0], B = INKS[b][0], n = pat === 0 ? B : light(A) || light(B) ? '#1d2b3a' : '#fff'; return `<svg width="${w}" height="${w}" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="${A}"/><g clip-path="url(#${id})">${PATS[pat][1](B)}<path d="M${d === TANK ? '47 8q13 28 26 0' : '40 10q20 16 40 0'}" fill="none" stroke="${B}" stroke-width="7"/></g>${pat && num !== '' ? `<rect x="38" y="51" width="44" height="42" rx="8" fill="${n === '#fff' ? '#1d2b3a' : '#fff'}"/>` : ''}<text x="60" y="85" text-anchor="middle" font-family="Barlow Condensed,Rubik,Arial,sans-serif" font-size="38" font-weight="800" fill="${n}">${num}</text><path d="${d}" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/></svg>` }
+const shirtOf = r => { const a = Math.floor(r() * INKS.length); let b = Math.floor(r() * INKS.length); if (b === a) b = (a + 4) % INKS.length; const p = Math.floor(r() * PATS.length), n = 1 + Math.floor(r() * 23); return { a, b, p, n, name: L('Maillot ' + (p ? PATS[p][0] + ' ' : '') + INKS[a][1] + ' et ' + INKS[b][1] + ', n° ' + n, up(INKS[a][1]) + ' and ' + INKS[b][1] + (p ? ' ' + PATS[p][0] : '') + ' shirt, no. ' + n) } };
+function shoe(w, a, b, hi, deco){ const A = INKS[a][0], B = INKS[b][0], t = hi ? 20 : 42, u = `M12 80V${t + 8}q0-8 8-8h${hi ? 32 : 30}q3 ${hi ? 18 : 6} 10 ${hi ? 24 : 12}q16 10 34 12 18 3 18 24z`;
+  const m = deco === 0 ? `<path d="M34 78l14-20 9 0-10 20z" fill="${B}"/>` : deco === 1 ? `<g fill="${B}"><circle cx="34" cy="66" r="5"/><circle cx="48" cy="69" r="4"/><circle cx="60" cy="72" r="3"/></g>` : `<path d="M12 62h30l12 8H12z" fill="${B}"/>`;
+  return `<svg width="${w}" height="${Math.round(w * .82)}" viewBox="0 0 122 100" aria-hidden="true"><ellipse cx="62" cy="95" rx="54" ry="4" fill="#1f1b25" opacity=".14"/><path d="${u}" fill="${A}"/>${m}<path d="M92 57q20 3 20 23H86q-3-14 6-23z" fill="${B}"/><path d="${u}" fill="none" stroke="#1f1b25" stroke-width="3" stroke-linejoin="round"/><path d="M${hi ? 47 : 50} ${hi ? 32 : 50}l12-4M${hi ? 51 : 57} ${hi ? 42 : 55}l12-5M60 ${hi ? 51 : 60}l12-6" stroke="${light(A) ? '#1f1b25' : '#fff'}" stroke-width="3.5" stroke-linecap="round"/><path d="M8 78h106q4 0 4 5 0 9-10 9H16q-9 0-9-9 0-5 1-5z" fill="#fffdf8" stroke="#1f1b25" stroke-width="3" stroke-linejoin="round"/><path d="M12 85h102" stroke="${B}" stroke-width="3"/></svg>` }
+const shoeOf = r => { const a = Math.floor(r() * INKS.length); let b = Math.floor(r() * INKS.length); if (b === a) b = (a + 4) % INKS.length; const hi = r() < .6, d = Math.floor(r() * 3); return { a, b, hi, d, name: L('Baskets ' + (hi ? 'montantes ' : 'basses ') + INKS[a][1] + ' et ' + INKS[b][1], up(INKS[a][1]) + ' and ' + INKS[b][1] + (hi ? ' high-tops' : ' low-tops')) } };
+const CUPC = [['#e0b13a', '#8a6412'], ['#c3c9d1', '#69737f'], ['#c98a55', '#7a4a20']], CUPS = ['M20 8h36q0 34-18 38Q20 42 20 8z', 'M22 6h32l-4 24q-2 14-12 16-10-2-12-16z', 'M16 14h44q-2 30-22 32Q18 44 16 14z', 'M26 6h24v26q0 12-12 14-12-2-12-14z'];
+const cup = (w, k) => { const [c, d] = CUPC[k % 3]; return `<svg width="${w}" height="${Math.round(w * 74 / 76)}" viewBox="0 0 76 74" aria-hidden="true"><path d="M21 14H9q0 18 16 20M55 14h12q0 18-16 20" fill="none" stroke="${d}" stroke-width="4"/><path d="M34 44h8v12h-8z" fill="${d}"/><path d="M22 56h32v6H22z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M17 62h42v10H17z" fill="#1c2b22"/><path d="${CUPS[(k >> 1) % 4]}" fill="${c}" stroke="${d}" stroke-width="2.5" stroke-linejoin="round"/>${k % 2 ? `<path transform="translate(28 14) scale(.5)" d="${STAR}" fill="#fff"/>` : '<path d="M29 14q1 16 7 22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'}</svg>` };
+const NOCUP = `<svg width="50" height="49" viewBox="0 0 76 74" aria-hidden="true"><path d="M21 14H9q0 18 16 20M55 14h12q0 18-16 20M34 46v10h-12v6h-5v10h42V62h-5v-6H42V46M20 8h36q0 34-18 38Q20 42 20 8z" fill="none" stroke="#7d8b81" stroke-width="2.5" stroke-dasharray="5 4"/></svg>`;
+const NOTANK = `<svg width="50" height="50" viewBox="0 0 120 120" aria-hidden="true"><path d="${TANK}" fill="none" stroke="#8c8494" stroke-width="3.5" stroke-dasharray="8 7"/></svg>`;
+const GOAL = '<svg width="150" height="78" viewBox="0 0 150 78" aria-hidden="true"><path d="M14 20h122M12 33h126M10 46h130M8 59h134M24 8L14 74M40 8l-6 66M56 8l-3 66M75 8v66M94 8l3 66M110 8l6 66M126 8l10 66" stroke="#fff" stroke-width="1.2" opacity=".6"/><path d="M8 76V6h134v70" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>';
+const HOOP = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 14l5 21h12l5-21M14 14l9 21M26 14l-9 21M11 24h18" fill="none" stroke="#1f1b25" stroke-width="1.6" opacity=".75"/><ellipse cx="20" cy="12" rx="14" ry="4.5" fill="none" stroke="#c2440c" stroke-width="3.5"/></svg>';
+
 // ---------- ce que le jeu utilise ----------
 const EAR = 'M4 48V44Q4 37 9 33L10 9Q11 1 19 5L40 17H60L81 5Q89 1 90 9L91 33Q96 37 96 44V72Q96 97 71 97H29Q4 97 4 72Z';
+const avKit = d => (l, n) => { const h = hash(n), a = h % 7; return `<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><path d="${d}" fill="${INKS[a][0]}" stroke="#1d2b3a" stroke-width="5" stroke-linejoin="round"/><text x="60" y="90" text-anchor="middle" font-size="52" font-weight="800" fill="${a === 3 ? '#1d2b3a' : '#fff'}">${l}</text></svg>` };
 const avatar = {
+  foot: avKit(SHIRT), basket: avKit(TANK),
   chat: (l, n) => { const [f, t] = [['#fff', '#35313d'], ['#4b3b4d', '#fff'], ['#ffc27a', '#35313d'], ['#cfd3df', '#35313d'], ['#c9a07a', '#2b1c10']][hash(n) % 5]; return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><path d="${EAR}" fill="${f}" stroke="#35313d" stroke-width="5"/><path d="M17 13l13 8-12 9zM83 13l-13 8 12 9z" fill="#f6c9b4"/><text x="50" y="75" text-anchor="middle" font-size="50" font-weight="900" fill="${t}">${l}</text></svg>` },
   univ: (l, n) => `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><path d="M10 6h80v46q0 28-40 44Q10 80 10 52z" fill="${['#1b2c4f', '#8c2438', '#2f5a46', '#6b4a35'][hash(n) % 4]}" stroke="#c9a24b" stroke-width="6"/><text x="50" y="66" text-anchor="middle" font-family="Libre Baskerville,serif" font-size="46" font-weight="700" fill="#fff">${l}</text></svg>`
 };
 const deco = `<div class="thDeco" aria-hidden="true">`;
+const PLAY = { snd: L('Sons du jeu', 'Game sounds'), share: L('Barbotine, un jeu de lettres à deux. Viens jouer avec moi !', 'Barbotine, a word game for two. Come play with me!') };
 const X = {
+  foot: {
+    font: 'Barlow',
+    s: { ...PLAY,
+      fullLog: L(' (carton plein)', ' (clean sweep)'), fullMsg: L(' · carton plein +40', ' · clean sweep +40'), think: L("L'arbitre consulte la vidéo…", 'The referee is checking the replay…'),
+      centre: L("Le premier mot doit passer par le point d'engagement, au centre.", 'The first word must cover the kick-off spot in the centre.'),
+      outK: L('Coup de sifflet final', 'Final whistle'), outP: L('Le maillot unique de cette partie, tiré des mots joués. Il rejoint tes maillots, sur l\'accueil.', "This game's one-of-a-kind shirt, drawn from the words played. It joins your shirts on the home screen."),
+      shelf: L('Mes trophées', 'My trophies'), shelfTip: L("Touche un trophée pour voir comment l'obtenir.", 'Tap a trophy to see how to earn it.'), shelfNew: L("Retrouve-les dans tes trophées, à l'accueil.", 'Find them in your trophies, on the home screen.'),
+      gallery: L('Mes maillots', 'My shirts'), surprise: L('Ballon surprise', 'Surprise ball'), surpriseT: L('Ballon surprise !', 'Surprise ball!'), surpriseS: L('Tu as récupéré le ballon.', 'You won the ball.'),
+      fullT: L('Carton plein !', 'Clean sweep!'), fullS: L('Les 7 tuiles au fond des filets.', 'All 7 tiles in the back of the net.'), foot: L('Un jeu de lettres à deux, du coup d\'envoi au coup de sifflet.', 'A word game for two, from kick-off to final whistle.')
+    },
+    bon: { full: L([' carton plein', ' cartons pleins'], [' clean sweep', ' clean sweeps']), sur: L([' ballon surprise', ' ballons surprise'], [' surprise ball', ' surprise balls']) },
+    stat: { "Bienvenue à l'atelier": L('Bienvenue au stade', 'Welcome to the stadium'), "Règles de l'atelier": L('Règles du match', 'Match rules'), "Sons d'atelier": PLAY.snd, 'tour de potier': L("point d'engagement", 'kick-off spot'), 'fournée complète': L('carton plein', 'clean sweep') },
+    centreTxt: L("le point d'engagement", 'the kick-off spot'),
+    cele: [
+      { min: 20, t: [L('Belle passe !', 'Lovely pass!'), L('Joli dribble !', 'Nice dribble!'), L('Bien cadré !', 'On target!'), L('Quel contrôle !', 'What a touch!')], s: [L('Le public se lève.', 'The crowd is on its feet.'), L('La défense est prise de vitesse.', 'The defence is left behind.'), L('Une action bien construite.', 'A well-worked move.')] },
+      { min: 40, t: [L('Buuuut !', 'Goooal!'), L('Pleine lucarne !', 'Top corner!'), L('Coup franc direct !', 'Straight from the free kick!')], s: [L('Le stade explose.', 'The stadium erupts.'), L("La gardienne n'a rien vu.", 'The keeper never saw it.'), L('À revoir au ralenti.', 'One for the slow-motion replay.')] },
+      { min: 60, t: [L('But de légende !', 'Legendary goal!'), L('Retourné acrobatique !', 'Overhead kick!'), L('Le but de la saison !', 'Goal of the season!')], s: [L('Le tour du stade s\'impose.', 'Time for a lap of honour.'), L('On en parlera dans tous les vestiaires.', 'Every dressing room will talk about it.'), L('Le ballon en est encore tout étourdi.', 'The ball is still dizzy.')] }
+    ],
+    badges: { premier: L("Coup d'envoi", 'Kick-off'), long7: L('Longue passe', 'Long pass'), long9: L('Transversale', 'Cross-field ball'), p40: L('Pleine lucarne', 'Top corner'), p60: L('But de la saison', 'Goal of the season'), p80: L('Légende du stade', 'Stadium legend'), full: L('Carton plein', 'Clean sweep'), glaze: L('Récupératrice', 'Ball winner'), contest: L('Appel à la vidéo', 'Video review'), win5: L('Série en cours', 'Winning run'), win10: L('Championne', 'Champion'), games10: L('Titulaire indiscutable', 'First-team regular'), remontada: L('Remontada', 'Comeback'), chat20: L('Voix des tribunes', 'Voice of the stands') },
+    glazeD: L('Couvrir une case ballon surprise.', 'Cover a surprise-ball square.'),
+    badge: (k, on) => on ? cup(54, k) : NOCUP,
+    sur: ball(40), ctr: '<svg width="70%" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 1v38" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="currentColor"/></svg>',
+    obj: (r, w) => { const o = shirtOf(r); return kit(w, SHIRT, o.a, o.b, o.p, o.n) }, objName: r => shirtOf(r).name,
+    logo: ball(24), login: ball(72), hero: deco + kit(62, SHIRT, 1, 7, 1, 10) + GOAL + ball(38) + kit(62, SHIRT, 0, 7, 0, 7) + '</div>', peek: '',
+    cele1: (lv, full) => full ? cup(110, 1) : ball(84),
+    conf: { cols: ['#23804a', '#f0b429', '#c8323a', '#1f5fae', '#ffffff'], draw: (x, p) => x.fillRect(-p.s * .35, -p.s * .8, p.s * .7, p.s * 1.6) },
+    reacts: ['⚽', '😮', '😂', '👏'], img: { bg: '#f1f5ee', acc: '#23663a', soft: '#4b5f52', ink: '#14261b', line: '#cddccb' }
+  },
+  basket: {
+    font: 'Rubik',
+    s: { ...PLAY,
+      fullLog: L(' (7 majeur)', ' (starting seven)'), fullMsg: L(' · 7 majeur +40', ' · starting seven +40'), think: L('Temps mort…', 'Time-out…'),
+      centre: L("Le premier mot doit passer par le rond d'entre-deux, au centre.", 'The first word must cover the jump-ball circle in the centre.'),
+      outK: L('Fin du match', 'End of the game'), outP: L('La paire unique de cette partie, tirée des mots joués. Elle rejoint tes baskets, sur l\'accueil.', "This game's one-of-a-kind pair, drawn from the words played. It joins your sneakers on the home screen."),
+      shelf: L('Mon vestiaire', 'My locker room'), shelfTip: L("Touche un maillot pour voir comment l'obtenir.", 'Tap a jersey to see how to earn it.'), shelfNew: L("Retrouve-les dans ton vestiaire, à l'accueil.", 'Find them in your locker room, on the home screen.'),
+      gallery: L('Mes baskets', 'My sneakers'), surprise: L('Panier surprise', 'Surprise hoop'), surpriseT: L('Panier surprise !', 'Surprise hoop!'), surpriseS: L('Tu as trouvé le panier.', 'You found the hoop.'),
+      fullT: L('Le 7 majeur !', 'Starting seven!'), fullS: L("Tes 7 tuiles sur le terrain d'un seul coup.", 'All 7 tiles on court in one move.'), foot: L("Un jeu de lettres à deux, jusqu'au buzzer.", 'A word game for two, right to the buzzer.')
+    },
+    bon: { full: L([' « 7 majeur »', ' « 7 majeur »'], [' starting seven', ' starting sevens']), sur: L([' panier surprise', ' paniers surprise'], [' surprise hoop', ' surprise hoops']) },
+    stat: { "Bienvenue à l'atelier": L('Bienvenue sur le parquet', 'Welcome to the court'), "Règles de l'atelier": L('Règles du match', 'Game rules'), "Sons d'atelier": PLAY.snd, 'tour de potier': L("rond d'entre-deux", 'jump-ball circle'), 'fournée complète': L('7 majeur', 'starting seven') },
+    centreTxt: L("le rond d'entre-deux", 'the jump-ball circle'),
+    cele: [
+      { min: 20, t: [L('Joli panier !', 'Nice basket!'), L('Belle passe !', 'Great assist!'), L('Rien que le filet !', 'Nothing but net!'), L('Bien joué !', 'Well played!')], s: [L('Le ballon a caressé le filet.', 'The ball kissed the net.'), L('Le banc est debout.', 'The bench is on its feet.'), L('Un tir tout en douceur.', 'A silky smooth shot.')] },
+      { min: 40, t: [L('Tir à trois points !', 'Three-pointer!'), L('Contre-attaque éclair !', 'Lightning fast break!'), L('Quel smash !', 'What a dunk!')], s: [L("L'arceau en tremble encore.", 'The rim is still shaking.'), L('La salle est en feu.', 'The arena is on fire.'), L('La défense demande un temps mort.', 'The defence wants a time-out.')] },
+      { min: 60, t: [L('Panier au buzzer !', 'Buzzer beater!'), L('Smash de légende !', 'Legendary dunk!'), L('Meilleure joueuse du match !', 'Player of the game!')], s: [L('Le panneau ne s\'en remettra pas.', 'The backboard may never recover.'), L('À voir et à revoir au ralenti.', 'Straight to the highlight reel.'), L('Ton maillot mérite le plafond.', 'Your jersey belongs in the rafters.')] }
+    ],
+    badges: { premier: L('Entre-deux', 'Tip-off'), long7: L('Grande envergure', 'Long wingspan'), long9: L("Tir du milieu de terrain", 'Half-court shot'), p40: L('Trois points', 'Three-pointer'), p60: L('Smash', 'Slam dunk'), p80: L('Panier au buzzer', 'Buzzer beater'), full: L('Le 7 majeur', 'Starting seven'), glaze: L('Reine du rebond', 'Rebound queen'), contest: L('Contre propre', 'Clean block'), win5: L('Main chaude', 'Hot hand'), win10: L('Meilleure joueuse', 'Most valuable player'), games10: L('Pilier du vestiaire', 'Locker-room leader'), remontada: L('Retour au score', 'Comeback'), chat20: L('Ambianceuse du banc', 'Bench hype') },
+    glazeD: L('Couvrir une case panier surprise.', 'Cover a surprise-hoop square.'),
+    badge: (k, on) => on ? kit(54, TANK, k % 9, [7, 3, 7, 6, 3, 7, 5, 1, 6][k % 9], (k * 2) % 5, k + 4) : NOTANK,
+    sur: HOOP, ctr: '<svg width="70%" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="20" cy="20" r="16"/><path d="M20 4v32M4 20h32M9 9q9 11 0 22M31 9q-9 11 0 22"/></g></svg>',
+    obj: (r, w) => { const o = shoeOf(r); return shoe(w, o.a, o.b, o.hi, o.d) }, objName: r => shoeOf(r).name,
+    logo: hoopBall(24), login: hoopBall(72), hero: deco + shoe(76, 0, 7, true, 0) + shoe(76, 4, 3, false, 1) + hoopBall(46) + shoe(76, 2, 7, true, 2) + '</div>', peek: '',
+    cele1: (lv, full) => full ? kit(110, TANK, 5, 7, 0, 7) : hoopBall(84),
+    conf: { cols: ['#e87a30', '#6b3fa0', '#f0b429', '#1f1b25', '#6cb8e6'], draw: (x, p) => { x.beginPath(); x.arc(0, 0, p.s * .6, 0, 7); x.fill() } },
+    reacts: ['🏀', '😮', '😂', '🔥'], img: { bg: '#f8f1e7', acc: '#b83f0a', soft: '#655b68', ink: '#1f1b25', line: '#e3d3bd' }
+  },
   chat: {
     font: '"M PLUS Rounded 1c"',
     s: {
@@ -178,9 +258,11 @@ window.BT = {
   list: [
     { id: 'univ', n: L('Université', 'University'), d: L('Un livre par partie', 'A book every game') },
     { id: 'poterie', n: L('Poterie', 'Pottery'), d: L('Un vase par partie', 'A vase every game') },
-    { id: 'chat', n: L('Chat kawaii', 'Kawaii cat'), d: L('Un chaton par partie', 'A kitten every game') }
+    { id: 'chat', n: L('Chat kawaii', 'Kawaii cat'), d: L('Un chaton par partie', 'A kitten every game') },
+    { id: 'foot', n: L('Foot', 'Football'), d: L('Un maillot par partie', 'A shirt every game') },
+    { id: 'basket', n: L('Basket', 'Basketball'), d: L('Des baskets par partie', 'Sneakers every game') }
   ],
-  art: { chat: w => cat(w, 0, { acc: bow() + bell() }), univ: w => tomeSVG({ t: 0, e: 0, c: 1, w: 84, h: 118, f: 1, rb: true }, w) },
+  art: { foot: w => kit(w, SHIRT, 2, 7, 1, 10), basket: w => hoopBall(w - 4), chat: w => cat(w, 0, { acc: bow() + bell() }), univ: w => tomeSVG({ t: 0, e: 0, c: 1, w: 84, h: 118, f: 1, rb: true }, w) },
   txt: (k, pot) => cur && cur.s[k] !== undefined ? cur.s[k] : pot,
   av: (l, n) => cur ? avatar[TH](l, n) : '',
   seal: SEAL
