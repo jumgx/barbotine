@@ -185,11 +185,11 @@ html:is([data-theme=foot],[data-theme=basket]){color-scheme:dark}
 :is([data-theme=foot],[data-theme=basket]) .dock{background:var(--card)}
 :is([data-theme=foot],[data-theme=basket]) .dock.mine{box-shadow:inset 0 0 0 2px var(--vert)}
 :is([data-theme=foot],[data-theme=basket]) #board{border:3px solid var(--edge);border-radius:8px;gap:1px;padding:4px;box-shadow:0 0 0 1px #0008,0 0 34px var(--glow)}
-:is([data-theme=foot],[data-theme=basket]) .c{border-radius:10%;box-shadow:inset 0 0 0 1px #ffffff1c}
-:is([data-theme=foot],[data-theme=basket]) .c:is(.L2,.L3,.M2,.M3,.ctr){box-shadow:inset 0 -.12em 0 #0002}
+:is([data-theme=foot],[data-theme=basket]) .c{border-radius:10%;box-shadow:inset 0 0 0 1px #ffffff2e}
+:is([data-theme=foot],[data-theme=basket]) .c:is(.L2,.L3,.M2,.M3,.ctr){box-shadow:none}
 :is([data-theme=foot],[data-theme=basket]) :is(.t,.rt){background:linear-gradient(#fff,var(--tb2));font-weight:800;border-radius:14%}
 :is([data-theme=foot],[data-theme=basket]) #defi .dt{background:linear-gradient(#fff,var(--tb2));font-weight:800;border-radius:14%;box-shadow:inset 0 -3px 0 var(--te)}
-:is([data-theme=foot],[data-theme=basket]) .t{inset:.5px;box-shadow:0 0 0 1px var(--tr),inset 0 -.09em 0 var(--te),0 2px 3px #0006}
+:is([data-theme=foot],[data-theme=basket]) .t{inset:.5px;box-shadow:0 0 0 1px var(--tr),inset 0 -.09em 0 var(--te),0 2px 5px #0008}
 :is([data-theme=foot],[data-theme=basket]) .rt{box-shadow:inset 0 -4px 0 var(--te),0 3px 8px #0006}
 :is([data-theme=foot],[data-theme=basket]) :is(.t,.rt,.dt) sub{opacity:.75}
 :is([data-theme=foot],[data-theme=basket]) .rt.sel{box-shadow:0 0 0 3px var(--acc),0 0 18px var(--acc)}
@@ -222,14 +222,14 @@ html:is([data-theme=foot],[data-theme=basket]){color-scheme:dark}
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px){:is([data-theme=foot],[data-theme=basket]) body.ing .pl .s{font-size:21px}:is([data-theme=foot],[data-theme=basket]) body.ing #gTitle{font-size:14px}:is([data-theme=foot],[data-theme=basket]) body.ing #acts button.main{font-size:15px}}
 
 html[data-theme=foot]{--bg:#070c18;--card:#0f182d;--card2:#1a2747;--chip:#22304f;--ink:#f2f6ff;--soft:#aab8d6;--line:#2a3a60;--acc:#e4ff3c;--on:#10160a;--vert:#3ddc84;--mine:#14402f;--led:#fff;--hd:#070c18;--h1:#101c3a;--h2:#24407e;--glow:#2f6bff4d;--edge:#e9f0ff;
---fs:"Barlow Condensed",Barlow;--fw:900;--fi:italic;--cell:#ffffff14;--L2:#c4f5cd;--L2t:#0d4a25;--L3:#7fd2ff;--L3t:#06304a;--M2:#ffd83d;--M2t:#4d3a00;--M3:#d81e3f;--M3t:#fff;--tileink:#0a1122;--tb2:#eaf0fc;--tr:#0a112299;--te:#b9c6e2;--f:Barlow}
-[data-theme=foot] #board{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='.9'%3E%3Cpath d='M4 4h142v142H4zM4 75h142M40 4v24h70V4M58 4v10h34V4M40 146v-24h70v24M58 146v-10h34v10'/%3E%3Ccircle cx='75' cy='75' r='20'/%3E%3Cpath d='M62 28q13 10 26 0M62 122q13-10 26 0'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,repeating-linear-gradient(0deg,#1f8a47 0 calc(100%/7.5),#1a7a3e 0 calc(200%/7.5))}
+--fs:"Barlow Condensed",Barlow;--fw:900;--fi:italic;--cell:#ffffff1a;--L2:#b4e0bf;--L2t:#1d5a35;--L3:#a9d3ea;--L3t:#184d6c;--M2:#eade97;--M2t:#5a4a0c;--M3:#e8a9ae;--M3t:#7a1524;--tileink:#0a1122;--tb2:#fbfcff;--tr:#0a1122b3;--te:#cdd7ea;--f:Barlow}
+[data-theme=foot] #board{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.5' stroke-width='.9'%3E%3Cpath d='M4 4h142v142H4zM4 75h142M40 4v24h70V4M58 4v10h34V4M40 146v-24h70v24M58 146v-10h34v10'/%3E%3Ccircle cx='75' cy='75' r='20'/%3E%3Cpath d='M62 28q13 10 26 0M62 122q13-10 26 0'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,repeating-linear-gradient(0deg,#8ccaa0 0 calc(100%/7.5),#82c297 0 calc(200%/7.5))}
 
 html[data-theme=basket]{--bg:#0c0a11;--card:#17121f;--card2:#2a2039;--chip:#33283f;--ink:#fff8f0;--soft:#b9aecb;--line:#3f3352;--acc:#ff8a2b;--on:#1a0c02;--vert:#3ddc84;--mine:#183f2c;--led:#ffb52e;--hd:#0c0a11;--h1:#21153a;--h2:#4a2a86;--glow:#ff7a1a40;--edge:#17121f;
---fs:Anton,Rubik;--fw:400;--fi:normal;--cell:#ffffff1f;--L2:#d2efd2;--L2t:#15482a;--L3:#9fd0ff;--L3t:#0a3560;--M2:#ffce3a;--M2t:#4a3300;--M3:#5b2bbd;--M3t:#fff;--tileink:#17121f;--tb2:#fdf2e2;--tr:#4a2f1499;--te:#e0c39c;--f:Rubik}
+--fs:Anton,Rubik;--fw:400;--fi:normal;--cell:#ffffff26;--L2:#cfe2c6;--L2t:#2a5733;--L3:#c2d9ea;--L3t:#1f4a70;--M2:#f5dd93;--M2t:#5e4508;--M3:#cdbbea;--M3t:#43208f;--tileink:#17121f;--tb2:#fffcf7;--tr:#3a2410b3;--te:#e8d5b8;--f:Rubik}
 [data-theme=basket] .pl .s{letter-spacing:.06em;text-shadow:0 0 12px #ff8a2b99}
 [data-theme=basket] h2{font-size:21px}
 [data-theme=basket] .big{font-size:38px}
 [data-theme=basket] .cele-t{font-size:38px}
 [data-theme=basket] :is(#gTitle,.sect){font-size:15px}
-[data-theme=basket] #board{outline:2px solid var(--acc);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cpath d='M55 4h40v42H55zM55 104h40v42H55z' fill='%23a8380a' fill-opacity='.5'/%3E%3Ccircle cx='75' cy='75' r='17' fill='%23ff7a1a' fill-opacity='.35'/%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='1'%3E%3Cpath d='M4 4h142v142H4zM4 75h142M55 4v42h40V4M55 146v-42h40v42M20 4v18q12 40 55 40t55-40V4M20 146v-18q12-40 55-40t55 40v18'/%3E%3Ccircle cx='75' cy='75' r='17'/%3E%3Cpath d='M62 46q13 14 26 0M62 104q13-14 26 0'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,repeating-linear-gradient(90deg,#d79f5c 0 calc(100%/15),#cf9550 0 calc(200%/15),#dda868 0 calc(300%/15))}
+[data-theme=basket] #board{outline:2px solid var(--acc);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cpath d='M55 4h40v42H55zM55 104h40v42H55z' fill='%23c2562a' fill-opacity='.2'/%3E%3Ccircle cx='75' cy='75' r='17' fill='%23ff7a1a' fill-opacity='.16'/%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='1'%3E%3Cpath d='M4 4h142v142H4zM4 75h142M55 4v42h40V4M55 146v-42h40v42M20 4v18q12 40 55 40t55-40V4M20 146v-18q12-40 55-40t55 40v18'/%3E%3Ccircle cx='75' cy='75' r='17'/%3E%3Cpath d='M62 46q13 14 26 0M62 104q13-14 26 0'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,repeating-linear-gradient(90deg,#ecd3ae 0 calc(100%/15),#e7cba3 0 calc(200%/15),#efd8b6 0 calc(300%/15))}
