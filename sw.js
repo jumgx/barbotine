@@ -1,6 +1,6 @@
 // Service worker de Barbotine : jeu disponible hors ligne, mises à jour automatiques.
 // Changer VERSION à chaque mise en ligne qui touche aux fichiers précachés.
-const VERSION = 'v34';
+const VERSION = 'v35';
 const CORE = 'barbotine-core-' + VERSION, RUNTIME = 'barbotine-runtime';
 const PRECACHE = ['./', 'index.html', 'config.js', 'fb.js', 'themes.js', 'themes.css', 'mots.txt', 'mots-en.txt', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/shortcut-new.png', 'icons/shortcut-list.png'];
