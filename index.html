@@ -172,15 +172,13 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 #installBtn{margin:10px 8px 0 0;min-height:36px;font-size:14px;background:var(--acc);color:#fff}
 #iosHint{margin:10px 0 0}
 #thBtn{background:none;color:var(--acc);min-height:36px;padding:0 6px;display:flex;align-items:center}
-#thQuick{display:flex;align-items:center;gap:12px;margin:8px 6px 4px}
-#thQuick .ql{font-size:14px;font-weight:600;color:var(--soft);line-height:1.3}
-#thQuick .ql b{display:block;color:var(--ink);font-size:15px}
-.tq{position:relative;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--tb);box-shadow:0 0 0 1px #0003}
-.tq[aria-pressed=true]{box-shadow:0 0 0 3px var(--ring,var(--acc))}
-.tq .ck{position:absolute;right:-5px;bottom:-4px}
+body:has(#vHome:not([hidden])) #thBtn{display:none}
+#hLinks{display:inline-flex;gap:8px;vertical-align:middle}
+#thLink::before{content:none}
 .ck{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--vert);color:#fff;font:800 12px/1 system-ui,sans-serif;box-shadow:0 0 0 2px #fff}
 #thOv .card{max-height:calc(100dvh - 32px);overflow:auto;max-width:460px}
-#thList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#thList{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#thList .tho{flex:0 0 calc((100% - 20px)/3)}
 .tho{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;border-radius:18px;padding:14px 6px 12px;font-weight:400;white-space:normal;background:var(--tb);color:var(--ti);box-shadow:inset 0 0 0 1px #0002}
 .tho[aria-pressed=true]{box-shadow:0 0 0 3px var(--vert)}
 .tho>.ck{position:absolute;right:-6px;top:-6px;width:24px;height:24px;font-size:14px}
@@ -188,9 +186,9 @@ body:has(#vGame:not([hidden])) header{max-width:none;padding-inline:24px}
 .tho .nm{font-size:15px;line-height:1.2;font-weight:800}
 .tho .tl{display:flex;gap:3px}
 .tho .tl i{display:grid;place-items:center;width:21px;height:21px;font:800 12.5px/1 system-ui,sans-serif}
-@media(max-width:400px){.tho .nm{font-size:13.5px;letter-spacing:-.02em}#thList{gap:8px}}
+@media(max-width:400px){.tho .nm{font-size:13.5px;letter-spacing:-.02em}#thList{gap:8px}#thList .tho{flex-basis:calc((100% - 16px)/3)}}
 .tho .ds{font-size:12.5px;line-height:1.3;opacity:.85}
-@media(hover:hover){.tho:not(:disabled):hover,.tq:not(:disabled):hover{background:var(--tb);transform:translateY(-3px)}.tho[aria-pressed=false]:hover{box-shadow:0 0 0 2px var(--ta)}}
+@media(hover:hover){.tho:not(:disabled):hover{background:var(--tb);transform:translateY(-3px)}.tho[aria-pressed=false]:hover{box-shadow:0 0 0 2px var(--ta)}}
 #updBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:8px 8px 8px 16px;border-radius:999px;box-shadow:0 8px 24px #0004;font-size:14px;font-weight:600;white-space:nowrap}
 #updBar[hidden]{display:none}
 #updBar button{min-height:34px;font-size:14px;background:#fff;color:var(--ink)}
@@ -364,7 +362,7 @@ body.ing #back{font-size:14px}
   <section id="vHome" class="view" hidden>
     <div id="homeGrid">
       <div>
-        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><button id="shareApp" class="shareL" type="button">Partager l'appli</button><div id="thQuick" role="group" aria-label="Mon thème"></div><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
+        <div class="hero"><h1 class="big">Parties</h1><p class="sub" id="heroTxt"></p><b id="nMine" hidden>0</b><button id="badgeOn" hidden>Activer les notifications (son, vibration, pastille)</button><button id="installBtn" hidden>Installer l'appli sur ce téléphone</button><span id="hLinks"><button id="shareApp" class="shareL" type="button">Partager l'appli</button><button id="thLink" class="shareL" type="button"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a9.500 9.500 0 1 0 0 19c1.600 0 2.300-1.100 1.900-2.300-.5-1.700.4-3 2.100-3H18.300a3.200 3.200 0 0 0 3.200-3.200c0-5.800-4.200-10.500-9.500-10.500z" fill="#f6e3c4" stroke="#6b4a35" stroke-width="1.500" stroke-linejoin="round"/><circle cx="7" cy="13" r="1.900" fill="#d8432f"/><circle cx="8.800" cy="8" r="1.900" fill="#e8a91c"/><circle cx="13.700" cy="6.500" r="1.900" fill="#2f9a62"/><circle cx="17.700" cy="10.200" r="1.900" fill="#2f74c9"/></svg>Mon thème</button></span><p id="iosHint" class="muted" hidden>Pour installer Barbotine : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</p></div>
         <p id="netnote" hidden></p>
         <div class="card" id="newCard" style="margin:14px 0 4px">
           <h2>Nouvelle partie</h2>
@@ -1150,19 +1148,18 @@ function syncTheme(){
   if (!window.BT) return;
   const l = themeLocal(), r = myBadges && myBadges.theme ? { id: myBadges.theme, t: +myBadges.themeT || 0 } : null, other = l.k && l.k !== meK;
   if (r && (other || r.t > l.t)) { keepTheme(r.id, r.t, meK); if (r.id !== TM.id) location.reload(); return }
-  if (other) { keepTheme('poterie', 0, meK); if (TM.id !== 'poterie') location.reload(); return }
+  if (other) { keepTheme('univ', 0, meK); if (TM.id !== 'univ') location.reload(); return }
   if (l.t && (!r || l.t > r.t)) { store.set('barbotine.themeK', meK); pushTheme(l.id, l.t) }
 }
-const TLOOK = { poterie: ['#fffaf2', '#3b2118', '#b35437', 'background:linear-gradient(#fff,#f7efe4);border-radius:22%;box-shadow:0 0 0 1px #7f3a2566,0 1px 2px #3b211866'], chat: ['#eceaea', '#35313d', '#4d4759', 'background:linear-gradient(#fff,#f6f4f1);border-radius:32%;box-shadow:0 0 0 1px #8d8791,inset 0 -2px 0 #dcd8d6'], univ: ['#fdfcf8', '#17223c', '#1b2c4f', 'background:linear-gradient(#fffef8,#f1e9d0);border-radius:16%;box-shadow:0 0 0 1px #b9a97a99,inset 0 -2px 0 #dccfa8'] };
+const TLOOK = { foot: ['#e4f1e0', '#14261b', '#23663a', 'background:#fff;border-radius:22%;box-shadow:0 0 0 1px #6f8f78,inset 0 -2px 0 #d5e2d4'], basket: ['#f3dfc2', '#1f1b25', '#b83f0a', 'background:#fffdf9;border-radius:24%;box-shadow:0 0 0 1px #a58a68,inset 0 -2px 0 #ecdcc4'], poterie: ['#fffaf2', '#3b2118', '#b35437', 'background:linear-gradient(#fff,#f7efe4);border-radius:22%;box-shadow:0 0 0 1px #7f3a2566,0 1px 2px #3b211866'], chat: ['#eceaea', '#35313d', '#4d4759', 'background:linear-gradient(#fff,#f6f4f1);border-radius:32%;box-shadow:0 0 0 1px #8d8791,inset 0 -2px 0 #dcd8d6'], univ: ['#fdfcf8', '#17223c', '#1b2c4f', 'background:linear-gradient(#fffef8,#f1e9d0);border-radius:16%;box-shadow:0 0 0 1px #b9a97a99,inset 0 -2px 0 #dccfa8'] };
 const thArt = (id, w) => id === 'poterie' ? potSVG('barbotine', w) : TM.art[id](w), CK = '<span class="ck" aria-hidden="true">✓</span>';
 const thVars = id => { const [b, i, a] = TLOOK[id]; return '--tb:' + b + ';--ti:' + i + ';--ta:' + a };
 function openTheme(){
   $('thList').innerHTML = TM.list.map(t => { const on = t.id === TM.id; return '<button type="button" class="tho" aria-pressed="' + on + '" data-th="' + t.id + '" style="' + thVars(t.id) + '"><span class="ar" aria-hidden="true">' + thArt(t.id, 68) + '</span><span class="nm">' + t.n + '</span><span class="tl" aria-hidden="true">' + [...L('MOT', 'ABC')].map(c => '<i style="' + TLOOK[t.id][3] + '">' + c + '</i>').join('') + '</span><span class="ds">' + t.d + '</span>' + (on ? CK : '') + '</button>' }).join('');
   $('thOv').hidden = false; const c = $('thList').querySelector('[aria-pressed=true]'); if (c) c.focus({ preventScroll: true });
 }
-$('thBtn').hidden = $('thQuick').hidden = !window.BT;
-if (window.BT) $('thQuick').innerHTML = TM.list.map(t => { const on = t.id === TM.id; return '<button type="button" class="tq" aria-pressed="' + on + '" data-th="' + t.id + '" aria-label="' + t.n + '" title="' + t.n + '" style="' + thVars(t.id) + '"><span aria-hidden="true" style="display:grid">' + thArt(t.id, 29) + '</span>' + (on ? CK : '') + '</button>' }).join('') + '<span class="ql">' + L('Mon thème', 'My theme') + '<b>' + TM.list.find(t => t.id === TM.id).n + '</b></span>';
-$('thBtn').addEventListener('click', openTheme);
+$('thBtn').hidden = $('thLink').hidden = !window.BT;
+$('thBtn').addEventListener('click', openTheme); $('thLink').addEventListener('click', openTheme);
 $('thClose').addEventListener('click', () => $('thOv').hidden = true);
 $('thOv').addEventListener('click', e => { if (e.target.id === 'thOv') $('thOv').hidden = true });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('thOv').hidden = true });
@@ -1172,7 +1169,7 @@ async function chooseTheme(e){
   const t = Date.now(); keepTheme(id, t, meK); b.parentNode.querySelectorAll('[data-th]').forEach(x => { x.disabled = true; x.setAttribute('aria-pressed', x === b) });
   await Promise.race([pushTheme(id, t), new Promise(r => setTimeout(r, 1200))]); location.reload();
 }
-$('thList').addEventListener('click', chooseTheme); $('thQuick').addEventListener('click', chooseTheme);
+$('thList').addEventListener('click', chooseTheme);
 if (TH) {
   $('logo').querySelector('svg').outerHTML = TH.logo;
   $('loginArt').innerHTML = TH.login; $('loginArt').hidden = false;
@@ -1617,6 +1614,7 @@ $('loginForm').addEventListener('submit', async e => {
   const short = () => loginFail(L('Le mot de passe doit contenir au moins 6 caractères.', "The password must have at least 6 characters."));
   $('loginErr').hidden = true;
   if (!v) return;
+  if (isNew && !/[\p{L}\p{N}]/u.test(v)) return loginFail(L('Ton pseudo doit contenir au moins une lettre ou un chiffre.', "Your username needs at least one letter or digit."));
   if (isNew && !uid && pw.length < PW_MIN || chg && pw2.length < PW_MIN) return short();
   if (!db) return loginFail(L('Connexion à la base de données en cours, réessaie dans un instant.', "Connecting to the database, try again in a moment."));
   const k = key(v); go.disabled = true;

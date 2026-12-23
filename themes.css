@@ -19,7 +19,6 @@ html[data-theme=chat]{--bg:#eceaea;--card:#fff;--chip:#e0dddf;--ink:#35313d;--so
 [data-theme=chat] .hero{background:#d3cfd3;border-radius:26px;padding:16px 18px 0;overflow:hidden}
 [data-theme=chat] .hero :is(.sub,.muted){color:#4b4652;font-weight:700}
 [data-theme=chat] .hero .shareL{color:#35313d}
-[data-theme=chat] #thQuick .ql{color:#4b4652}
 [data-theme=chat] .hero .thDeco{display:flex;justify-content:space-around;align-items:flex-end;margin:6px -8px -5px;background:radial-gradient(60% 30px at 50% 100%,#eceaea 98%,#0000)}
 [data-theme=chat] .hero .thDeco svg{flex:0 1 auto;max-width:25%}
 [data-theme=chat] #login .seg{background:var(--chip)}
@@ -82,9 +81,6 @@ html[data-theme=univ]{--bg:#eceae3;--card:#fdfcf8;--chip:#dcdfe6;--ink:#17223c;-
 [data-theme=univ] .hero{background:#1b2c4f;color:#fff;border-radius:6px;padding:16px 18px 0;overflow:hidden}
 [data-theme=univ] .hero :is(.sub,.muted){color:#d5dbe8}
 [data-theme=univ] .hero .shareL{color:#fff}
-[data-theme=univ] #thQuick{--ring:#c9a24b}
-[data-theme=univ] #thQuick .ql{color:#d5dbe8}
-[data-theme=univ] #thQuick .ql b{color:#fff}
 [data-theme=univ] .hero .thDeco{margin:10px -18px 0;border-bottom:11px solid #7b5636;box-shadow:inset 0 -2px 0 #a87c53}
 [data-theme=univ] #login .seg{background:var(--chip);border-radius:5px}
 [data-theme=univ] #login .seg button{border-radius:4px}
@@ -138,3 +134,69 @@ html[data-theme=univ]{--bg:#eceae3;--card:#fdfcf8;--chip:#dcdfe6;--ink:#17223c;-
 [data-theme=univ] body.ing header{padding:7px 16px}
 [data-theme=univ] body.ing #board{width:calc(var(--B) - 18px);margin:0 9px}
 }
+[data-theme=univ] #installBtn,[data-theme=univ] #installBtn:not(:disabled):hover{background:#c9a24b;color:#17223c}
+
+/* ---------------- foot et basket : base commune ---------------- */
+html:is([data-theme=foot],[data-theme=basket]){--fs:"Barlow Condensed",var(--f)}
+:is([data-theme=foot],[data-theme=basket]) header{max-width:none!important;padding:10px max(20px,calc(50% - 600px));background:var(--hd)}
+:is([data-theme=foot],[data-theme=basket]) header :is(h1,#thBtn){color:#fff}
+:is([data-theme=foot],[data-theme=basket]) #who{background:#ffffff26;color:#fff}
+@media(hover:hover){:is([data-theme=foot],[data-theme=basket]) header button:not(:disabled):hover{background:#ffffff3d}}
+:is([data-theme=foot],[data-theme=basket]) :is(.card,.list){border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+:is([data-theme=foot],[data-theme=basket]) :is(h2,.big,header h1,.cele-t,#rules summary){font-family:var(--fs)}
+:is([data-theme=foot],[data-theme=basket]) .hero{border-radius:14px;color:#fff;padding:16px 18px 0;overflow:hidden}
+:is([data-theme=foot],[data-theme=basket]) .hero :is(.sub,.muted,.shareL){color:#fff}
+:is([data-theme=foot],[data-theme=basket]) .hero .thDeco{display:flex;justify-content:space-around;align-items:flex-end;gap:6px;margin:10px -18px 0;padding:0 14px}
+:is([data-theme=foot],[data-theme=basket]) .hero .thDeco svg{flex:0 1 auto;min-width:0}
+:is([data-theme=foot],[data-theme=basket]) #gTitle.mine{animation:none;box-shadow:none}
+:is([data-theme=foot],[data-theme=basket]) #login .seg{background:var(--chip)}
+:is([data-theme=foot],[data-theme=basket]) #board{border:3px solid var(--hd);border-radius:12px;gap:1px;padding:4px;box-shadow:none}
+:is([data-theme=foot],[data-theme=basket]) .c{border-radius:14%}
+:is([data-theme=foot],[data-theme=basket]) :is(.t,.rt){background:linear-gradient(#fff,var(--tb2));font-weight:800;border-radius:20%}
+:is([data-theme=foot],[data-theme=basket]) #defi .dt{background:linear-gradient(#fff,var(--tb2));font-weight:800;border-radius:20%;box-shadow:0 0 0 1px var(--tr),inset 0 -2.5px 0 var(--te)}
+:is([data-theme=foot],[data-theme=basket]) .t{inset:.5px;box-shadow:0 0 0 1px var(--tr),inset 0 -.07em 0 var(--te),0 1px 2px #0003}
+:is([data-theme=foot],[data-theme=basket]) .rt{box-shadow:0 0 0 1px var(--tr),inset 0 -3px 0 var(--te),0 2px 5px #0002}
+:is([data-theme=foot],[data-theme=basket]) :is(.t,.rt,.dt) sub{opacity:.75}
+:is([data-theme=foot],[data-theme=basket]) .rt.sel{box-shadow:0 0 0 3px var(--acc),0 6px 12px #0003}
+:is([data-theme=foot],[data-theme=basket]) .rt.x{box-shadow:0 0 0 3px #c8323a}
+:is([data-theme=foot],[data-theme=basket]) .t.j{color:#1f5fae}
+:is([data-theme=foot],[data-theme=basket]) .t.new{background:#eef0f5;color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 2px 4px #0003}
+:is([data-theme=foot],[data-theme=basket]) .t.new.ok{background:#dff3e2;color:#14522b;box-shadow:0 0 0 2px #1d6b3a,0 2px 6px #0003}
+:is([data-theme=foot],[data-theme=basket]) .t.last{box-shadow:0 0 0 2px #b77a00,0 1px 2px #0003}
+:is([data-theme=foot],[data-theme=basket]) .t.last.theirs{background:#ffe07a;box-shadow:0 0 0 2px #a86c00,inset 0 -.07em 0 #eabf3c}
+:is([data-theme=foot],[data-theme=basket]) .t.bmg{background:linear-gradient(#fff,#f1ebfa);box-shadow:0 0 0 2px #8a6cc4,0 0 10px 2px #8a6cc466}
+:is([data-theme=foot],[data-theme=basket]) .c.glazed{background:#fff;box-shadow:inset 0 0 0 2px var(--hd)}
+:is([data-theme=foot],[data-theme=basket]) .shelf{background:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px;padding:0}
+:is([data-theme=foot],[data-theme=basket]) .bdg{font-size:12px;align-content:start}
+:is([data-theme=foot],[data-theme=basket]) :is(#words li a,.wk){background:var(--chip)}
+:is([data-theme=foot],[data-theme=basket]) :is(#words li.them a,.wk.them){background:#ffe07a}
+:is([data-theme=foot],[data-theme=basket]) :is(#words li.me a,.wk.me){background:#cfe9d3}
+:is([data-theme=foot],[data-theme=basket]) #cele{background:color-mix(in srgb,var(--hd) 72%,transparent)}
+:is([data-theme=foot],[data-theme=basket]) .cele-card,:is([data-theme=foot],[data-theme=basket]) #cele:is(.lv3,.lv4) .cele-card{border-radius:18px;box-shadow:0 0 0 4px var(--gold),0 22px 44px #0006}
+:is([data-theme=foot],[data-theme=basket]) .cele-p{font-size:40px}
+:is([data-theme=foot],[data-theme=basket]) .glz svg{filter:none}
+:is([data-theme=foot],[data-theme=basket]) #installBtn{background:var(--gold);color:var(--ink)}
+@media(max-width:620px){:is([data-theme=foot],[data-theme=basket]) header{padding:7px 14px}:is([data-theme=foot],[data-theme=basket]) #board{padding:3px;border-radius:10px}}
+@media(orientation:landscape) and (min-width:560px){:is([data-theme=foot],[data-theme=basket]) body.ing header{padding:7px 16px}}
+
+html[data-theme=foot]{--bg:#edf3ea;--card:#fff;--chip:#dbe7d8;--ink:#14261b;--soft:#4b5f52;--line:#d2dfcf;--acc:#23663a;--vert:#1d6b3a;--hd:#1f5732;--gold:#f0b429;
+--cell:#ffffff1f;--L2:#e6f5e2;--L2t:#1b5a31;--L3:#bcdcf8;--L3t:#103f6b;--M2:#ffd93b;--M2t:#4d3a00;--M3:#d2323a;--M3t:#fff;--tileink:#14261b;--tb2:#f3f7f1;--tr:#5f7d68;--te:#cddccb;--f:Barlow}
+[data-theme=foot] :is(h2,.big,.cele-t){font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+[data-theme=foot] h2{font-size:24px}
+[data-theme=foot] #rules summary{font-weight:800;font-size:20px}
+[data-theme=foot] header h1{font-weight:800;font-size:21px}
+[data-theme=foot] .hero{background:repeating-linear-gradient(90deg,#2c7443 0 44px,#286c3e 0 88px)}
+[data-theme=foot] .hero .thDeco{border-bottom:5px solid #fff;padding-bottom:0}
+[data-theme=foot] .game.mine,[data-theme=foot] .pl.on.me{background:#dff1e0}
+[data-theme=foot] .t,[data-theme=foot] .rt{font-family:Barlow,sans-serif}
+
+html[data-theme=basket]{--bg:#f7efe4;--card:#fffdfa;--chip:#ecdfcf;--ink:#1f1b25;--soft:#655b68;--line:#e6d8c5;--acc:#b83f0a;--vert:#23704a;--hd:#1f1b25;--gold:#f0a63a;--fs:Graduate,var(--f)!important;
+--cell:#ffffff2e;--L2:#d3ead3;--L2t:#1d5533;--L3:#bcd8f3;--L3t:#133f6b;--M2:#ffd25a;--M2t:#523a00;--M3:#5f2f8f;--M3t:#fff;--tileink:#1f1b25;--tb2:#faf4eb;--tr:#94795a;--te:#e6d6bf;--f:Rubik}
+[data-theme=basket] :is(h2,.big,header h1,.cele-t,#rules summary){font-weight:400;letter-spacing:0}
+[data-theme=basket] h2{font-size:20px}
+[data-theme=basket] .big{font-size:30px}
+[data-theme=basket] .hero{background:#1f1b25}
+[data-theme=basket] .hero .thDeco{border-bottom:14px solid #e1bb86;box-shadow:inset 0 -3px 0 #c2440c}
+[data-theme=basket] .game.mine,[data-theme=basket] .pl.on.me{background:#e2f1e4}
+[data-theme=foot] #board{background:repeating-linear-gradient(90deg,#6fb574 0 calc(100%/var(--n)),#64aa6a 0 calc(200%/var(--n)))}
+[data-theme=basket] #board{background:repeating-linear-gradient(0deg,#e8c594 0 calc(100%/var(--n)),#e1bb86 0 calc(200%/var(--n)))}
