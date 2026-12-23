@@ -10,7 +10,6 @@ if (META) {
   document.querySelector('meta[name=theme-color]').content = META[0];
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + META[1] + '&display=swap'; document.head.appendChild(l);
 }
-let uid = 0;
 const hash = s => { let h = 2166136261; for (const c of String(s || '')) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0 } return h };
 const up = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -26,7 +25,7 @@ const COATS = [
   { fur: '#c9a07a', edge: '#4d3420', pat: 'tabby', patc: '#80573a', belly: '#f6e6d3', d: L('chaton brun', 'brown kitten'), names: ['Cannelle', 'Châtaigne', 'Cookie', 'Truffe'] }
 ];
 function cat(w, k = 0, { eyes = 'open', acc = '', tail = true, head = false } = {}){
-  const { fur, edge = '#453e4c', pat = '', patc, belly = '#fff' } = COATS[k], dark = fur === '#4b3b4d', ln = dark ? '#ffe08a' : edge, id = 'k' + (++uid);
+  const { fur, edge = '#453e4c', pat = '', patc, belly = '#fff' } = COATS[k], dark = fur === '#4b3b4d', ln = dark ? '#ffe08a' : edge, id = 'k' + k + 'w' + w; // id stable (rendu en cache), largeur propre à chaque emplacement
   const P = { calico: `<path d="M18 8h30l-2 26q-16 10-30 2z" fill="${patc}"/><path d="M78 6h28v34q-20 4-26-12z" fill="#6b5668"/>`, tux: '<path d="M60 30q-16 24-26 50h52q-10-26-26-50z" fill="#fff"/>',
     tabby: `<path d="M54 14v14M60 12v18M66 14v14M20 46h11M20 54h10M100 46h-11M100 54h-10" stroke="${patc}" stroke-width="4.5" stroke-linecap="round"/>`,
     siam: `<path d="M20 0h26v22l-26 18zM74 0h26v40L74 22z" fill="${patc}"/><ellipse cx="60" cy="56" rx="22" ry="17" fill="${patc}" opacity=".55"/>` }[pat] || '';
@@ -103,7 +102,7 @@ const X = {
     s: {
       fullLog: L(' (portée complète)', ' (full litter)'), fullMsg: L(' · portée complète +40', ' · full litter +40'), think: L('Le chat réfléchit…', 'The cat is thinking…'),
       centre: L('Le premier mot doit passer par la patte, au centre.', 'The first word must cover the paw in the centre.'),
-      outK: L('Il a rejoint le panier', 'Joined the basket'), outP: L("Le chaton de cette partie, né de vos mots. Il rejoint tes chatons, sur l'accueil.", "This game's kitten, born from your words. It joins your kittens on the home screen."),
+      outK: L('Il a rejoint le panier', 'Joined the basket'), outP: L("Le chaton de cette partie, né des mots joués. Il rejoint tes chatons, sur l'accueil.", "This game's kitten, born from your words. It joins your kittens on the home screen."),
       shelf: L('Ma chatterie', 'My cattery'), shelfTip: L("Touche un chat pour voir comment l'obtenir.", 'Tap a cat to see how to earn it.'), shelfNew: L("Retrouve-les dans ta chatterie, à l'accueil.", 'Find them in your cattery, on the home screen.'),
       gallery: L('Mes chatons', 'My kittens'), surprise: L('Poisson surprise', 'Surprise fish'), surpriseT: L('Poisson surprise !', 'Surprise fish!'), surpriseS: L('Tu as attrapé le poisson.', 'You caught the fish.'),
       fullT: L('Portée complète !', 'Full litter!'), fullS: L('7 tuiles, 7 chatons dans le panier.', '7 tiles, 7 kittens in the basket.'), foot: L('Un jeu de lettres à deux, à pas de velours.', 'A word game for two, on velvet paws.'),
@@ -125,9 +124,9 @@ const X = {
     badge: (k, on) => on ? cat(52, k % COATS.length, { eyes: ['open', 'happy', 'sleep'][(k * 2) % 3], acc: (k % 3 === 0 ? bow() : '') + (k % 4 === 2 ? bell() : ''), tail: false }) : NOCAT,
     sur: FISH, ctr: `<svg width="62%" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor">${PAWP}</g></svg>`,
     obj: (r, w) => { const o = kitten(r); return cat(w, o.k, o.o) }, objName: r => kitten(r).name,
-    logo: cat(28, 0, { head: true }), login: cat(96, 0, { acc: bow() + bell() }),
+    logo: cat(28, 0, { head: true }), login: cat(97, 0, { acc: bow() + bell() }),
     hero: deco + cat(66, 1, { eyes: 'happy' }) + cat(60, 2, { eyes: 'sleep' }) + cat(92, 0, { acc: bow() + bell() }) + cat(64, 3) + '</div>', peek: cat(46, 0, { head: true }),
-    cele1: (lv, full) => cat(full ? 128 : 96, full ? 0 : Math.floor(Math.random() * COATS.length), { eyes: 'happy', acc: bow() + bell() }) + (full ? '<div class="litter">' + [1, 2, 3, 4, 5, 6, 2].map((k, q) => cat(38, k, { eyes: ['happy', 'open', 'sleep'][q % 3], tail: false })).join('') + '</div>' : ''),
+    cele1: (lv, full) => cat(full ? 128 : 100, full ? 0 : Math.floor(Math.random() * COATS.length), { eyes: 'happy', acc: bow() + bell() }) + (full ? '<div class="litter">' + [1, 2, 3, 4, 5, 6, 2].map((k, q) => cat(38, k, { eyes: ['happy', 'open', 'sleep'][q % 3], tail: false })).join('') + '</div>' : ''),
     conf: { cols: ['#8d8791', '#ffc53d', '#6fc7a3', '#8fb8f5', '#e08a3c'], draw: (x, p) => { const s = p.s / 26; for (const [a, b, c, d] of [[0, 7, 10, 8.5], [-12.5, -2, 4, 5.4], [-5, -10, 4.2, 5.8], [5, -10, 4.2, 5.8], [12.5, -2, 4, 5.4]]) { x.beginPath(); x.ellipse(a * s, b * s, c * s, d * s, 0, 0, 7); x.fill() } } },
     reacts: ['😺', '🙀', '😹', '😻'], img: { bg: '#eceaea', acc: '#4d4759', soft: '#625c69', ink: '#35313d', line: '#d3cfd2' }
   },
@@ -136,7 +135,7 @@ const X = {
     s: {
       fullLog: L(' (copie parfaite)', ' (perfect paper)'), fullMsg: L(' · copie parfaite +40', ' · perfect paper +40'), think: L('Le jury délibère…', 'The jury is deliberating…'),
       centre: L('Le premier mot doit passer par le livre ouvert, au centre.', 'The first word must cover the open book in the centre.'),
-      outK: L("Sorti de l'imprimerie", 'Fresh off the press'), outP: L("L'ouvrage unique de cette partie, écrit par vos mots. Il rejoint tes ouvrages, sur l'accueil.", "This game's one-of-a-kind book, written by your words. It joins your books on the home screen."),
+      outK: L("Sorti de l'imprimerie", 'Fresh off the press'), outP: L("L'ouvrage unique de cette partie, écrit par les mots joués. Il rejoint tes ouvrages, sur l'accueil.", "This game's one-of-a-kind book, written by your words. It joins your books on the home screen."),
       shelf: L('Ma bibliothèque', 'My library'), shelfTip: L("Touche un livre pour voir comment l'obtenir.", 'Tap a book to see how to earn it.'), shelfNew: L("Retrouve-les dans ta bibliothèque, à l'accueil.", 'Find them in your library, on the home screen.'),
       gallery: L('Mes ouvrages', 'My books'), surprise: L('Étoile surprise', 'Surprise star'), surpriseT: L('Étoile surprise !', 'Surprise star!'), surpriseS: L("Tu as trouvé la case à l'étoile.", 'You found the star square.'),
       fullT: L('Félicitations du jury !', 'Summa cum laude!'), fullS: L("Copie parfaite : les 7 tuiles posées d'un coup.", 'A perfect paper: all 7 tiles in one move.'), foot: L('Un jeu de lettres à deux, pour les amoureux des mots.', 'A word game for two, for lovers of words.'),
@@ -176,11 +175,11 @@ if (cur) {
 window.BT = {
   id: TH, x: cur,
   list: [
-    { id: 'poterie', n: L('Poterie', 'Pottery'), d: L("Le thème d'origine, à l'atelier. Un vase par partie.", 'The original theme, in the studio. A vase for every game.') },
-    { id: 'chat', n: L('Chat kawaii', 'Kawaii cat'), d: L('Gris perle, un chaton à collectionner par partie.', 'Pearl grey, a kitten to collect in every game.') },
-    { id: 'univ', n: L('Université', 'University'), d: L('Tuiles ivoire, un livre à collectionner par partie.', 'Ivory tiles, a book to collect in every game.') }
+    { id: 'poterie', n: L('Poterie', 'Pottery'), d: L('Un vase par partie', 'A vase every game') },
+    { id: 'chat', n: L('Chat kawaii', 'Kawaii cat'), d: L('Un chaton par partie', 'A kitten every game') },
+    { id: 'univ', n: L('Université', 'University'), d: L('Un livre par partie', 'A book every game') }
   ],
-  art: { chat: () => cat(58, 0, { acc: bow() + bell() }), univ: () => tomeSVG({ t: 0, e: 0, c: 1, w: 84, h: 118, f: 1, rb: true }, 54) },
+  art: { chat: w => cat(w, 0, { acc: bow() + bell() }), univ: w => tomeSVG({ t: 0, e: 0, c: 1, w: 84, h: 118, f: 1, rb: true }, w) },
   txt: (k, pot) => cur && cur.s[k] !== undefined ? cur.s[k] : pot,
   av: (l, n) => cur ? avatar[TH](l, n) : '',
   seal: SEAL
