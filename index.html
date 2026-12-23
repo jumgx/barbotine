@@ -59,6 +59,15 @@ h2{font:800 22px/1.15 var(--f),sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #login .seg button{flex:1;min-height:36px;background:none;font-size:14px;font-weight:600;color:var(--soft);border-radius:9px}
 #login .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #3b211822}
 #login .err{color:#b3372a}
+#gBtn{width:100%;min-height:48px;background:#fff;color:#1f1f1f;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 0 0 1px #747775}
+#login .or{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:13.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--chip)}
+#login #gNote{background:var(--chip);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.pw{position:relative}.pw input{padding-right:84px}
+#pinEye{position:absolute;right:4px;top:4px;min-height:40px;padding:0 12px;background:none;color:var(--acc);font-size:14px;font-weight:600}
+#pinEye:hover{transform:none!important}
+.lk{background:none;color:var(--acc);font-size:14px;font-weight:600;min-height:44px}
+#login [hidden]{display:none}
 #homeGrid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){#homeGrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
 .hero{padding:6px 4px 4px}
@@ -332,14 +341,22 @@ body.ing #back{font-size:14px}
     <div id="login" class="card">
       <div id="loginArt" hidden></div>
       <h2>Bienvenue à l'atelier</h2>
-      <p>Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.</p>
+      <p id="loginIntro">Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton mot de passe te permettent de retrouver tes parties sur chaque appareil.</p>
+      <div id="gBox" hidden>
+        <button type="button" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg><span>Continuer avec Google</span></button>
+        <p class="or"><span>ou</span></p>
+      </div>
+      <p id="gNote" hidden></p>
       <div class="seg" role="tablist"><button type="button" id="modeNew" class="on" role="tab">Créer mon pseudo</button><button type="button" id="modeBack" role="tab">J'ai déjà un pseudo</button></div>
       <form id="loginForm" style="display:grid;gap:10px">
         <input id="pseudo" maxlength="20" autocomplete="username" placeholder="Ton pseudo" required>
-        <input id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" placeholder="Code à 4 chiffres" required style="letter-spacing:.3em;-webkit-text-security:disc">
-        <p id="pinHint" class="muted" style="margin:0;font-size:13.5px">Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.</p>
+        <div id="pinBox" class="pw"><input id="pin" type="password" maxlength="64" autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="Mot de passe"><button type="button" id="pinEye" aria-pressed="false">Voir</button></div>
+        <input id="pin2" type="password" maxlength="64" autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="Nouveau mot de passe" hidden>
+        <p id="pinHint" class="muted" style="margin:0;font-size:13.5px">6 caractères minimum, chiffres et lettres autorisés. Il te sera demandé sur un nouvel appareil.</p>
         <button class="main" id="loginGo">Créer mon pseudo</button>
-        <p id="loginErr" class="err" style="margin:0" hidden></p>
+        <p id="loginErr" class="err" role="alert" style="margin:0" hidden></p>
+        <button type="button" id="pinChg" class="lk" hidden>Changer mon mot de passe</button>
+        <button type="button" id="gCancel" class="lk" hidden>Annuler la connexion Google</button>
       </form>
     </div>
   </section>
@@ -467,7 +484,7 @@ document.documentElement.lang = LANG;
 // Thème de l'appareil (themes.js) ; TX(clé, texte poterie) renvoie le texte du thème actif.
 const TM = window.BT || { id: 'poterie', x: null, list: [], art: {}, txt: (k, p) => p }, TX = TM.txt, TH = TM.x;
 // Textes fixes de la page, adaptés au thème puis traduits au chargement si l'interface est en anglais.
-const STATIC_EN = {"Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Code à 4 chiffres": "4-digit code", "Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.": "Pick an easy-to-remember code: you'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Mon thème": "My theme", "Fermer": "Close", "Il ne change que ton écran : ton adversaire garde le sien, même dans tes parties en cours.": "It only changes your screen: your opponent keeps theirs, even in your current games.", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton code à 4 chiffres te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and 4-digit code let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
+const STATIC_EN = {"Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Continuer avec Google": "Continue with Google", "ou": "or", "Mot de passe": "Password", "Voir": "Show", "Nouveau mot de passe": "New password", "Changer mon mot de passe": "Change my password", "Annuler la connexion Google": "Cancel Google sign-in", "6 caractères minimum, chiffres et lettres autorisés. Il te sera demandé sur un nouvel appareil.": "At least 6 characters, digits and letters allowed. You'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Mon thème": "My theme", "Fermer": "Close", "Il ne change que ton écran : ton adversaire garde le sien, même dans tes parties en cours.": "It only changes your screen: your opponent keeps theirs, even in your current games.", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton mot de passe te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and password let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
 if (LANG === 'en' || TH) {
   const STATIC_TX = { ...(LANG === 'en' ? STATIC_EN : {}), ...(TH ? TH.stat : {}) };
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -1536,39 +1553,98 @@ function renderGame(g){
 }
 
 // ---------- interactions ----------
-// Connexion : pseudo + code à 4 chiffres (le code est stocké haché dans pseudos/).
-let loginNew = true;
-function loginMode(n){ loginNew = n; $('modeNew').classList.toggle('on', n); $('modeBack').classList.toggle('on', !n); $('loginGo').textContent = n ? L('Créer mon pseudo', "Create my username") : L('Me reconnecter', "Sign back in"); $('pinHint').textContent = n ? L('Choisis un code facile à retenir : il te sera demandé sur un nouvel appareil.', "Pick an easy-to-remember code: you'll need it on a new device.") : L('Ton code à 4 chiffres. Si tu n\'en as jamais choisi, celui que tu tapes devient ton code.', "Your 4-digit code. If you never chose one, the one you type becomes your code."); $('loginErr').hidden = true }
+// Connexion : pseudo + mot de passe, ou compte Google relié à un pseudo.
+// pseudos/{k} = { name, pin: haché, s: sel, google: identifiant Firebase }. Sans « s », pin est un ancien code à 4 chiffres.
+let loginNew = true, gOk = false, gUid = '', pwChg = false;
+const PW_MIN = 6;
+function loginUI(){
+  const link = !!gUid, askPw = !(link && loginNew);
+  $('modeNew').classList.toggle('on', loginNew); $('modeBack').classList.toggle('on', !loginNew);
+  $('gBox').hidden = !gOk || link; $('gNote').hidden = $('gCancel').hidden = !link; $('loginIntro').hidden = link;
+  $('gNote').textContent = loginNew ? L('Compte Google reconnu. Choisis ton pseudo : la prochaine fois, Google suffira.', "Google account recognised. Choose your username: next time, Google is all you need.") : L('Compte Google reconnu. Entre ton pseudo et ton mot de passe une dernière fois pour les relier : tu gardes tes parties et tes statistiques.', "Google account recognised. Enter your username and password one last time to link them: you keep your games and stats.");
+  $('pinBox').hidden = !askPw; $('pin').required = askPw; $('pin').autocomplete = loginNew ? 'new-password' : 'current-password';
+  if (loginNew || link) pwChg = false;
+  $('pin2').hidden = !pwChg; $('pin2').required = pwChg;
+  $('pinChg').hidden = loginNew || link; $('pinChg').textContent = pwChg ? L('Garder mon mot de passe', "Keep my password") : L('Changer mon mot de passe', "Change my password");
+  $('pin').placeholder = pwChg ? L('Mot de passe actuel', "Current password") : L('Mot de passe', "Password");
+  $('pinHint').hidden = !askPw;
+  $('pinHint').textContent = loginNew ? L('6 caractères minimum, chiffres et lettres autorisés. Il te sera demandé sur un nouvel appareil.', "At least 6 characters, digits and letters allowed. You'll need it on a new device.")
+    : pwChg ? L('Nouveau mot de passe : 6 caractères minimum, chiffres et lettres autorisés.', "New password: at least 6 characters, digits and letters allowed.")
+    : L("Ton ancien code à 4 chiffres marche toujours. Si tu n'as jamais choisi de mot de passe, celui que tu tapes devient le tien.", "Your old 4-digit code still works. If you never chose a password, the one you type becomes yours.");
+  $('loginGo').textContent = loginNew ? L('Créer mon pseudo', "Create my username") : link ? L('Relier mon pseudo', "Link my username") : pwChg ? L('Changer et me connecter', "Change and sign in") : L('Me reconnecter', "Sign back in");
+}
+function loginMode(n){ loginNew = n; $('loginErr').hidden = true; loginUI() }
+const loginFail = t => { $('loginErr').textContent = t; $('loginErr').hidden = false };
 $('modeNew').addEventListener('click', () => loginMode(true));
 $('modeBack').addEventListener('click', () => loginMode(false));
-async function pinHash(k, pin){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('barbotine|' + k + '|' + pin)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') }
+$('pinChg').addEventListener('click', () => { pwChg = !pwChg; $('pin2').value = ''; loginMode(false) });
+$('pinEye').addEventListener('click', () => { const show = $('pin').type === 'password'; $('pin').type = $('pin2').type = show ? 'text' : 'password'; $('pinEye').textContent = show ? L('Cacher', "Hide") : L('Voir', "Show"); $('pinEye').setAttribute('aria-pressed', show) });
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''), utf = s => new TextEncoder().encode(s);
+const sha = async s => hex(await crypto.subtle.digest('SHA-256', utf(s)));
+// Calcul volontairement lent (600 000 tours) : les hachés sont lisibles dans la base, il faut décourager les essais en masse.
+async function pwKey(k, pw, s){ const m = await crypto.subtle.importKey('raw', utf(pw.normalize('NFC')), 'PBKDF2', false, ['deriveBits']); return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: utf('barbotine|' + k + '|' + s), iterations: 600000 }, m, 256)) }
+async function newPin(k, pw){ const s = hex(crypto.getRandomValues(new Uint8Array(16))); return { pin: await sha(await pwKey(k, pw, s)), s } }
+// Renvoie la preuve à fournir à la base si le mot de passe est bon, sinon null.
+async function pinProof(k, pw, d){ const p = d.s ? await pwKey(k, pw, d.s) : 'barbotine|' + k + '|' + pw; return await sha(p) === d.pin ? p : null }
 const pseudoRef = k => db.doc('pseudos/' + encodeURIComponent(k).replace(/%/g, '_'));
+// Change le mot de passe et/ou relie Google, puis efface la preuve.
+async function savePin(ref, d, k, pw, proof, more){
+  const { old, ...keep } = d, n = { ...keep, ...await newPin(k, pw), ...more };
+  await ref.set(proof ? { ...n, old: proof } : n);
+  if (proof) try { await ref.set(n) } catch (e) {}
+}
+function enter(name){
+  me = name; meK = key(name); store.set('barbotine.pseudo', me); $('pin').value = $('pin2').value = ''; gUid = ''; pwChg = false;
+  games = new Map(); loaded = false; listen(); pushSubscribe(); render();
+}
+const loginErrTxt = err => err && err.code === 'permission-denied' ? L('La base de données refuse la connexion : les règles Firebase doivent être mises à jour.', "The database refuses the sign-in: the Firebase rules need updating.") : L('La connexion a échoué. Vérifie ta connexion internet et réessaie.', "Sign-in failed. Check your internet connection and try again.");
+$('gBtn').addEventListener('click', async () => {
+  $('loginErr').hidden = true; $('gBtn').disabled = true;
+  try {
+    const uid = await db.google(), s = await db.collection('pseudos').where('google', '==', uid).get();
+    if (s.docs.length) return enter(s.docs[0].data().name);
+    gUid = uid; loginMode(loginNew);
+  } catch (err) {
+    const c = err && err.code || '';
+    if (c === 'auth/popup-blocked') loginFail(L('Ton navigateur a bloqué la fenêtre Google. Autorise les fenêtres pop-up, puis réessaie.', "Your browser blocked the Google window. Allow pop-ups, then try again."));
+    else if (!/popup-closed|cancelled-popup|user-cancelled/.test(c)) loginFail(loginErrTxt(err));
+  } finally { $('gBtn').disabled = false }
+});
+$('gCancel').addEventListener('click', () => { gUid = ''; loginMode(loginNew); db.leaveGoogle().catch(() => {}) });
 $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const v = $('pseudo').value.trim().replace(/\s+/g, ' '), pin = $('pin').value.trim(), er = $('loginErr'), go = $('loginGo');
-  const fail = t => { er.textContent = t; er.hidden = false };
-  er.hidden = true;
+  const v = $('pseudo').value.trim().replace(/\s+/g, ' '), pw = $('pin').value.trim(), pw2 = $('pin2').value.trim(), go = $('loginGo'), uid = gUid, isNew = loginNew, chg = pwChg;
+  const short = () => loginFail(L('Le mot de passe doit contenir au moins 6 caractères.', "The password must have at least 6 characters."));
+  $('loginErr').hidden = true;
   if (!v) return;
-  if (!/^[0-9]{4}$/.test(pin)) return fail(L('Le code doit contenir 4 chiffres.', "The code must have 4 digits."));
-  if (!db) return fail(L('Connexion à la base de données en cours, réessaie dans un instant.', "Connecting to the database, try again in a moment."));
+  if (isNew && !uid && pw.length < PW_MIN || chg && pw2.length < PW_MIN) return short();
+  if (!db) return loginFail(L('Connexion à la base de données en cours, réessaie dans un instant.', "Connecting to the database, try again in a moment."));
   const k = key(v); go.disabled = true;
   try {
-    const ref = pseudoRef(k), snap = await ref.get(), h = await pinHash(k, pin);
-    if (loginNew) {
-      if (snap.exists) return fail(L('Ce pseudo existe déjà, choisis un autre pseudo.', "This username already exists, choose another one."));
-      await ref.set({ name: v, pin: h });
-    } else {
-      if (!snap.exists) return fail(L('Ce pseudo n\'existe pas. Vérifie l\'orthographe ou crée ton pseudo.', "This username doesn't exist. Check the spelling or create your username."));
-      const d = snap.data();
-      if (d.pin && d.pin !== h) return fail(L('Code incorrect.', "Wrong code."));
-      if (!d.pin) { try { await ref.set({ name: d.name || v, pin: h }) } catch (e2) {} } // règles pas encore à jour : on laisse entrer comme avant
+    await db.ensure();
+    const ref = pseudoRef(k), snap = await ref.get();
+    if (isNew) {
+      if (snap.exists) return loginFail(L('Ce pseudo existe déjà, choisis un autre pseudo.', "This username already exists, choose another one."));
+      await ref.set({ name: v, ...(uid ? { google: uid } : await newPin(k, pw)) });
+      return enter(v);
     }
-    me = snap.exists && snap.data().name ? snap.data().name : v; meK = k; store.set('barbotine.pseudo', me); $('pin').value = '';
-    games = new Map(); loaded = false; listen(); pushSubscribe(); render();
-  } catch (err) { fail(err && err.code === 'permission-denied' ? L('La base de données refuse la connexion : les règles Firebase doivent être mises à jour.', "The database refuses the sign-in: the Firebase rules need updating.") : L('La connexion a échoué. Vérifie ta connexion internet et réessaie.', "Sign-in failed. Check your internet connection and try again.")) }
+    if (!snap.exists) return loginFail(L('Ce pseudo n\'existe pas. Vérifie l\'orthographe ou crée ton pseudo.', "This username doesn't exist. Check the spelling or create your username."));
+    const d = snap.data(), more = uid ? { google: uid } : {};
+    if (uid && d.google) return loginFail(L('Ce pseudo est déjà relié à un autre compte Google.', "This username is already linked to another Google account."));
+    if (!d.pin && d.google) return loginFail(L('Ce pseudo se connecte avec Google : utilise le bouton « Continuer avec Google ».', "This username signs in with Google: use the “Continue with Google” button."));
+    if (!d.pin) {
+      const p = chg ? pw2 : pw; if (p.length < PW_MIN) return short();
+      await savePin(ref, d, k, p, null, more);
+    } else {
+      const proof = await pinProof(k, pw, d);
+      if (!proof) return loginFail(L('Mot de passe incorrect.', "Wrong password."));
+      if (uid || chg) await savePin(ref, d, k, chg ? pw2 : pw, proof, more);
+    }
+    enter(d.name || v);
+  } catch (err) { loginFail(loginErrTxt(err)) }
   finally { go.disabled = false }
 });
-$('who').addEventListener('click', () => { $('pseudo').value = me; loginMode(false); me = ''; meK = ''; if (unsub) unsub(); games = new Map(); location.hash = ''; render() });
+$('who').addEventListener('click', () => { $('pseudo').value = me; loginMode(false); me = ''; meK = ''; for (const u of [unsub, unsubH, unsubM]) if (u) u(); games = new Map(); location.hash = ''; render(); if (db) db.leaveGoogle().catch(() => {}) });
 $('back').addEventListener('click', () => { location.hash = '' });
 $('flag').textContent = LANG === 'en' ? '🇬🇧' : '🇫🇷';
 $('flag').title = LANG === 'en' ? 'English · passer en français' : 'Français · switch to English';
@@ -1850,6 +1926,7 @@ route();
   try { if (window.BARBOTINE_FIREBASE && window.makeDb) db = await makeDb(window.BARBOTINE_FIREBASE) }
   catch (e) { db = null; dbErr = L('La base de données ne répond pas (', "The database isn't responding (") + (e && e.code || 'erreur') + L('). Recharge la page.', "). Reload the page.") }
   if (db && me) { register(); listen(); pushSubscribe() }
+  if (db) db.googleReady().then(ok => { gOk = ok; loginUI() });
   render();
 })();
 setInterval(() => { if (!curId && me) renderHome() }, 60000);
