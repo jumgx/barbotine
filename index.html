@@ -89,6 +89,8 @@ h2{font:800 22px/1.15 var(--f),sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 #known button.more{padding:0 14px}
 #known .av{width:32px;height:32px;font-size:14px;flex:none}
 #known .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#botBox{margin-top:16px}#botT{margin:0 0 8px}#bots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#bots button{padding:0 6px}
+body.solo #chatCard,body.solo #chatBtn,body.solo #shareGame{display:none}
 #login #invNote{background:var(--chip);color:var(--ink);font-weight:600;border-radius:12px;padding:12px 14px}
 #invUrl{font-size:14px;text-overflow:ellipsis}
 #invBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 16px}
@@ -385,6 +387,10 @@ body.ing #back{font-size:14px}
             <div id="known" role="group" aria-labelledby="knownT"></div>
           </div>
           <button class="main" id="invNew" type="button">Inviter quelqu'un par lien</button>
+          <div id="botBox">
+            <p class="muted" id="botT">Contre un bot</p>
+            <div id="bots" role="group" aria-labelledby="botT"><button type="button" data-lv="1">Facile</button><button type="button" data-lv="2">Moyen</button><button type="button" data-lv="3">Difficile</button></div>
+          </div>
           <p class="muted" id="newErr" style="margin:8px 0 0"></p>
         </div>
         <div id="lists"></div>
@@ -406,6 +412,7 @@ body.ing #back{font-size:14px}
             <li>Les 7 tuiles posées d'un coup : <b>fournée complète</b>, +40 points.</li>
             <li>Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.</li>
             <li>Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.</li>
+            <li>Contre un bot (facile, moyen ou difficile), la partie n'a pas de limite de temps et on ne peut pas contester un mot. Le bot ne voit pas tes tuiles.</li>
             <li>Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.</li>
           </ul>
         </details>
@@ -506,7 +513,7 @@ document.documentElement.lang = LANG;
 // Thème de l'appareil (themes.js) ; TX(clé, texte poterie) renvoie le texte du thème actif.
 const TM = window.BT || { id: 'poterie', x: null, list: [], art: {}, txt: (k, p) => p }, TX = TM.txt, TH = TM.x;
 // Textes fixes de la page, adaptés au thème puis traduits au chargement si l'interface est en anglais.
-const STATIC_EN = {"Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Avec quelqu'un avec qui tu as déjà joué": "With someone you've already played", "Inviter quelqu'un par lien": "Invite someone with a link", "Ta partie est prête": "Your game is ready", "Envoie ce lien à la personne de ton choix. Dès qu'elle l'ouvre et choisit son pseudo, la partie commence. Le lien marche pour une seule personne.": "Send this link to whoever you like. As soon as they open it and pick a username, the game begins. The link works for one person only.", "Lien d'invitation": "Invitation link", "Copier le lien": "Copy link", "Autre appli": "Other app", "Annuler cette invitation": "Cancel this invitation", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Continuer avec Google": "Continue with Google", "ou": "or", "Mot de passe": "Password", "Voir": "Show", "Nouveau mot de passe": "New password", "Changer mon mot de passe": "Change my password", "Annuler la connexion Google": "Cancel Google sign-in", "6 caractères minimum, chiffres et lettres autorisés. Il te sera demandé sur un nouvel appareil.": "At least 6 characters, digits and letters allowed. You'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Mon thème": "My theme", "Fermer": "Close", "Il ne change que ton écran : ton adversaire garde le sien, même dans tes parties en cours.": "It only changes your screen: your opponent keeps theirs, even in your current games.", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton mot de passe te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and password let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
+const STATIC_EN = {"Contre un bot": "Against a bot", "Facile": "Easy", "Moyen": "Medium", "Difficile": "Hard", "Contre un bot (facile, moyen ou difficile), la partie n'a pas de limite de temps et on ne peut pas contester un mot. Le bot ne voit pas tes tuiles.": "Against a bot (easy, medium or hard), there is no time limit and words can't be challenged. The bot can't see your tiles.", "Accueil": "Home", "Bienvenue à l'atelier": "Welcome to the studio", "Avec quelqu'un avec qui tu as déjà joué": "With someone you've already played", "Inviter quelqu'un par lien": "Invite someone with a link", "Ta partie est prête": "Your game is ready", "Envoie ce lien à la personne de ton choix. Dès qu'elle l'ouvre et choisit son pseudo, la partie commence. Le lien marche pour une seule personne.": "Send this link to whoever you like. As soon as they open it and pick a username, the game begins. The link works for one person only.", "Lien d'invitation": "Invitation link", "Copier le lien": "Copy link", "Autre appli": "Other app", "Annuler cette invitation": "Cancel this invitation", "Créer mon pseudo": "Create my username", "J'ai déjà un pseudo": "I already have one", "Ton pseudo": "Your username", "Continuer avec Google": "Continue with Google", "ou": "or", "Mot de passe": "Password", "Voir": "Show", "Nouveau mot de passe": "New password", "Changer mon mot de passe": "Change my password", "Annuler la connexion Google": "Cancel Google sign-in", "6 caractères minimum, chiffres et lettres autorisés. Il te sera demandé sur un nouvel appareil.": "At least 6 characters, digits and letters allowed. You'll need it on a new device.", "Parties": "Games", "Activer les notifications (son, vibration, pastille)": "Turn on notifications (sound, vibration, badge)", "Installer l'appli sur ce téléphone": "Install the app on this phone", "Partager l'appli": "Share the app", "Pour installer Barbotine : touche": "To install Barbotine: tap", "Partager": "Share", "puis": "then", "Sur l'écran d'accueil": "Add to Home Screen", "Nouvelle partie": "New game", "Pseudo de l'adversaire": "Opponent's username", "Lancer": "Start", "Règles de l'atelier": "Studio rules", "Chacune a 7 tuiles. Fais-les glisser sur le plateau (ou touche une tuile puis une case). À ton tour, pose des lettres sur une seule ligne ou colonne, sans trou, en touchant les mots déjà posés. Le premier mot passe par le tour, au centre. Les nouvelles parties se jouent sur 15 × 15 cases.": "Each player has 7 tiles. Drag them onto the board (or tap a tile, then a square). On your turn, place letters in a single row or column, without gaps, touching words already on the board. The first word covers the wheel in the centre. New games are played on 15 × 15 squares.", "Mot refusé mais tu es sûre de toi ?": "Word refused but you're sure?", "Contester": "Challenge", ": ton adversaire décide. S'il est accepté, il compte pour toute la partie.": ": your opponent decides. If accepted, it counts for the whole game.", "Cases émaillées :": "Glazed squares:", "LD": "DL", "LT": "TL", "MD": "DW", "MT": "TW", "lettre double,": "double letter,", "lettre triple,": "triple letter,", "mot double,": "double word,", "mot triple ; le": "triple word; the", "tour de potier": "potter's wheel", "au centre double le premier mot. Les bonus ne comptent que pour les tuiles qu'on vient de poser.": "in the centre doubles the first word. Bonuses only count for tiles just placed.", "Les 7 tuiles posées d'un coup :": "All 7 tiles in one move:", "fournée complète": "full kiln", ", +40 points.": ", +40 points.", "Les tuiles d'argile blanche (vides) remplacent n'importe quelle lettre et valent 0.": "White clay tiles (blank) stand for any letter and are worth 0.", "Tu peux échanger des tuiles (s'il en reste au moins 7 dans le sac) ou passer.": "You can swap tiles (if at least 7 remain in the bag) or pass.", "Fin : quand le sac est vide et qu'une joueuse a posé toutes ses tuiles (elle gagne la valeur des tuiles restantes de l'autre, qui les perd), ou après 6 tours sans points d'affilée.": "End: when the bag is empty and a player has played all her tiles (she gains the value of the other's remaining tiles, which the other loses), or after 6 scoreless turns in a row.", "Retour à l'accueil": "Back to home", "‹ Parties": "‹ Games", "Sons d'atelier": "Studio sounds", "Mon thème": "My theme", "Fermer": "Close", "Il ne change que ton écran : ton adversaire garde le sien, même dans tes parties en cours.": "It only changes your screen: your opponent keeps theirs, even in your current games.", "Discussion": "Chat", "Plateau": "Board", "Tes tuiles": "Your tiles", "Écrire un message": "Write a message", "Envoyer": "Send", "Coups joués": "Moves played", "Tous les mots de la partie": "All words in this game", "Touche un mot pour voir sa définition.": "Tap a word to see its definition.", "toi": "you", "ton adversaire": "your opponent", "Partager le lien de la partie": "Share the game link", "Abandonner la partie": "Resign the game", "Quelle lettre pour l'argile blanche ?": "Which letter for the white clay?", "Annuler": "Cancel", "Confirmer": "Confirm", "Installe Barbotine": "Install Barbotine", "Ajoute le jeu sur ton écran d'accueil : il s'ouvre en plein écran, marche hors ligne, et peut te prévenir quand c'est ton tour (son, vibration, pastille sur l'icône).": "Add the game to your home screen: it opens full screen, works offline, and can tell you when it's your turn (sound, vibration, badge on the icon).", "Plus tard": "Later", "Installer": "Install", "Nouvelle version disponible": "New version available", "Recharger": "Reload", "Un jeu de mots croisés à deux, en français ou en anglais, tuiles en céramique. Ton pseudo et ton mot de passe te permettent de retrouver tes parties sur chaque appareil.": "A crossword game for two, in English or French, with ceramic tiles. Your username and password let you find your games on any device.", "Tous les mots formés doivent être dans le dictionnaire de la langue de la partie (formes conjuguées et accordées comprises, accents ignorés, sans noms propres). Une partie garde la langue choisie à sa création.": "Every word formed must be in the dictionary of the game's language (inflected forms included, accents ignored, no proper nouns). A game keeps the language it was created in."};
 if (LANG === 'en' || TH) {
   const STATIC_TX = { ...(LANG === 'en' ? STATIC_EN : {}), ...(TH ? TH.stat : {}) };
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -552,6 +559,12 @@ let games = new Map(), unsub = null, curId = null, rk = [], placed = [], sel = n
 let celeNext = null;
 const OPEN_K = 'invitation-par-lien-en-attente', INV_K = 'barbotine.invite';
 let byInvite = false;
+// Partie contre un bot : status 'solo' (et non 'active', donc ni relance ni forfait, y compris côté Worker),
+// pk[1] = BOT_K + niveau (plus long que 20 caractères, donc jamais un vrai pseudo).
+const BOT_K = 'bot-adversaire-automatique-', BOTN = { 1: L('Bot facile', 'Easy bot'), 2: L('Bot moyen', 'Medium bot'), 3: L('Bot difficile', 'Hard bot') };
+const botLv = k => String(k).startsWith(BOT_K) ? +String(k).slice(BOT_K.length) : 0;
+const live = g => g.status === 'active' || g.status === 'solo';
+const botNamed = g => { const l = botLv(g.pk[1]); if (l) g.p = [g.p[0], BOTN[l]]; return g }; // nom du bot dans la langue de l'interface
 let dbErr = '', lastTurnSeen = new Map(), loaded = false;
 let hist = new Map(), histLoaded = false, msgs = [], unsubH = null, unsubM = null, cleaned = false, flashUntil = 0, flashT = 0, wodList = null;
 const DAY = 864e5, MONTH = 30 * DAY;
@@ -596,14 +609,23 @@ function hasPrefix(p){
 }
 // ---------- meilleur coup possible (révélé seulement après avoir joué) ----------
 function bestMove(g, rack, budget = 3000){
+  let best = null, r; const it = searchMoves(g, rack, budget, (a, pl) => { if (!best || a.pts > best.pts) best = { pts: a.pts, ws: a.ws, w: a.ws[0].w, tiles: pl.slice() } });
+  do r = it.next(); while (!r.done);
+  if (best) best.partial = r.value;
+  return best;
+}
+// Parcourt tous les coups permis et appelle found(analyse, tuiles). Rend la main après chaque case de départ,
+// pour que le bot puisse chercher sans figer l'écran. Renvoie true si le temps de calcul (budget, en ms) a manqué.
+function* searchMoves(g, rack, budget, found){
   setSize(g);
-  const n = N, b = g.board, t0 = performance.now(), extra = new Set((g.extra || []).map(w => w.toLowerCase()));
+  let t0 = performance.now(), spent = 0;
+  const n = N, b = g.board, extra = new Set((g.extra || []).map(w => w.toLowerCase()));
   const ok = w => dict.has(w) || extra.has(w);
   const pre = new Map(), hasP = w => { let v = pre.get(w); if (v === undefined) { v = hasPrefix(w) || [...extra].some(x => x.startsWith(w)); pre.set(w, v) } return v };
   const emptyB = !/[^.]/.test(b);
   const cnt = {}; for (const c of rack) cnt[c] = (cnt[c] || 0) + 1;
   const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  let best = null, stop = false;
+  let stop = false;
   const anchor = k => { if (emptyB) return k === CTR; const r = Math.floor(k / n), c = k % n; return (r > 0 && b[k - n] !== '.') || (r < n - 1 && b[k + n] !== '.') || (c > 0 && b[k - 1] !== '.') || (c < n - 1 && b[k + 1] !== '.') };
   for (const horiz of [true, false]) {
     const cell = (line, pos) => horiz ? line * n + pos : pos * n + line;
@@ -620,10 +642,10 @@ function bestMove(g, rack, budget = 3000){
       if (pos < n && b[cell(line, pos)] !== '.') { const w2 = word + b[cell(line, pos)].toLowerCase(); if (hasP(w2)) dfs(line, pos + 1, w2, true); return }
       if (pl.length && word.length >= 2 && touch && ok(word)) {
         const a = analyze(g, pl.slice());
-        if (a.ok && !a.err && (!best || a.pts > best.pts)) best = { pts: a.pts, ws: a.ws, w: a.ws[0].w, tiles: pl.slice() };
+        if (a.ok && !a.err) found(a, pl);
       }
       if (pos >= n || pl.length >= rack.length) return;
-      if (performance.now() - t0 > budget) { stop = true; return }
+      if (spent + performance.now() - t0 > budget) { stop = true; return }
       const k = cell(line, pos), t2 = touch || anchor(k);
       for (const c in cnt) {
         if (!cnt[c]) continue;
@@ -638,11 +660,61 @@ function bestMove(g, rack, budget = 3000){
       if (st > 0 && b[cell(line, st - 1)] !== '.') continue;
       // inutile de partir d'ici si aucune case d'accroche n'est atteignable
       let reach = false, e = 0; for (let p2 = st; p2 < n && e <= rack.length; p2++) { const k = cell(line, p2); if (b[k] !== '.') { reach = true; break } if (anchor(k)) { reach = true; break } e++ }
-      if (reach) dfs(line, st, '', false);
+      if (reach) { dfs(line, st, '', false); spent += performance.now() - t0; yield; setSize(g); t0 = performance.now() }
     }
   }
-  if (best) best.partial = stop;
-  return best;
+  return stop;
+}
+// ---------- bot : facile, moyen, difficile ----------
+// Difficile joue le coup qui rapporte le plus. Moyen et facile visent une part des points de ce coup ;
+// facile se limite en plus aux mots courts. Le bot ne connaît que son chevalet et le plateau.
+const BOT_SHARE = { 1: .3, 2: .6 }, BOT_LEN = 5;
+function botPick(moves, lv){
+  if (!moves.length) return null;
+  const top = moves.reduce((m, x) => x.pts > m.pts ? x : m);
+  if (lv === 3) return top;
+  let l = moves; if (lv === 1) { const c = moves.filter(x => x.len <= BOT_LEN); if (c.length) l = c }
+  const aim = top.pts * BOT_SHARE[lv];
+  return pick(l.slice().sort((x, y) => Math.abs(x.pts - aim) - Math.abs(y.pts - aim)).slice(0, 6));
+}
+const botToPlay = g => g.status === 'solo' && g.turn === 1;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Tour du bot : coup choisi, sinon échange des tuiles, sinon passe.
+function botMove(g, m){
+  const rack = g.racks[1];
+  if (m) {
+    const a = analyze(g, m.tiles); if (a.err || !a.ok) return null;
+    const left = [...rack]; for (const t of m.tiles) left.splice(left.indexOf(t.j ? '?' : t.ch), 1);
+    return applyMove(g, 1, m.tiles, left.join(''), a);
+  }
+  const o = structuredClone(g); o.turn = 0;
+  if (o.bag.length >= 7) { const n = rack.length; o.racks[1] = o.bag.slice(-n); o.bag = shuffle([...o.bag.slice(0, -n) + rack]).join(''); log(o, { by: 1, k: 'swap', n }) }
+  else log(o, { by: 1, k: 'pass' });
+  zeroTurn(o); return o;
+}
+let botBusy = false, botWait = 0;
+// Appelé à chaque affichage : fait jouer le bot dans la première partie qui l'attend (celle à l'écran d'abord).
+async function botTurns(){
+  if (botBusy || !db || !me || !loaded || Date.now() < botWait) return;
+  const e = [...games].filter(x => botToPlay(x[1])).sort((x, y) => (y[0] === curId) - (x[0] === curId))[0]; if (!e) return;
+  const [id, g] = e, who = meK, lv = botLv(g.pk[1]), t0 = Date.now();
+  const back = () => { const c = curId && games.get(curId); if (c) setSize(c); else useLang(LANG) }; // réglages de la partie affichée
+  setSize(g); const ready = !!dict; back(); if (!ready) return; // le chargement du dictionnaire relance l'affichage
+  botBusy = true; let ok = false;
+  try {
+    const moves = [], it = searchMoves(g, g.racks[1], 6000, (a, pl) => moves.push({ pts: a.pts, len: a.ws[0].w.length, tiles: pl.slice() }));
+    for (let done = false; !done;) { const t = performance.now(); try { while (!done && performance.now() - t < 14) done = it.next().done } finally { back() } if (!done) await sleep(0) }
+    const m = botPick(moves, lv);
+    await sleep(Math.max(0, 1500 - (Date.now() - t0)));
+    while (busy || (curId === id && !$('cele').hidden && Date.now() - t0 < 9000)) await sleep(150);
+    if (who !== meK) { ok = true; return }
+    await save(id, cur => { if (!botToPlay(cur) || !sameState(g, cur)) return null; const o = botMove(cur, m); ok = !!o; return o });
+    const now = games.get(id); ok = !now || !botToPlay(now) || now.updated !== g.updated;
+    if (ok && curId === id) toc();
+  } catch (err) {} finally {
+    botBusy = false;
+    if (!ok) { botWait = Date.now() + 8000; setTimeout(render, 8200) } else render();
+  }
 }
 
 // ---------- helpers ----------
@@ -761,11 +833,11 @@ function listen(){
   unsub = db.collection('games').where('pk', 'array-contains', meK).onSnapshot(snap => {
     if (!snap.metadata.fromCache) { clearTimeout(timer); $('netnote').hidden = true; loaded = true }
     const prev = new Map(games);
-    games = new Map(snap.docs.map(d => [d.id, d.data()]));
+    games = new Map(snap.docs.map(d => [d.id, botNamed(d.data())]));
     for (const [id, g] of games) {
       const s = state(g), was = prev.get(id);
       if (was && was.status === 'open' && s !== 'open') { joined(id, g, s); continue }
-      if (was && (s === 'mine' || s === 'judge') && state(was) !== s) {
+      if (was && g.status !== 'solo' && (s === 'mine' || s === 'judge') && state(was) !== s) {
         const t = s === 'judge' ? g.p[1 - idx(g)] + L(' conteste un mot : à toi de juger', " challenges a word: your call") : L("C'est ton tour contre ", "Your turn against ") + g.p[1 - idx(g)];
         if (id !== curId) banner(t);
         alertTurn(id, t);
@@ -776,7 +848,7 @@ function listen(){
     render();
   }, err => { clearTimeout(timer); const n = $('netnote'); n.hidden = false; n.textContent = L('Connexion aux parties perdue. Recharge la page.', "Lost connection to games. Reload the page.") });
   if (unsubH) unsubH(); if (unsubM) unsubM();
-  unsubH = db.collection('hist').where('pk', 'array-contains', meK).onSnapshot(snap => { hist = new Map(snap.docs.map(d => [d.id, d.data()])); if (!snap.metadata.fromCache) histLoaded = true; housekeeping(); checkBadges(); render() }, () => {});
+  unsubH = db.collection('hist').where('pk', 'array-contains', meK).onSnapshot(snap => { hist = new Map(snap.docs.map(d => [d.id, botNamed(d.data())])); if (!snap.metadata.fromCache) histLoaded = true; housekeeping(); checkBadges(); render() }, () => {});
   myBadges = null;
   const bK = meK;
   db.doc(badgeKey(bK)).get().then(snap => { if (bK !== meK) return; myBadges = snap.exists ? snap.data() : { got: {}, loadedEmpty: true }; syncTheme(); checkBadges(); render() })
@@ -806,7 +878,7 @@ async function housekeeping(){
       const lim = Date.now() - MONTH - DAY; // un jour de marge
       for (const [id, g] of [...games]) if ((g.updated || 0) < lim) { try { await db.doc('games/' + id).delete(); games.delete(id) } catch (e) {} }
       for (const m of msgs) if (m.t < lim) { try { await db.doc('msgs/' + m.id).delete() } catch (e) {} }
-      try { const ps = await db.collection('prep').where('by', '==', meK).get(); for (const d of ps.docs) { const x = d.data(); if (!games.has(x.g) || games.get(x.g).status !== 'active' || (x.t || 0) < lim) await db.doc('prep/' + d.id).delete() } } catch (e) {}
+      try { const ps = await db.collection('prep').where('by', '==', meK).get(); for (const d of ps.docs) { const x = d.data(); if (!games.has(x.g) || !live(games.get(x.g)) || (x.t || 0) < lim) await db.doc('prep/' + d.id).delete() } } catch (e) {}
       try { const ds = await db.collection('defi').where('k', '==', meK).get(); for (const d of ds.docs) if ((d.data().t || 0) < lim) await db.doc('defi/' + d.id).delete() } catch (e) {}
     }
     await checkIdle();
@@ -871,7 +943,9 @@ function render(){
   if (login) { inviteNote(); return }
   if (!db) { $('netnote').hidden = false; $('netnote').textContent = dbErr || (window.BARBOTINE_FIREBASE ? L('Connexion à la base de données…', "Connecting to the database…") : L("Le jeu n'est pas encore relié à sa base de données.", "The game isn't connected to its database yet.")) }
   document.body.classList.toggle('ing', !!g);
+  document.body.classList.toggle('solo', !!g && !!botLv(g.pk[1]));
   if (g) renderGame(g); else renderHome();
+  botTurns();
 }
 // N'écrit dans la page que si le contenu a changé (évite de reconstruire 225 cases à chaque mise à jour).
 function setHTML(el, html){ if (el.__h !== html) { el.innerHTML = html; el.__h = html } }
@@ -1238,7 +1312,7 @@ async function pushSubscribe(){
   } catch (e) { console.warn('push', e) }
 }
 async function notifyPlayer(k, msg){
-  if (!PUSH.worker || !db || !k || k === meK) return;
+  if (!PUSH.worker || !db || !k || k === meK || botLv(k)) return;
   try {
     const ref = db.doc(pushKey(k)), snap = await ref.get(); if (!snap.exists) return;
     const d = snap.data(), subs = d.subs || []; const keep = [];
@@ -1259,7 +1333,7 @@ function pushAfterSave(before, out, id){
   if (!out.pending && out.turn === o && (before.turn !== o || before.pending)) return notifyPlayer(out.pk[o], { body: L("C'est ton tour contre ", "Your turn against ") + name, url: './#p-' + id, tag: 'turn-' + id });
 }
 function badge(){
-  const n = [...games.values()].filter(g => { const s = state(g); return s === 'mine' || s === 'judge' }).length;
+  const n = [...games.values()].filter(g => { const s = state(g); return g.status !== 'solo' && (s === 'mine' || s === 'judge') }).length;
   document.title = n ? '(' + n + L(') Barbotine', ") Barbotine") : 'Barbotine';
   favDot(n > 0);
   if ('setAppBadge' in navigator) { try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}) } catch (e) {} }
@@ -1470,7 +1544,7 @@ async function pullPrep(id){
 function renderGame(g){
   setSize(g);
   syncRack(g);
-  const i = idx(g), o = 1 - i, s = state(g);
+  const i = idx(g), o = 1 - i, s = state(g), solo = !!botLv(g.pk[1]);
   // Tuiles préparées : retrouvées après fermeture de l'appli, et renvoyées au chevalet si l'autre joueuse a pris la case.
   const plK = 'barbotine.pl.' + curId;
   if (plLoadedFor !== curId) {
@@ -1498,7 +1572,7 @@ function renderGame(g){
   if (lg0 && lg0.by !== i && lg0.k === 'play' && store.get(seenK) !== String(lg0.t)) { store.set(seenK, String(lg0.t)); flashUntil = Date.now() + 2300 }
   const flash = Date.now() < flashUntil;
   if (flash) { clearTimeout(flashT); flashT = setTimeout(render, flashUntil - Date.now() + 50) }
-  setHTML($('lastMv'), lg0 ? '<span>' + (lg0.by === i ? L('Tu as joué', "You played") : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + L(' pts</b>', " pts</b>") : '') + '</span>' + (lg0.k === 'play' && last.size ? L('<button id="replay">Revoir</button>', "<button id=\"replay\">Replay</button>") : '') + (lg0.k === 'play' && lg0.by !== i ? '<span class="reacts">' + REACTS.map(em => '<button class="rc' + (msgs.some(m => m.g === curId && m.by === meK && m.react === lg0.t && m.txt === em) ? ' on' : '') + '" data-em="' + em + L('" aria-label="Réagir ', "\" aria-label=\"React ") + em + '">' + em + '</button>').join('') + '</span>' : '') + (lg0.k === 'play' && lg0.by === i ? msgs.filter(m => m.g === curId && m.react === lg0.t && m.by !== meK).map(m => '<span class="gotreact">' + esc(m.n) + L(' a réagi ', " reacted ") + esc(m.txt) + '</span>').join('') : '') : '');
+  setHTML($('lastMv'), lg0 ? '<span>' + (lg0.by === i ? L('Tu as joué', "You played") : '<b>' + esc(g.p[lg0.by]) + '</b>') + ' · ' + esc(evText(lg0, g, i)) + (lg0.k === 'play' ? ' · <b>' + lg0.p + L(' pts</b>', " pts</b>") : '') + '</span>' + (lg0.k === 'play' && last.size ? L('<button id="replay">Revoir</button>', "<button id=\"replay\">Replay</button>") : '') + (lg0.k === 'play' && lg0.by !== i && !solo ? '<span class="reacts">' + REACTS.map(em => '<button class="rc' + (msgs.some(m => m.g === curId && m.by === meK && m.react === lg0.t && m.txt === em) ? ' on' : '') + '" data-em="' + em + L('" aria-label="Réagir ', "\" aria-label=\"React ") + em + '">' + em + '</button>').join('') + '</span>' : '') + (lg0.k === 'play' && lg0.by === i ? msgs.filter(m => m.g === curId && m.react === lg0.t && m.by !== meK).map(m => '<span class="gotreact">' + esc(m.n) + L(' a réagi ', " reacted ") + esc(m.txt) + '</span>').join('') : '') : '');
   const endK = placed.length ? Math.max(...placed.map(t => t.i)) : -1;
   let h = '';
   for (let k = 0; k < N * N; k++) {
@@ -1513,8 +1587,8 @@ function renderGame(g){
     else if (k === CTR) inner = TH ? TH.ctr : '<svg width="62%" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>';
     else if (bo) inner = BLAB[bo];
     if (k === endK && a && a.ws) inner += '<span class="pts' + (a.ok ? '' : ' no') + '">' + (a.ok ? '' : '? ') + a.pts + '</span>';
-    if (k === g.glaze && g.status === 'active' && b === '.' && !pl.has(k)) inner += '<span class="glz" aria-hidden="true">' + (TH ? TH.sur : '✦') + '</span>';
-    h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (k === g.glaze && g.status === 'active' && b === '.' ? ' glazed' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? L(', centre', ", centre") : '') + '">' + inner + '</button>';
+    if (k === g.glaze && live(g) && b === '.' && !pl.has(k)) inner += '<span class="glz" aria-hidden="true">' + (TH ? TH.sur : '✦') + '</span>';
+    h += '<button class="c ' + bo + (k === CTR ? ' ctr' : '') + (k === g.glaze && live(g) && b === '.' ? ' glazed' : '') + (pl.has(k) ? ' mv' : '') + '" data-k="' + k + '" aria-label="' + (bo ? BNAME[bo] : 'case') + (k === CTR ? L(', centre', ", centre") : '') + '">' + inner + '</button>';
   }
   const bd = $('board'); setHTML(bd, h); bd.style.setProperty('--n', N); bd.style.setProperty('--k', 13 / N);
   if (rk.length) store.set('barbotine.rk.' + curId, rk.join(''));
@@ -1527,7 +1601,7 @@ function renderGame(g){
     else if (placed.length) {
       acts = L('<button data-a="recall">Reprendre</button>', "<button data-a=\"recall\">Take back</button>");
       if (a && a.ok) acts += L('<button class="main" data-a="play">Valider · ', "<button class=\"main\" data-a=\"play\">Play · ") + a.pts + L(' pts</button>', " pts</button>");
-      else if (a && a.bad && a.bad.length) acts += L('<button class="main" data-a="contest">Contester</button>', "<button class=\"main\" data-a=\"contest\">Challenge</button>");
+      else if (a && a.bad && a.bad.length && !solo) acts += L('<button class="main" data-a="contest">Contester</button>', "<button class=\"main\" data-a=\"contest\">Challenge</button>");
     } else acts = L('<button data-a="shuffle">Mélanger</button><button data-a="xmode"', "<button data-a=\"shuffle\">Shuffle</button><button data-a=\"xmode\"") + (g.bag.length >= 7 ? '' : ' disabled') + L('>Échanger</button><button data-a="pass">Passer</button>', ">Swap</button><button data-a=\"pass\">Pass</button>");
   } else if (s === 'over') acts = L('<button class="main" data-a="rematch">Revanche</button>', "<button class=\"main\" data-a=\"rematch\">Rematch</button>");
   else if (s === 'wait' && placed.length) acts = L('<button data-a="recall">Reprendre</button><button class="main" disabled>Valider à ton tour</button>', "<button data-a=\"recall\">Take back</button><button class=\"main\" disabled>Play on your turn</button>");
@@ -1538,12 +1612,12 @@ function renderGame(g){
   else if (s === 'mine') {
     if (!dict) say(L('Chargement du dictionnaire…', "Loading the dictionary…"));
     else if (xmode) say(L('Touche les tuiles à remettre dans le sac.', "Tap the tiles to put back in the bag."));
-    else if (!placed.length) { const left = Math.ceil((3 * DAY - (Date.now() - (g.updated || Date.now()))) / 3600000); say(sel !== null ? L('Touche une case du plateau.', "Tap a square on the board.") : left <= 48 ? L("C'est ton tour. Attention : forfait dans ", "Your turn. Careful: forfeit in ") + Math.max(left, 1) + L(' h si tu ne joues pas.', " h if you don't play.") : L("C'est ton tour : touche une tuile puis une case.", "Your turn: tap a tile, then a square."), sel === null && left <= 48) }
+    else if (!placed.length) { const left = Math.ceil((3 * DAY - (Date.now() - (g.updated || Date.now()))) / 3600000); say(sel !== null ? L('Touche une case du plateau.', "Tap a square on the board.") : left <= 48 && !solo ? L("C'est ton tour. Attention : forfait dans ", "Your turn. Careful: forfeit in ") + Math.max(left, 1) + L(' h si tu ne joues pas.', " h if you don't play.") : L("C'est ton tour : touche une tuile puis une case.", "Your turn: tap a tile, then a square."), sel === null && left <= 48 && !solo) }
     else if (a.err) say(a.err, true);
-    else if (!a.ok) say((a.bad.length > 1 ? L('Pas dans le dictionnaire : ', "Not in the dictionary: ") : L('Pas dans le dictionnaire : ', "Not in the dictionary: ")) + a.bad.join(', ') + L('. Tu peux contester.', ". You can challenge."), true);
+    else if (!a.ok) say((a.bad.length > 1 ? L('Pas dans le dictionnaire : ', "Not in the dictionary: ") : L('Pas dans le dictionnaire : ', "Not in the dictionary: ")) + a.bad.join(', ') + (solo ? '.' : L('. Tu peux contester.', ". You can challenge.")), true);
     else say(a.ws.map(x => x.w + ' ' + x.p).join(' · ') + (a.full ? TX('fullMsg', L(' · fournée complète +40', " · full kiln +40")) : '') + ((a.bon || []).includes('glaze') ? L(' · four surprise +', " · surprise kiln +") + GLAZE_PTS : '') + ((a.bon || []).includes('wod') ? L(' · mot du jour +', " · word of the day +") + WOD_PTS : ''));
   } else if (s === 'wait') {
-    if (!placed.length) say(L('Au tour de ', "Waiting for ") + g.p[o] + L('. En attendant, tu peux préparer ton mot sur le plateau.', ". Meanwhile, you can prepare your word on the board."));
+    if (!placed.length) say(solo ? g.p[o] + L(' réfléchit…', " is thinking…") : L('Au tour de ', "Waiting for ") + g.p[o] + L('. En attendant, tu peux préparer ton mot sur le plateau.', ". Meanwhile, you can prepare your word on the board."));
     else if (!dict || !a) say(L('Coup préparé.', "Move prepared."));
     else if (a.err) say(a.err, true);
     else say((a.ok ? L('Coup préparé : ', "Prepared move: ") + a.ws.map(x => x.w + ' ' + x.p).join(' · ') : L('Pas dans le dictionnaire : ', "Not in the dictionary: ") + a.bad.join(', ')) + L('. Tu pourras valider quand ce sera ton tour.', ". You can play it on your turn."), !a.ok);
@@ -1560,7 +1634,7 @@ function renderGame(g){
     pc.innerHTML = L('<h2 style="font-size:18px">Mot contesté</h2><p>', "<h2 style=\"font-size:18px\">Challenged word</h2><p>") + esc(g.p[pend.by]) + L(' propose <b>', " proposes <b>") + pend.bad.map(esc).join(', ') + L('</b>, absent du dictionnaire, pour ', "</b>, not in the dictionary, for ") + pend.pts + L(' points.</p>', " points.</p>") +
       (s === 'judge' ? L('<div class="row"><button data-a="refuse" style="flex:1">Refuser</button><button class="main" data-a="accept" style="flex:1">Accepter</button></div>', "<div class=\"row\"><button data-a=\"refuse\" style=\"flex:1\">Refuse</button><button class=\"main\" data-a=\"accept\" style=\"flex:1\">Accept</button></div>") : L('<p class="muted">En attente de la décision de ', "<p class=\"muted\">Waiting for the decision of ") + esc(g.p[1 - pend.by]) + '.</p>');
   } else pc.hidden = true;
-  $('bagInfo').textContent = L('Sac : ', "Bag: ") + g.bag.length + L(' tuile', " tile") + (g.bag.length > 1 ? 's' : '') + ' · ' + g.p[o] + ' a ' + g.racks[o].length + L(' tuiles', " tiles");
+  $('bagInfo').textContent = L('Sac : ', "Bag: ") + g.bag.length + L(' tuile', " tile") + (g.bag.length > 1 ? 's' : '') + ' · ' + g.p[o] + L(' a ', ' has ') + g.racks[o].length + L(' tuiles', " tiles");
   const lg = (g.log || []).slice().reverse().slice(0, 60);
   setHTML($('log'), lg.length ? lg.map(e => {
     const who = e.by === i ? L('Toi', "You") : g.p[e.by];
@@ -1688,13 +1762,13 @@ $('lists3').addEventListener('click', openRow);
 // ---------- nouvelle partie : adversaire déjà rencontré, ou lien d'invitation ----------
 // Partie ouverte : status 'open' et pk[1] = OPEN_K (plus long que 20 caractères, donc jamais un vrai pseudo).
 let creating = false;
-async function createGame(name){
+async function createGame(name, lv){
   if (!db || !me || creating) return null;
   creating = true; $('newErr').textContent = '';
   const id = Date.now().toString(36) + [...crypto.getRandomValues(new Uint8Array(12))].map(x => (x % 36).toString(36)).join('');
   let bag = newBag(SIZE, LANG); const r0 = bag.slice(-7); bag = bag.slice(0, -7); const r1 = bag.slice(-7); bag = bag.slice(0, -7);
   const now = Date.now();
-  const g = { lang: LANG, p: [me, name || '?'], pk: [meK, name ? key(name) : OPEN_K], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: name ? 'active' : 'open', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
+  const g = { lang: LANG, p: [me, name || '?'], pk: [meK, lv ? BOT_K + lv : name ? key(name) : OPEN_K], board: '.'.repeat(SIZE * SIZE), racks: [r0, r1], bag, scores: [0, 0], turn: Math.random() < .5 ? 0 : 1, status: lv ? 'solo' : name ? 'active' : 'open', zero: 0, pending: null, extra: [], log: [], last: [], created: now, updated: now };
   g.glaze = pickGlaze(g.board);
   try { await db.doc('games/' + id).set(g); games.set(id, g); return id }
   catch (err) { $('newErr').textContent = err && err.code === 'permission-denied' ? L("La base de données a refusé la création de la partie : les règles Firebase doivent être mises à jour.", "The database refused to create the game: the Firebase rules need updating.") : L('La partie n\'a pas pu être créée. Vérifie ta connexion et réessaie.', "The game couldn't be created. Check your connection and try again."); return null }
@@ -1706,12 +1780,18 @@ async function startGame(name){
   notifyPlayer(g.pk[1], { body: me + L(" t'a lancé une partie", " started a game with you") + (g.turn === 1 ? L(' : à toi de jouer !', ": your turn!") : '.'), url: './#p-' + id, tag: 'turn-' + id });
   location.hash = 'p-' + id;
 }
+async function startBot(lv){ const id = await createGame(BOTN[lv], lv); if (id) location.hash = 'p-' + id }
+const BOTD = { 1: L('Il joue des mots courts qui rapportent peu.', 'It plays short words for few points.'), 2: L('Il joue des coups corrects, mais laisse passer les meilleurs.', 'It plays decent moves but misses the best ones.'), 3: L('Il joue à chaque tour le coup qui rapporte le plus de points.', 'It plays the highest-scoring move every turn.') };
+$('bots').addEventListener('click', e => {
+  const b = e.target.closest('[data-lv]'); if (!b) return; const lv = +b.dataset.lv;
+  confirmBox(L('Nouvelle partie contre ', 'New game against ') + BOTN[lv] + ' ?', BOTD[lv] + L(' La partie commence tout de suite.', ' The game starts right away.'), () => startBot(lv));
+});
 // Personnes déjà rencontrées (statistiques permanentes + parties en cours), la plus récente d'abord.
 let knownAll = false;
 function renderKnown(){
   const by = new Map();
   for (const [t, x] of [...[...hist.values()].map(h => [h.ended || 0, h]), ...[...games.values()].filter(g => state(g) !== 'open').map(g => [g.updated || 0, g])]) {
-    const i = x.pk.indexOf(meK), k = x.pk[1 - i]; if (i < 0 || k === meK) continue;
+    const i = x.pk.indexOf(meK), k = x.pk[1 - i]; if (i < 0 || k === meK || botLv(k)) continue;
     if (!by.has(k) || by.get(k).t < t) by.set(k, { t, n: x.p[1 - i] });
   }
   const l = [...by.values()].sort((a, b) => b.t - a.t), few = knownAll || l.length <= 7 ? l : l.slice(0, 6);
@@ -1860,7 +1940,7 @@ function act(b){
     const tiles = placed.map(t => ({ i: t.i, ch: t.ch, j: t.j })), left = leftAfter(), base = g;
     let bm = null;
     const go0 = () => save(id, cur => {
-      if (!sameState(base, cur) || cur.turn !== i || cur.status !== 'active' || cur.pending) { say(L('La partie a changé entre-temps, vérifie le plateau.', "The game changed in the meantime, check the board."), true); return null }
+      if (!sameState(base, cur) || cur.turn !== i || !live(cur) || cur.pending) { say(L('La partie a changé entre-temps, vérifie le plateau.', "The game changed in the meantime, check the board."), true); return null }
       const an2 = analyze(cur, placed);
       placed = []; sel = null;
       if (a === 'play') {
@@ -1889,7 +1969,7 @@ function act(b){
     });
     return;
   }
-  if (a === 'pass') { confirmBox(L('Passer ton tour ?', "Pass your turn?"), L('Après 6 tours sans points d\'affilée, la partie s\'arrête.', "After 6 scoreless turns in a row, the game ends."), () => save(id, cur => { if (cur.turn !== i || cur.pending || cur.status !== 'active') return null; const o = structuredClone(cur); o.turn = 1 - i; log(o, { by: i, k: 'pass' }); zeroTurn(o); return o })); return }
+  if (a === 'pass') { confirmBox(L('Passer ton tour ?', "Pass your turn?"), L('Après 6 tours sans points d\'affilée, la partie s\'arrête.', "After 6 scoreless turns in a row, the game ends."), () => save(id, cur => { if (cur.turn !== i || cur.pending || !live(cur)) return null; const o = structuredClone(cur); o.turn = 1 - i; log(o, { by: i, k: 'pass' }); zeroTurn(o); return o })); return }
   if (a === 'xgo') {
     const give = [...xsel].map(r => rk[r]).join(''), keep = rk.filter((_, r) => !xsel.has(r)).join(''), base = g;
     save(id, cur => {
@@ -1901,8 +1981,8 @@ function act(b){
     });
     return;
   }
-  if (a === 'quit') { confirmBox(L('Abandonner cette partie ?', "Resign this game?"), g.p[1 - i] + L(' sera déclarée gagnante.', " will be declared the winner."), () => save(id, cur => { if (cur.status !== 'active') return null; const o = structuredClone(cur); log(o, { by: i, k: 'quit' }); finish(o, L('Abandon de ', "Resignation by ") + o.p[i] + '.'); o.winner = 1 - i; return o })); return }
-  if (a === 'rematch') { location.hash = ''; startGame(g.p[1 - i]); return }
+  if (a === 'quit') { confirmBox(L('Abandonner cette partie ?', "Resign this game?"), g.p[1 - i] + (botLv(g.pk[1 - i]) ? L(' gagnera la partie.', ' will win the game.') : L(' sera déclarée gagnante.', " will be declared the winner.")), () => save(id, cur => { if (!live(cur)) return null; const o = structuredClone(cur); log(o, { by: i, k: 'quit' }); finish(o, L('Abandon de ', "Resignation by ") + o.p[i] + '.'); o.winner = 1 - i; return o })); return }
+  if (a === 'rematch') { location.hash = ''; const lv = botLv(g.pk[1 - i]); if (lv) startBot(lv); else startGame(g.p[1 - i]); return }
 }
 
 
