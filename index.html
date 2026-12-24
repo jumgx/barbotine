@@ -297,6 +297,7 @@ table.bilan td{font-weight:700}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .gv{display:grid;justify-items:center;text-align:center;gap:2px;font-size:12px}
 .gv b{font-size:13px}.gv span{color:var(--soft)}
+.joke{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:15px}.joke i{color:var(--soft)}
 .kiln{display:flex;gap:14px;align-items:center}
 #netnote{font-size:14px;margin:8px 4px 0;color:var(--soft)}
 @media(max-width:620px){
@@ -1173,7 +1174,15 @@ const BADGES = [
   { id: 'win10', n: L('Maîtresse potière', "Master potter"), d: L('Gagner 10 parties.', "Win 10 games."), f: 7 },
   { id: 'games10', n: L('Habituée de l\'atelier', "Studio regular"), d: L('Terminer 10 parties.', "Finish 10 games."), f: 5 },
   { id: 'remontada', n: L('Retour de flamme', "Comeback"), d: L('Gagner après avoir eu 30 points de retard.', "Win after trailing by 30 points."), f: 4 },
-  { id: 'chat20', n: L('Bavarde du tour', "Chatterbox"), d: L('Envoyer 20 messages.', "Send 20 messages."), f: 6 }
+  { id: 'chat20', n: L('Bavarde du tour', "Chatterbox"), d: L('Envoyer 20 messages.', "Send 20 messages."), f: 6 },
+  { id: 'best', n: L('Geste parfait', 'Perfect gesture'), d: L('Trouver le meilleur coup possible.', 'Find the best possible move.'), f: 2 },
+  { id: 'multi3', n: L('Trois anses', 'Three handles'), d: L("Former 3 mots en un seul coup.", 'Make 3 words in one move.'), f: 5 },
+  { id: 'rare', n: L('Pigment rare', 'Rare pigment'), d: L('Former un mot avec K, W, X, Y ou Z.', 'Make a word with J, Q, X or Z.'), f: 1 },
+  { id: 'vow4', n: L('Vase qui chante', 'Singing vase'), d: L('Former un mot avec 4 voyelles ou plus.', 'Make a word with 4 vowels or more.'), f: 6 },
+  { id: 'short20', n: L('Petit pot, grand effet', 'Small pot, big effect'), d: L('Marquer 20 points avec des mots de 3 lettres ou moins.', 'Score 20 points with words of 3 letters or fewer.'), f: 0 },
+  { id: 'score300', n: L('Haute température', 'High temperature'), d: L('Marquer 300 points en une partie.', 'Score 300 points in one game.'), f: 3 },
+  { id: 'win25', n: L("Trésor de l'atelier", 'Studio treasure'), d: L('Gagner 25 parties.', 'Win 25 games.'), f: 7 },
+  { id: 'games25', n: L('Les mains dans la terre', 'Hands in the clay'), d: L('Terminer 25 parties.', 'Finish 25 games.'), f: 4 }
 ];
 if (TH) for (const b of BADGES) { b.n = TH.badges[b.id] || b.n; if (b.id === 'glaze') b.d = TH.glazeD }
 let myBadges = null, badgeBusy = false;
@@ -1187,11 +1196,16 @@ function earnedBadges(){
     if (L >= 7) got.add('long7'); if (L >= 9) got.add('long9');
     if (e.p >= 40) got.add('p40'); if (e.p >= 60) got.add('p60'); if (e.p >= 80) got.add('p80');
     if (e.full) got.add('full'); if ((e.bon || []).includes('glaze')) got.add('glaze'); if ((e.bon || []).includes('wod')) got.add('wod'); if (e.ok) got.add('contest');
+    const ws = e.w || [];
+    if (e.bm && e.p >= e.bm.p) got.add('best'); if (ws.length >= 3) got.add('multi3');
+    if (ws.some(w => (LANG === 'en' ? /[JQXZ]/ : /[KWXYZ]/).test(w))) got.add('rare'); if (ws.some(w => (w.match(/[AEIOUY]/g) || []).length >= 4)) got.add('vow4');
+    if (ws.length && L <= 3 && e.p >= 20) got.add('short20');
   }
-  let wins = 0, done = 0;
-  for (const hh of hist.values()) { const i = hh.pk.indexOf(meK); if (i < 0) continue; done++; if (hh.winner === i) wins++; if (hh.remontada && hh.remontada[i]) got.add('remontada') }
-  for (const [gid, g] of games) if (g.status === 'over' && !hist.has(gid)) { done++; if (g.winner === idx(g)) wins++ }
+  let wins = 0, done = 0, top = 0;
+  for (const hh of hist.values()) { const i = hh.pk.indexOf(meK); if (i < 0) continue; done++; top = Math.max(top, hh.scores[i]); if (hh.winner === i) wins++; if (hh.remontada && hh.remontada[i]) got.add('remontada') }
+  for (const [gid, g] of games) if (g.status === 'over' && !hist.has(gid)) { done++; top = Math.max(top, g.scores[idx(g)]); if (g.winner === idx(g)) wins++ }
   if (wins >= 1) got.add('win1'); if (wins >= 5) got.add('win5'); if (wins >= 10) got.add('win10'); if (done >= 10) got.add('games10');
+  if (wins >= 25) got.add('win25'); if (done >= 25) got.add('games25'); if (top >= 300) got.add('score300');
   if (msgs.filter(m => m.by === meK && !m.react).length >= 20) got.add('chat20');
   return got;
 }
@@ -1221,6 +1235,8 @@ const SHAPES = [
   'M19 40h10c5-8 9-14 9-22S30 6 24 6 10 10 10 18s4 14 9 22z',
   'M15 40h18c3-3 7-8 7-15 0-5-3-9-8-11l2-8H14l2 8c-5 2-8 6-8 11 0 7 4 12 7 15z'
 ];
+// Petite blague de fin de partie, pour les thèmes qui en ont : toujours la même pour une partie donnée.
+function jokeHTML(sd){ const J = TH && TH.jokes; if (!J) return ''; let h = 7; for (const c of sd) h = (h * 31 + c.charCodeAt(0)) >>> 0; const [q, a] = J[h % J.length]; return '<div class="joke"><b>' + TX('joke', '') + '</b> ' + esc(q) + (a ? '<br><i>' + esc(a) + '</i>' : '') + '</div>' }
 function renderShelf(){
   const el = $('shelf'); if (!el) return;
   const got = { ...((myBadges && myBadges.got) || {}) };
@@ -1228,7 +1244,7 @@ function renderShelf(){
   const LIST = BADGES.filter(b => b.id !== 'wod' || got[b.id]); // mot du jour retiré : badge gardé seulement s'il est déjà gagné
   const n = LIST.filter(b => got[b.id]).length;
   el.hidden = !me;
-  const html = '<h2 style="font-size:18px">' + TX('shelf', L('Étagère', 'Shelf')) + ' <span class="muted" style="font-weight:600">' + n + ' / ' + BADGES.length + '</span></h2><div class="shelf">' + LIST.map(b => {
+  const html = '<h2 style="font-size:18px">' + TX('shelf', L('Étagère', 'Shelf')) + ' <span class="muted" style="font-weight:600">' + n + ' / ' + LIST.length + '</span></h2><div class="shelf">' + LIST.map(b => {
     const k = BADGES.indexOf(b), on = !!got[b.id], col = GLAZES[(k * 3) % GLAZES.length][0];
     return '<button class="bdg' + (on ? ' on' : '') + '" data-b="' + b.id + '" title="' + esc(b.n + ' : ' + b.d) + '">' + (TH ? '<span class="ba">' + TH.badge(k, on) + '</span>' : '<svg viewBox="0 0 48 44" width="44" height="40" aria-hidden="true"><path d="' + SHAPES[b.f] + '" fill="' + (on ? col : 'none') + '" stroke="' + (on ? '#3b2118' : '#b9a48f') + '" stroke-opacity="' + (on ? '.25' : '1') + '" stroke-width="1.5" stroke-dasharray="' + (on ? '0' : '3 3') + '"/></svg>') + '<span>' + esc(on ? b.n : '?') + '</span></button>';
   }).join('') + '</div><p class="muted" id="bdgInfo" style="margin:8px 0 0;min-height:20px">' + TX('shelfTip', L('Touche une pièce pour voir comment l\'obtenir.', 'Tap a piece to see how to earn it.')) + '</p>';
@@ -1628,7 +1644,7 @@ function renderGame(g){
   else if (s === 'over') say((g.winner === -1 ? L('Égalité ! ', "Draw! ") : g.winner === i ? L('Tu as gagné ! ', "You won! ") : g.p[o] + L(' a gagné. ', " won. ")) + (g.why || ''));
   // pending card
   const kl = $('kiln');
-  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + '<div><div class="muted" style="font-size:13px">' + TX('outK', L('Sortie du four', 'Fresh from the kiln')) + '</div><h2 style="font-size:20px;margin:2px 0 4px">' + esc(vaseName(sd)) + '</h2><p class="muted" style="margin:0">' + TX('outP', L('La pièce unique de cette partie, façonnée par les mots joués. Elle rejoint la galerie de l\'accueil.', "This game's one-of-a-kind piece, shaped by your words. It joins the gallery on the home screen.")) + '</p></div></div>' + bilanHTML(g, i); if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
+  if (s === 'over') { const sd = (hist.get(curId) && hist.get(curId).seed) || gameSeed(g); const kh = '<div class="kiln">' + vaseSVG(sd, 96) + '<div><div class="muted" style="font-size:13px">' + TX('outK', L('Sortie du four', 'Fresh from the kiln')) + '</div><h2 style="font-size:20px;margin:2px 0 4px">' + esc(vaseName(sd)) + '</h2><p class="muted" style="margin:0">' + TX('outP', L('La pièce unique de cette partie, façonnée par les mots joués. Elle rejoint la galerie de l\'accueil.', "This game's one-of-a-kind piece, shaped by your words. It joins the gallery on the home screen.")) + '</p></div></div>' + jokeHTML(sd) + bilanHTML(g, i); if (kl.dataset.h !== kh) { kl.innerHTML = kh; kl.dataset.h = kh } kl.hidden = false } else kl.hidden = true;
   const pc = $('pend');
   if (pend) {
     pc.hidden = false;
@@ -2078,7 +2094,7 @@ document.addEventListener('click', e => { if (Date.now() - dragEnd < 400) { e.st
 // ---------- chat / revoir ----------
 let chatVisible = false;
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { chatVisible = es[0].isIntersecting; if (chatVisible && curId) markRead(curId) }, { threshold: .3 }).observe($('chatCard'));
-$('vHome').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const x = BADGES.find(y => y.id === b.dataset.b), got = myBadges && myBadges.got && myBadges.got[x.id]; $('bdgInfo').textContent = x.n + ' : ' + x.d + (got ? L(' Obtenu le ', " Earned on ") + new Date(got).toLocaleDateString(LOC) + '.' : '') });
+$('vHome').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const x = BADGES.find(y => y.id === b.dataset.b), got = myBadges && myBadges.got && myBadges.got[x.id]; $('bdgInfo').textContent = x.n + ' : ' + x.d + (got ? L(' Obtenu le ', " Earned on ") + new Date(got).toLocaleDateString(LOC) + '.' + (TH && TH.quips && TH.quips[x.id] ? ' ' + TH.quips[x.id] : '') : '') });
 $('cele').addEventListener('click', () => $('cele').hidden = true);
 sndUI();
 $('sndBtn').addEventListener('click', () => { sndOn = !sndOn; store.set('barbotine.snd', sndOn ? '1' : '0'); sndUI(); if (sndOn) setTimeout(toc, 30); banner(sndOn ? SNDN + L(' activés.', ' on.') : SNDN + L(' coupés.', ' off.')) });
