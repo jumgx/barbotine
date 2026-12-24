@@ -1,0 +1,95 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 30 jours en millisecondes
+    function old(t) { return t is number && t < request.time.toMillis() - 2592000000; }
+
+    // Parties. Plateau 13×13 (anciennes parties) ou 15×15.
+    // Suppression autorisée seulement si la partie n'a pas bougé depuis 30 jours.
+    match /games/{gameId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.pk is list && request.resource.data.pk.size() == 2
+        && request.resource.data.board is string && request.resource.data.board.size() in [169, 225];
+      allow delete: if request.auth != null && old(resource.data.updated);
+    }
+    // Résumé de chaque partie terminée, pour les statistiques. Jamais supprimé.
+    match /hist/{gameId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.pk is list && request.resource.data.pk.size() == 2;
+    }
+    // Messages du chat. Supprimables après 30 jours.
+    match /msgs/{msgId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.g is string
+        && request.resource.data.pk is list && request.resource.data.pk.size() == 2
+        && request.resource.data.txt is string
+        && request.resource.data.txt.size() > 0 && request.resource.data.txt.size() <= 500;
+      allow delete: if request.auth != null && old(resource.data.t);
+    }
+    // Abonnements aux notifications (au plus 5 appareils par pseudo).
+    match /push/{pseudoId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.subs is list && request.resource.data.subs.size() <= 5;
+    }
+    // Badges de l'étagère (un document par pseudo). Jamais supprimés.
+    match /badges/{pseudoId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.got is map && request.resource.data.got.size() <= 50;
+    }
+    // Coup préparé hors tour (au plus 7 tuiles), pour le retrouver sur un autre appareil.
+    match /prep/{prepId} {
+      allow read, delete: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.g is string && request.resource.data.by is string
+        && request.resource.data.pl is list && request.resource.data.pl.size() <= 7;
+    }
+    // Défi du jour : un document par joueuse et par jour (un seul essai). Supprimable après 30 jours.
+    // Un seul essai par jour : création seulement, jamais de modification.
+    match /defi/{defiId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.day is string && request.resource.data.k is string
+        && request.resource.data.w is string && request.resource.data.w.size() >= 2 && request.resource.data.w.size() <= 7
+        && request.resource.data.p is number && request.resource.data.p >= 0 && request.resource.data.p <= 200;
+      allow delete: if request.auth != null && old(resource.data.t);
+    }
+    // Pseudos. pin = haché du mot de passe (s = sel ; absent pour les anciens codes à 4 chiffres),
+    // google = identifiant Firebase du compte Google relié.
+    match /pseudos/{pseudoId} {
+      function isMine(d) {
+        return d.get('google', '') == request.auth.uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      // Preuve qu'on connaît le mot de passe actuel. Le haché doit changer, pour qu'une preuve ne serve qu'une fois.
+      function proves(d, n) {
+        return 'pin' in d && n.get('old', null) is string && n.pin != d.pin
+          && hashing.sha256(n.old).toHexString().lower() == d.pin;
+      }
+      function goodPin(n) {
+        return n.pin is string && n.pin.size() == 64 && (!('s' in n) || (n.s is string && n.s.size() == 32));
+      }
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name', 'pin', 's', 'google'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && (!('pin' in request.resource.data) || goodPin(request.resource.data))
+        && (!('google' in request.resource.data) || isMine(request.resource.data));
+      // Premier mot de passe d'un ancien pseudo, changement de mot de passe ou liaison à Google.
+      allow update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name', 'pin', 's', 'google', 'old'])
+        && request.resource.data.name == resource.data.name && goodPin(request.resource.data)
+        && (request.resource.data.get('google', '') == resource.data.get('google', '')
+          || (!('google' in resource.data) && isMine(request.resource.data)))
+        && ((!('pin' in resource.data) && !('google' in resource.data))
+          || isMine(resource.data) || proves(resource.data, request.resource.data));
+      // Effacement de la preuve juste après.
+      allow update: if request.auth != null && !('old' in request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['old']);
+    }
+  }
+}
